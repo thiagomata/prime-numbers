@@ -977,3 +977,88 @@ they were not called from the spine proof.
 | **assertApplyMatches(k)**           | `cycle(k) == cycle(k)` across both classes                                          |
 | **assertGapCycleMatches()**         | `gapCycle.memCycle.values` match across both classes                                |
 | **assertNextHeadNewModulusMatch()** | `assertNextHeadLessThanNewModulus()` agrees across both classes                     |
+
+## Lean Mathematical Properties
+
+The separate [Lean project](lean/README.md) checks mathematical properties;
+these declarations are not Stainless `.holds` methods or Scala refinement proofs.
+
+| Declaration | Module | Statement |
+|---|---|---|
+| `PrimeNumbers.rotation_preserves_cyclic_gap_counts` | [RotationInvariance.lean](lean/PrimeNumbers/RotationInvariance.lean) | Left rotation preserves the count of each value for every integer list and natural offset, including duplicate entries and empty lists. |
+| `PrimeNumbers.filter_greater_than_two_cannot_strike_both_two_gap_endpoints` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Any natural filter greater than two cannot divide both endpoints at distance two; a prerequisite for distinct copy-filter phases, not the full frequency law. |
+| `PrimeNumbers.copied_endpoint_is_struck_iff_copy_index_has_forbidden_phase` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | For a period coprime to the filter, an endpoint copy is divisible by the filter exactly when its index equals negative endpoint times inverse period in ZMod. |
+| `PrimeNumbers.two_gap_endpoint_strike_phases_are_distinct` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | A coprime period and a filter greater than two give distinct left/right endpoint strike phases. |
+| `PrimeNumbers.exactly_two_copy_index_residues_are_struck` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Exactly two classes in the complete ZMod universe strike either endpoint, for a coprime period and filter greater than two. |
+| `PrimeNumbers.surviving_copy_index_residue_count_is_filter_minus_two` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | The complementary classes striking neither endpoint number filter minus two. |
+| `PrimeNumbers.complete_copy_run_and_residue_class_counts_agree` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Any residue predicate has equal counts over all residue classes and every translated natural-index interval of length filter. |
+| `PrimeNumbers.exactly_two_copies_are_struck_in_every_complete_run` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Exactly two actual copies are struck in every translated natural-index run of length filter. |
+| `PrimeNumbers.surviving_copy_count_in_every_complete_run_is_filter_minus_two` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Every translated complete run has filter minus two copies with neither endpoint struck. |
+| `PrimeNumbers.finite_copy_run_is_covered_by_rounded_up_complete_blocks` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | Every finite natural-index run is contained in ceiling(length/filter) consecutive complete blocks, including the empty run. |
+| `PrimeNumbers.struck_copy_count_in_finite_run_is_at_most_twice_rounded_up_length` | [TwoGapCopyFilters.lean](lean/PrimeNumbers/TwoGapCopyFilters.lean) | A coprime filter greater than two strikes at most twice ceiling(length/filter) copies in every finite natural-index run. |
+| `PrimeNumbers.positive_even_gap_different_from_two_is_at_least_four` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | A positive even natural gap other than 2 is at least 4. |
+| `PrimeNumbers.gap_in_rotated_repeated_cycle_occurs_in_original_cycle` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | Every entry of a rotated repeated cycle occurs in the old cycle. |
+| `PrimeNumbers.sum_of_nonempty_gap_block_is_at_least_gap_lower_bound` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | A nonempty natural-valued block sum is at least the common entry lower bound. |
+| `PrimeNumbers.copy_or_merge_step_preserves_gap_lower_bound` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | A structural copy/merge step preserves the old lower gap bound. |
+| `PrimeNumbers.copy_or_merge_chain_preserves_gap_lower_bound` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | Any finite chain of structural copy/merge steps preserves the bound. |
+| `PrimeNumbers.copy_or_merge_chain_preserves_absence_of_two_gaps` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | Positive even initial gaps without 2 remain without 2 after any `CopyOrMergeChain`. |
+| `PrimeNumbers.distinct_source_length_is_at_most_target_length_of_injective_mapping` | [FiniteCounting.lean](lean/PrimeNumbers/FiniteCounting.lean) | A source-restricted injection into a target list bounds the length of a duplicate-free source. |
+| `PrimeNumbers.two_gaps_surviving_filters_two_and_three_cannot_overlap` | [TwoGapIsolation.lean](lean/PrimeNumbers/TwoGapIsolation.lean) | Endpoints at offsets 0, 2, 4 cannot all survive filters 2 and 3. |
+| `PrimeNumbers.surviving_two_gaps_with_shared_endpoint_have_equal_starts` | [TwoGapIsolation.lean](lean/PrimeNumbers/TwoGapIsolation.lean) | Eligible two-gaps sharing an endpoint have the same start. |
+| `PrimeNumbers.surviving_two_gap_starts_are_at_least_six_apart` | [TwoGapIsolation.lean](lean/PrimeNumbers/TwoGapIsolation.lean) | Distinct ordered eligible starts are separated by at least 6. |
+| `PrimeNumbers.destroyed_two_gap_count_is_at_most_removed_value_count` | [TwoGapIsolation.lean](lean/PrimeNumbers/TwoGapIsolation.lean) | Distinct eligible destroyed starts, each with a removed endpoint, number at most the removed-list length. |
+| `PrimeNumbers.surviving_two_gap_start_has_remainder_five_modulo_six` | [TwoGapIsolation.lean](lean/PrimeNumbers/TwoGapIsolation.lean) | Every eligible two-gap start is 5 modulo 6. |
+| `PrimeNumbers.prepending_gap_start_does_not_decrease_close_pair_count` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Prepending a start retains all existing qualifying linear adjacent pairs. |
+| `PrimeNumbers.prepending_gap_start_adds_at_most_one_close_pair` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Prepending one start adds at most its single new adjacent pair. |
+| `PrimeNumbers.removing_one_gap_start_loses_at_most_two_close_pairs` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Deleting one start at any prefix/suffix boundary loses at most two pairs. |
+| `PrimeNumbers.ordered_subsequence_close_pair_loss_is_bounded_with_any_common_prefix` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Actual ordered subsequence deletion loses at most twice the removed-start count, with any common prefix. |
+| `PrimeNumbers.increasing_distance_threshold_does_not_decrease_close_pair_count` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | A nondecreasing strict distance threshold preserves every formerly qualifying edge. |
+| `PrimeNumbers.removing_starts_loses_at_most_two_close_pairs_per_removed_start` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Main additive bound for ordered subsequences and nondecreasing thresholds: old count <= new count + 2H. |
+| `PrimeNumbers.retained_close_pair_count_is_at_least_original_count_minus_twice_removed_count` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Advertised Nat subtraction lower bound: new count >= old count - 2H. |
+| `PrimeNumbers.filtering_gap_starts_loses_at_most_two_close_pairs_per_removed_start` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Actual List.filter specialization with exact old-length minus retained-length H. |
+| `PrimeNumbers.removing_middle_start_attains_two_pair_loss_bound` | [ClosePairAttrition.lean](lean/PrimeNumbers/ClosePairAttrition.lean) | Filtering 11 out of [5,11,17] at thresholds 8 -> 12 realizes the sharp coefficient 2. |
+| `PrimeNumbers.prepending_gap_start_does_not_decrease_maximum_matching_size` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Skipping a prepended start retains every matching on the old path. |
+| `PrimeNumbers.every_qualifying_path_matching_is_bounded_by_computed_maximum` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Every valid positional matching has size at most the computed skip/take maximum. |
+| `PrimeNumbers.computed_maximum_matching_size_has_a_qualifying_path_matching` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | A valid disjoint matching attains the computed maximum size. |
+| `PrimeNumbers.prepending_gap_start_increases_maximum_matching_size_by_at_most_one` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Prepending one start increases the maximum by at most one. |
+| `PrimeNumbers.removing_one_gap_start_loses_at_most_one_matching_pair` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Removing any internal start reduces the maximum matching size by at most one. |
+| `PrimeNumbers.ordered_subsequence_maximum_matching_loss_is_bounded_with_any_common_prefix` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Actual ordered-subsequence deletion loses at most H matching pairs, with arbitrary common prefix. |
+| `PrimeNumbers.qualifying_path_matching_survives_threshold_increase` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Every selected pair and its cardinality remain valid at a nondecreasing threshold. |
+| `PrimeNumbers.increasing_distance_threshold_does_not_decrease_maximum_matching_size` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | An attained old maximum still qualifies, so the new maximum on the same path is at least as large. |
+| `PrimeNumbers.removing_starts_loses_at_most_one_matching_pair_per_removed_start` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Main matching bound under ordered deletions and threshold increase: old maximum <= new maximum + H. |
+| `PrimeNumbers.retained_maximum_matching_size_is_at_least_original_size_minus_removed_count` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Advertised Nat subtraction form: new maximum >= old maximum - H. |
+| `PrimeNumbers.filtering_gap_starts_loses_at_most_one_matching_pair_per_removed_start` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Actual List.filter specialization of the coefficient-one maximum-matching bound. |
+| `PrimeNumbers.removing_one_endpoint_attains_one_matching_pair_loss_bound` | [ClosePairMatchingAttrition.lean](lean/PrimeNumbers/ClosePairMatchingAttrition.lean) | Filtering 11 out of [5,11] at threshold 8 realizes the sharp coefficient 1. |
+
+Model and counting declarations in the same namespace:
+
+| Declaration | Meaning |
+|---|---|
+| `CopyOrMergeStep` | Positive cycle repetition, origin rotation, exact partition into nonempty contiguous blocks, and block-sum output. |
+| `CopyOrMergeChain` | Zero or finitely many `CopyOrMergeStep` transitions. |
+| `SurvivesFiltersTwoAndThree` | Natural-valued endpoint not divisible by 2 or 3; necessary eligibility at later stages. |
+| `countCloseAdjacentPairs` | Number of strictly qualifying adjacent pairs on a linear natural-valued path, with no closing edge. |
+| `QualifyingPathMatching` | Positional disjoint adjacent-pair witness, built by skipping one start or selecting and consuming two qualifying endpoints. |
+| `maximumClosePairMatchingSize` | Skip/take maximum size, justified by checked universal upper bound and attaining witness. |
+
+Checked with pinned Lean 4.19.0. Rotation depends on standard `propext` only;
+absence/isolation arithmetic also uses `Quot.sound`, and finite injection/counting
+also uses `Classical.choice`. General raw attrition uses `propext` and
+`Quot.sound`; its concrete kernel-decide sharpness witness uses no axioms.
+Matching universal upper bound/head nondecrease use `propext`; attainment and
+general matching attrition use `propext` and `Quot.sound`. Matching threshold
+witness transport and concrete sharpness are axiom-free.
+No proof holes or custom mathematical axioms.
+These model/eligibility results do not establish Lean realization of Scala or
+prime-filter transitions. Duplicate removed values conservatively overcount
+in the finite destruction bound; a duplicate-free list gives a set count.
+
+| Declaration | Module | Statement |
+|---|---|---|
+| `PrimeNumbers.filtering_preserves_two_gap_with_surviving_endpoints` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | Actual list filtering preserves a consecutive two-gap occurrence when both endpoints survive. |
+| `PrimeNumbers.gap_block_with_sum_two_and_entries_at_least_two_is_singleton` | [AbsenceStability.lean](lean/PrimeNumbers/AbsenceStability.lean) | A block with every entry at least two and sum two is exactly [2]. |
+| `PrimeNumbers.separated_values_between_two_gap_endpoints_are_empty` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | Separation of at least two forbids intermediate source values between endpoints at distance two. |
+| `PrimeNumbers.two_gap_endpoints_in_separated_source_are_adjacent` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | An ordered pair at distance two in a source separated by at least two is consecutive. |
+| `PrimeNumbers.filtering_cannot_create_two_gap_in_separated_values` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | A two-gap after actual filtering already occurred adjacently in the separated source. |
+| `PrimeNumbers.two_gap_occurs_after_filtering_iff_original_gap_and_endpoints_survive` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | Exact linear filtering criterion under explicit source separation. |
+| `PrimeNumbers.strictly_increasing_values_surviving_filter_two_are_separated` | [GapFilterAdjacency.lean](lean/PrimeNumbers/GapFilterAdjacency.lean) | Strictly increasing values not divisible by two are separated by at least two. |
