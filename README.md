@@ -483,6 +483,25 @@ verification is pending.
 
 ## Running the Formal Verification
 
+### Checking Lean proofs with Docker
+
+With Docker and Compose v2 running Linux containers, check all Lean proofs from
+the repository root:
+
+```sh
+docker compose run --build --rm lean
+```
+
+To check one module and its imports:
+
+```sh
+docker compose run --build --rm lean PrimeNumbers/CopyGapSurvival.lean
+```
+
+No host Lean installation is required. The first build downloads the pinned
+toolchain and dependencies; subsequent builds reuse Docker's cache. See the
+[Lean instructions](lean/README.md) for offline execution and checked scopes.
+
 ### Running Locally
 
 - Scala 3.4.0

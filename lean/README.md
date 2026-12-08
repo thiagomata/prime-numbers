@@ -5,11 +5,46 @@ articles. Seven property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, and **Actual Filter Adjacency**.
-There are 66 checked theorem declarations,
+There are 67 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
-## Build and inspect
+## Check with Docker
+
+With Docker and Compose v2 running Linux containers, run from the repository root:
+
+```sh
+docker compose run --build --rm lean
+```
+
+To check one module and its imports:
+
+```sh
+docker compose run --build --rm lean PrimeNumbers/CopyGapSurvival.lean
+```
+
+No host Lean, elan, Mathlib cache, or temporary installation path is required.
+The first image build needs internet access to download official Lean 4.19.0,
+the manifest-pinned dependencies, and the matching Mathlib proof cache. Later
+builds reuse Docker's cached layers. The build context excludes the host `.lake`
+directory and compiled Lean artifacts.
+
+Compose mounts the current proof sources read-only; generated files stay inside
+the disposable container. A selected module builds its imports automatically.
+The Lean service has a separate profile, preserving the default Stainless service.
+
+The built image also contains a snapshot of the proofs. Check that snapshot
+without network access or source mounts:
+
+```sh
+docker run --rm --network none prime-numbers-lean:4.19.0
+```
+
+Rebuild the image to refresh its snapshot after changing sources. Both the full
+and selected-module checks passed offline on native Linux ARM64 and on Linux
+AMD64 under emulation. The image is built locally; no registry image is published.
+
+## Native build and inspection
 
 Install [Lean through elan](https://lean-lang.org/install/manual/), then run
 from this directory:
@@ -42,7 +77,7 @@ LEAN
 
 The committed `lean-toolchain` pins Lean **4.19.0**. Lake is bundled with Lean.
 Mathlib **4.19.0** is pinned with exact transitive revisions in the Lake manifest.
-Its sources and selected proof cache are installed; all 66 proofs and the
+Its sources and selected proof cache are installed; all 67 proofs and the
 selected Mathlib imports check. Development now follows
 the [Gap Dynamics dependency inventory](GapDynamicsCoverage.md).
 The existing axiom reports use only standard Lean axioms:
@@ -63,17 +98,8 @@ The existing axiom reports use only standard Lean axioms:
 These are propositional extensionality, quotient soundness, and classical
 choice. No theorem depends on `sorryAx` or a custom mathematical axiom.
 
-For the isolated installation used in this experiment, first set the following
-in the current shell, then run the commands above:
-
-```sh
-export ELAN_HOME=/private/tmp/prime-lean-elan
-export PATH="$ELAN_HOME/bin:$PATH"
-```
-
-That temporary installation may disappear after system cleanup. The pinned
-project also works with a normal elan installation; no default toolchain or
-shell-profile modification is required by the project.
+The committed toolchain file selects the version through a normal elan
+installation; no project-specific `ELAN_HOME` is needed.
 
 ## Checked properties
 
@@ -191,7 +217,12 @@ are checked; cyclic realization remains pending.
 The conditional actual-copy bridge in [CopyGapSurvival.lean](PrimeNumbers/CopyGapSurvival.lean)
 counts retained candidate indices using actual filtered-scanner membership. It
 requires every candidate copy to occur in the source and source separation; it
-does not yet construct the cyclic expansion.
+does not yet construct the cyclic expansion. A further checked theorem derives
+those premises for a concrete expansion of an internal source two-gap from
+strict canonical ordering, values below an even period, filter-two eligibility,
+and coprimality to the next filter. Exactly filter minus two distinct starts
+survive for that family. Cyclic boundary gaps and the global recurrence remain
+pending.
 
 ## Copy-index filter law
 
