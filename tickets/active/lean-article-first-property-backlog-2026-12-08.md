@@ -112,9 +112,13 @@ mark existing Scala/Stainless proof, mark Lean status, then schedule.
 Refine `lean/ArticlePropertyCoverage.md` Priority 2 inventory:
 1. Complete Chapter 6 `sieve-sequence.md` mapping by cross-checking article
    evidence map against `OBJECTS.md`/source names (especially §4/§5.4/§6.3-6.4).
-2. Add `articles/chapter6/relaxed-almost-prime.md` property inventory.
-3. Add Chapter 7 survival-frontiers article inventories.
-4. Then inventory Chapters 2-5 foundational article properties.
+2. Refine `relaxed-almost-prime.md` rows to concrete lemma/definition targets
+   (split finite identities from asymptotic/conditional claims).
+3. Refine Chapter 7 survival-frontiers rows by mapping Appendix A proof records
+   to candidate Lean theorem statements.
+4. Inventory Chapters 2-5 foundational article properties (modulo/list/cycle/integral/Euclid).
+5. After toolchain is available, convert highest-priority pending rows into
+   one-lemma-per-cycle Lean work tickets.
 
 No Lean source changes until `lake`/`elan` build path is available.
 
@@ -131,3 +135,4 @@ No Lean source changes until `lake`/`elan` build path is available.
 | 2026-12-08 | User requested Lean proofs for all properties, prioritized by article-required properties. | Created this backlog ticket; set Gap Dynamics as Priority 1 and defined cross-article inventory process. |
 | 2026-12-08 | Lean build cannot run in current environment (`lake`/`elan` missing). | Recorded blocker; restricted next step to inventory/docs work until toolchain path is available. |
 | 2026-12-08 | Gap Dynamics already has a reusable coverage pattern (`checked/partial/pending/conditional/open` by article section). | Added `lean/ArticlePropertyCoverage.md` with Gap Dynamics status and initial Chapter 6 `sieve-sequence.md` property mapping. |
+| 2026-12-08 | Relaxed-almost-prime and survival-frontiers contain mixed finite, asymptotic, empirical, and refuted-route material. | Added first-pass inventories with explicit `pending/conditional/open/n/a` classification to avoid overstating proof targets. |

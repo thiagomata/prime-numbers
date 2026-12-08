@@ -62,16 +62,52 @@ First-pass mapping (Scala references to refine against article evidence map / OB
 | §6.4 | Conditional next-cycle reconstruction | pending | `SpecSieveSeqNextProperties`, `SpecSieveSeqPeriodProperties` |
 | §7 | Proof boundary items | pending/open | must mirror article boundary honestly; do not promote boundary items to checked claims |
 
+## Priority 2 — Chapter 6: Relaxed Almost-Prime (adjacent)
+
+Article: `articles/chapter6/relaxed-almost-prime.md`
+
+First-pass inventory (needs refinement to exact theorem/lemma objects):
+
+| Article section | Property / obligation | Lean status | Notes |
+|---|---|---|---|
+| §2 | Relaxed candidate weight / setup definitions | pending | Definitions first; should mirror article notation carefully. |
+| §3 | Relaxed positivity implies prime-plus-almost-prime production | pending | Finite/logical implication target once definitions exist. |
+| §4 | Exact divisor local factor and boundary remainder | pending | Finite arithmetic/combinatorial identity target. |
+| §5 | Shifted divisor discrepancy | pending/conditional | Split exact finite identities from asymptotic/estimate inputs. |
+| §6 | Exact bilinear character decomposition | pending | Algebraic decomposition target; verify finite hypotheses explicitly. |
+| §7 | Refuted route: scalar-density Type-II orthogonality | n/a (negative result) | Do not prove as positive theorem; record as refuted route/boundary note. |
+| §8 | Correct remaining program | open/conditional | Program/obligations, not theorem claims. |
+| §9 | Claim boundary | n/a | Must remain explicit in Lean coverage. |
+
 ## Priority 2 — Chapter 6: Other articles
 
-- `articles/chapter6/relaxed-almost-prime.md`: inventory pending.
 - `articles/chapter6/draft-continuous-divisor-sieve.md`: draft; inventory pending after stable claim extraction.
 
-## Priority 2 — Chapter 7
+## Priority 2 — Chapter 7: Survival Frontiers
 
-- `articles/chapter7/survival-frontiers.md`: inventory pending.
-- `articles/chapter7/survival-frontiers-detailed.md`: inventory pending.
-- `articles/chapter7/draft-batched-twin-survival.md`: draft; inventory pending.
+Article: `articles/chapter7/survival-frontiers.md` (detailed companion: `survival-frontiers-detailed.md`)
+
+First-pass inventory (model/probability claims; classify finite vs analytic/probabilistic assumptions explicitly):
+
+| Article section | Property / obligation | Lean status | Notes |
+|---|---|---|---|
+| §2 | Companion model definitions/notation | pending | Lean definitions needed before theorems. |
+| §3.1 | Global persistence independent of allocation | pending | Finite/product argument candidate. |
+| §3.2 | Local destruction relative to random | pending | Define hazard/targeting terms precisely. |
+| §3.3 | General cumulative local-hazard law | pending | Finite/cohort law candidate; check assumptions. |
+| §3.4 | Every fixed finite worsening factor survives | pending | Asymptotic/product-threshold statement; separate finite lemmas. |
+| §3.5 | Logarithmically growing worsening has two thresholds | pending/conditional | Needs explicit asymptotic assumptions. |
+| §3.6 | Relative-to-random phase diagram | pending/conditional | Derived from previous laws; not a separate primitive proof target. |
+| §4.1-4.5 | Adversarial/random absolute-share boundaries/phase diagram | pending | Mix of finite and asymptotic claims. |
+| §4.6-4.7 | Percentage-specification caveats | n/a (conceptual) | Boundary/definition guidance, not theorem. |
+| §5 | Protective-parent allocation results | pending | Several finite/allocation lemmas; map individually. |
+| §6 | Allocation mechanisms and local damage | pending | Definitions + finite hazard comparisons. |
+| §7 | Exact-quota companion processes / logarithmic skew frontier | pending/conditional | CRT/quota model plus asymptotic frontier. |
+| §8 | Relation to real sieve (empirical) | n/a (empirical) | Keep empirical; do not convert to theorem claim. |
+| §9-11 | Limitations/future work | n/a | Not proof targets. |
+| Appendix A | Selected proof records | pending | Good source for finite Lean theorem candidates. |
+
+Draft: `articles/chapter7/draft-batched-twin-survival.md` — inventory pending after stable claim extraction.
 
 ## Priority 2 — Chapters 2-5
 
