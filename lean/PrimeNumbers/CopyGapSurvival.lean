@@ -332,6 +332,25 @@ theorem everyCopiedBoundaryGapOccursInConcreteExpansion
     originalValues oldPeriod (nextFilter + 1) copyIndex originalValuesNonempty
     boundaryGapCrossesPeriod nextCopyIsInRange
 
+theorem cyclic_two_gap_copy_occurs_in_concrete_expansion
+    (originalValues : List Nat) (oldPeriod numberOfCopies copyIndex gapStart : Nat)
+    (originalValuesNonempty : originalValues ≠ [])
+    (copyAndNextCopyAreInRange : copyIndex + 1 < numberOfCopies)
+    (gapStartIsInternalOrBoundary :
+      gapStart ∈ linearTwoGapStarts originalValues ∨
+        (gapStart = originalValues.getLast originalValuesNonempty ∧
+          originalValues.getLast originalValuesNonempty + 2 =
+            originalValues.head originalValuesNonempty + oldPeriod)) :
+    gapStart + copyIndex * oldPeriod ∈
+      linearTwoGapStarts (expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies) := by
+  rcases gapStartIsInternalOrBoundary with internalGapOccurs | ⟨gapStartIsLastValue, boundaryGapCrossesPeriod⟩
+  · exact internal_two_gap_copy_occurs_in_concrete_expansion
+      originalValues gapStart oldPeriod numberOfCopies copyIndex internalGapOccurs (by omega)
+  · subst gapStartIsLastValue
+    exact cyclicBoundaryTwoGapCopyOccursInConcreteExpansion
+      originalValues oldPeriod numberOfCopies copyIndex originalValuesNonempty
+      boundaryGapCrossesPeriod copyAndNextCopyAreInRange
+
 theorem concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts
     (originalValues : List Nat) (oldPeriod nextFilter : Nat)
     [NeZero nextFilter]

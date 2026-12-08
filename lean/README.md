@@ -5,7 +5,7 @@ articles. Seven property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, and **Actual Filter Adjacency**.
-There are 74 checked theorem declarations,
+There are 79 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 

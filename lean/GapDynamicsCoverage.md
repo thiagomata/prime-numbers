@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 74 theorem declarations, including supporting
+The project currently checks 79 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -35,7 +35,7 @@ substitute for checked Lean declarations.
 
 | Article location | Required dependency | Current Lean evidence and remaining work |
 |---|---|---|
-| §3.1 | Exact global 2-gap count | Pending: accepted-residue/gap-start correspondence, local allowed-class counts, CRT bijection, product cardinality and empty-product case. |
+| §3.1 | Exact global 2-gap count | Partial: [GlobalGapCount.lean](PrimeNumbers/GlobalGapCount.lean) checks the one-period endpoint count `period - 2` for every modulus greater than two, the odd-prime residue count, the factor-two count, and two-factor CRT multiplicativity of the unit-pair count. Pending: induction over the prime list/primorial, empty-product case, and the bridge from the actual accepted-values list to the coprime-residue count. |
 | §3.2 | Exact copy-index law | Checked for natural copy indices: explicit distinct phases, exact struck/survivor counts in every translated complete run, and the finite-run ceiling bound. |
 | §3.3 | Batched survival | Pending: CRT count, injective lifts and proof that filtering creates no new 2-gaps. |
 | §3.4 | `(2,4,2)` cluster count | Pending: four distinct endpoint classes, base wheel, merge exclusions, recurrence and product. |
@@ -65,6 +65,6 @@ Strict ordering plus filter-two eligibility now implies the separation premise. 
 
 The actual linear population-list equality is checked: scanning a divisibility-filtered separated source equals filtering its original scanner starts by both endpoint survival conditions. Strict ordering supplies order and uniqueness, so this equality preserves multiplicity. Cyclic expansion/lifting remains separate.
 
-[CopyGapSurvival.lean](PrimeNumbers/CopyGapSurvival.lean) connects actual filtered-scanner membership to the complete-run index count for one fixed old two-gap family. Its conditional theorems require every source copy to occur and expanded-source separation; the distinct-value image count uses derived period positivity and injectivity. The concrete internal-gap theorem now derives these premises from strictly increasing canonical source values below an even period, source filter-two eligibility, and coprimality to the next filter. It checks exactly filter minus two distinct surviving starts for that family. Cyclic boundary gaps, full sieve realization, and the global recurrence remain pending.
+[CopyGapSurvival.lean](PrimeNumbers/CopyGapSurvival.lean) connects actual filtered-scanner membership to the complete-run index count for one fixed old two-gap family. Its conditional theorems require every source copy to occur and expanded-source separation; the distinct-value image count uses derived period positivity and injectivity. The concrete internal-gap theorem now derives these premises from strictly increasing canonical source values below an even period, source filter-two eligibility, and coprimality to the next filter. It checks exactly filter minus two distinct surviving starts for that family. The cyclic last-to-first-plus-period boundary gap is now covered by the same small-lemma strategy: endpoint arithmetic, range decomposition, adjacent copy blocks in the flattened expansion, boundary-pair occurrence, and the filter-minus-two count over an augmented expansion. Full sieve realization and the global recurrence remain pending.
 
-Concrete internal-copy occurrence is checked: each internal source two-gap remains contiguous in every in-range translated block and flattened expansion. This does not cover the old cyclic last-to-first-plus-period gap.
+Concrete internal-copy occurrence is checked: each internal source two-gap remains contiguous in every in-range translated block and flattened expansion. The old cyclic last-to-first-plus-period gap is also checked: the boundary pair is adjacent across two consecutive copy blocks, and a unified occurrence lemma covers both internal and boundary starts with an explicit disjunctive source premise.

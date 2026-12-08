@@ -6,3 +6,4 @@ import PrimeNumbers.ClosePairMatchingAttrition
 import PrimeNumbers.TwoGapCopyFilters
 import PrimeNumbers.GapFilterAdjacency
 import PrimeNumbers.CopyGapSurvival
+import PrimeNumbers.GlobalGapCount

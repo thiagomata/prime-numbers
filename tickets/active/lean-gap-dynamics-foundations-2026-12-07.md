@@ -1,7 +1,7 @@
 # Lean Foundations for Gap Dynamics
 
 **Created:** 2026-12-07
-**Updated:** 2026-12-08
+**Updated:** 2026-12-09
 **Status:** In progress
 
 ## START HERE
@@ -42,7 +42,7 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 ## Current State
 
 Baseline is green on current HEAD (`just verify-lean` with isolated elan:
-`ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 74 checked
+`ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
 `theorem` declarations (`grep -R "^theorem " lean/PrimeNumbers | wc -l`).
 `CopyGapSurvival.lean` includes the concrete internal-family discharge:
 `concrete_expansion_of_internal_two_gap_has_filter_minus_two_surviving_starts`.
@@ -59,10 +59,28 @@ Cyclic boundary case is now discharged by small lemmas:
 (composed count from source boundary premise). The boundary case uses an
 augmented expansion with `nextFilter + 1` blocks.
 
-Remaining gap for §3.2 actual bridge: explicit start-window restriction for
-cyclic cases and a unified statement covering all old two-gap starts
-(internal + cyclic boundary) with clear source representation. Global family
-partition/CRT counts remain pending (§3.1/§3.3). No source-sieve Scala
+The unified occurrence statement
+`cyclic_two_gap_copy_occurs_in_concrete_expansion` now covers both families with
+one explicit source premise: either the start is internal
+(`gapStart ∈ linearTwoGapStarts originalValues`) or it is the last value with the
+wrapping condition `last + 2 = first + oldPeriod`. The start window is explicit:
+`copyIndex + 1 < numberOfCopies` ensures the right endpoint of a boundary pair
+lies in the next copy block.
+
+Remaining gap for §3.2: the explicit start-window restriction is now expressed
+by the `copyIndex + 1 < numberOfCopies` hypothesis rather than a separate
+windowed Finset; decide whether the article needs a separate windowed statement
+or whether this hypothesis suffices.
+
+§3.1 has started in `GlobalGapCount.lean` with four checked building blocks:
+`odd_endpoint_residue_count_in_one_period` (exactly `period - 2` residues keep
+both endpoints indivisible for any modulus greater than two),
+`odd_prime_two_gap_start_residue_count` (odd prime factor count),
+`two_two_gap_start_residue_count` (factor two contributes one class), and
+`two_gap_start_residue_count_multiplies` (two-factor CRT multiplicativity via
+the `ZMod.chineseRemainder` ring equivalence). Remaining: induction over the
+prime list/primorial, the empty odd-prime product, and the bridge from the
+actual accepted-values list to the coprime-residue count. No source-sieve Scala
 refinement or full article verification is claimed.
 
 ## Article Dependency Plan
@@ -181,17 +199,16 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
-Prove one small lemma showing the cyclic boundary 2-gap appears as an adjacent
-`linearTwoGapStarts` occurrence in
-`expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies` when
-`copyIndex` and `copyIndex + 1` are both in range. Use explicit source
-first/last values and the already-proved
-`cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint` for the endpoint
-equation; keep list-decomposition proof readable (small named helper lemmas if
-needed, one per cycle).
+§3.1 partial results are checked (one-period count, odd prime count, factor
+two, two-factor CRT multiplicativity). Next small lemma: extend the product
+count from two factors to a list of pairwise coprime factors by induction,
+using `two_gap_start_residue_count_multiplies` as the step and the empty-list
+case as the base. Then instantiate on the primorial `∏ q in primesBelow p, q`
+and prove the empty odd-prime product case. Keep the actual accepted-values
+list bridge as a separate explicit obligation.
 
-Validation: `just verify-lean PrimeNumbers/CopyGapSurvival.lean` then
-`just verify-lean` (with isolated elan env) green after that single lemma.
+Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean`
+(with isolated elan env) green after each single lemma.
 
 ## Learning Log
 
@@ -262,3 +279,6 @@ Validation: `just verify-lean PrimeNumbers/CopyGapSurvival.lean` then
 | 2026-12-08 | Concrete expanded separation checked by order/parity composition;66 green. | Discharge actual copied-family source premises for internal old gaps; cyclic augmented-block case next. |
 | 2026-12-08 | Baseline reconfirmed on current HEAD with isolated elan (`ELAN_HOME=/private/tmp/prime-lean-elan`, `just verify-lean`) green; source now has 67 theorem declarations and the internal-family concrete discharge theorem already exists. | Ticket state refreshed; next micro-goal is one cyclic-boundary adjacency lemma in `CopyGapSurvival.lean`. |
 | 2026-12-08 | Cyclic boundary endpoint arithmetic is linear after generalizing `copyIndex * sourcePeriod`; raw omega failed on the Nat product. | Added `cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint` in `CopyGapSurvival.lean`; direct module check and full `just verify-lean` green (68 theorem declarations). Next step is the actual boundary adjacency occurrence lemma. |
+| 2026-12-08 | Small-lemma decomposition closed the cyclic boundary case: range split, adjacent blocks, boundary pair, complete-run occurrence, and count discharge all checked; committed as `d479fe5e`. | Docs updated to 74 declarations; §3.2 boundary family complete. |
+| 2026-12-09 | Unified occurrence lemma `cyclic_two_gap_copy_occurs_in_concrete_expansion` checked first attempt by case split on the disjunctive source premise; the boundary branch is `cyclicBoundaryTwoGapCopyOccursInConcreteExpansion` with the range hypothesis. | Direct module check and full `just verify-lean` green (75 theorem declarations). Next: §3.1 global count, starting with the accepted-endpoint characterization. |
+| 2026-12-09 | New module `GlobalGapCount.lean`: one-period endpoint count `period - 2` checked by transporting the ZMod complete-run count to `Finset.range`; odd-prime unit-pair count checked via a `card_bij` between ZMod phases and filtered range residues; factor two closed by kernel `decide`; two-factor CRT multiplicativity checked with `ZMod.chineseRemainder`, `Prod.isUnit_iff` and `Finset.card_bij`. | Direct module check and full `just verify-lean` green (79 theorem declarations). Next: list-induction product count and primorial instantiation; document that `norm_num` is not imported and core `map_ofNat` is the substitute. |
