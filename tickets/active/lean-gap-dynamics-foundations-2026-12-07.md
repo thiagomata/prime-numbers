@@ -6,11 +6,10 @@
 
 ## START HERE
 
-User requested commit, push and a draft PR before completion. Proof development
-paused at51 checked declarations. Gap Dynamics finite Nat copy-index law and
-conditional actual linear filtering bridges are green. The proposed divisibility
-filter specialization has not been added. Resume after publication of the draft
-with cyclic/expansion realization and CRT/global-count dependencies.
+User resumed proof development after commit4fe18edb and draft PR67. Baseline51
+build is green. Current micro-goal: specialize the checked actual linear
+filtering criterion to divisibility, then connect it with copy-phase counts.
+Keep cyclic/expansion realization and CRT/global-count obligations explicit.
 
 ## Goal
 
@@ -42,23 +41,19 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 ## Current State
 
-Branch codex/lean-math-articles-pilot,51 checked theorem declarations; direct and
-full1018-target build green. Final all51 axiom/source audit PASS: standard axioms
-only, no holes/custom axioms/native_decide/operator token. Prior34 exact axiom
-sets and25 frozen article-package hashes unchanged. The source includes:
-- finite copy-index law with exact translated-run counts and ceiling bound;
-- actual linear filtering adjacency iff original adjacency and both endpoints survive;
-- no-new-two-gap converse under source separation;
-- strict ordering plus filter-two eligibility implies that separation;
-- singleton provenance for sum-two blocks with entries at least two.
+Resumed after commit4fe18edb/draft PR67 (51 declarations); current source has66
+checked theorems, direct/full1019-target build green. New scanner is an actual
+ordered occurrence list; membership, actual filtered-population list equality
+and conditional indexed/distinct copied-start counts are checked. Concrete
+expansion is defined; internal copied adjacency, strict ordering, filter-two
+eligibility and two-unit separation are proved from explicit canonical source
+premises. Source order requires values below M; oddness requires even M.
 
-Actual expanded/cyclic sieve realization, cardinality correspondences and CRT
-remain pending. Earlier synchronized rotation citation, LaTeX/PDF and archive
-belong in this commit; newer article citations remain deferred. Exclude unrelated
-tickets/active/general-gap-fixed-separation-2026-10-28.md. Six completed task
-tickets and this active ticket accompany the Lean source. Draft PR must explain
-partial scope, progress, validation and next steps. Use clean starting feature
-branch as stacked base if master squash history would introduce unrelated diff.
+Next: combine constructed source facts with r−2 survival for an internal source
+gap. Cyclic final-to-first-plus-period pairs require a separate augmented-block
+and start-window proof; global family partition/CRT counts remain pending.
+No source-sieve Scala refinement or full article verification is claimed. New
+resumed work remains uncommitted; article bytes and unrelated ticket preserved.
 
 ## Article Dependency Plan
 
@@ -119,6 +114,10 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+Expansion strict-order attempt1 left map lambda applications opaque to omega in the inner block. Explicit change to translated additions and Nat.add_lt_add_right fixed it; direct/full64 green. Retrying the opaque tactic needs changed frontend normalization; the direct order lemma is preferred.
+
+Concrete internal-copy attempt1 failed direct and prematurely launched full gates: native Infix equality associates (before++pair)++after. Adding append_assoc before cons_append/nil_append fixed both conversions. Direct attempt2 was inspected green before full63 passed. Never launch dependent build before inspecting direct completion; retry old normalization only if the underlying representation changes.
+
 Adjacency attempt1 used reserved binder prefix; renamed to valuesBeforeGap/valuesAfterGap. A subsequent command used repository root rather than lean/ and found no default toolchain; correct-directory invocation passed without proof changes. Neither issue required a mathematical change.
 
 No new proof attempts. Do not replace library searches with hand-built CRT or
@@ -168,16 +167,11 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
-Next micro-goal: prove the no-new-2-gap bridge under explicit positive-even gap assumptions. Linear retained-endpoint adjacency is checked; notify user if complexity escalates.
-
-Search pinned Mathlib's CRT/ZMod equivalence APIs and read their bodies. For
-§3.1, specify accepted residues and the precise cyclic two-gap-start bijection
-before proving local allowed-class and CRT product counts. Preserve the empty
-odd-prime case and do not silently assume the gap/residue correspondence.
-Working macOS cache invocation: `lake env lean --run
-.lake/packages/mathlib/Cache/Main.lean get Mathlib.Data.ZMod.Basic
-Mathlib.Data.Finset.Card Mathlib.Tactic.Ring.Basic`, with the isolated elan and
-temporary cache environment. No Lake update or checkout is needed.
+Prove concrete r-block internal-family distinct-survivor count by61/63/66.
+Then address cyclic boundary occurrences using an extra block and explicit
+start-window restriction before claiming all old cyclic gaps are covered.
+Keep canonical source assumptions visible. Run Lean commands from lean/ with
+isolated elan. No article content edits during proof development.
 
 ## Learning Log
 
@@ -212,3 +206,37 @@ temporary cache environment. No Lake update or checkout is needed.
 | 2026-12-08 | Exact original-gap/endpoint-survival iff checked first attempt;50 green. | Establish separation from strict ordering and filter-two eligibility. |
 
 | 2026-12-08 | Sorted filter-two survivors are separated;51 green. Full51 audit and prior34/25-hash preservation PASS. | User requested commit/push/draft PR; pause new proofs, preserve unrelated ticket, document next steps. |
+
+| 2026-12-08 | Divisibility-filter adjacency specialization checked first attempt;52 green. | Add concrete linear population scanner, keeping cyclic and multiplicity obligations explicit. |
+
+| 2026-12-08 | Concrete linear scanner definition checks;52 theorems, no cyclic closing edge. | Prove source Sublist containment; standard Sublist.nodup supplies later distinctness without redundant lemma. |
+
+| 2026-12-08 | Scanner source-Sublist theorem checked first attempt;53 green. | Prove prepending retains scanner occurrences, then exact adjacency membership. |
+
+| 2026-12-08 | Prepending retains scanner Sublist checked first attempt;54 green. | Prefix induction gives explicit adjacent-pair scanner inclusion. |
+
+| 2026-12-08 | Literal adjacent-pair scanner inclusion checked first attempt;55 green. | Prove scanner membership supplies an actual adjacent source occurrence. |
+
+| 2026-12-08 | Scanner membership converse checked first attempt;56 green. | Combine checked directions into membership iff, then actual-filter population criterion. |
+
+| 2026-12-08 | Exact scanner membership iff checked;57 green, propext only. | Apply actual filtering criterion, then sorted extensionality with proved order and distinctness. |
+
+| 2026-12-08 | Actual scanner/filter membership criterion checked;58 green. | Prove list equality via strict sorting, with prior58 axiom audit before adding Sort import. |
+
+| 2026-12-08 | Actual filtered-scanner list equality checked;59 green, prior58 axiom sets preserved. | Apply copy-count theorem to actual indexed gap membership, preserving source/expansion premises. |
+
+| 2026-12-08 | Conditional actual copied-gap index count checked;60 green. | Prove distinct image count; retain expansion/source occurrence premises explicitly. |
+
+| 2026-12-08 | Distinct surviving copied-start image count checked first attempt;61 green. | Prove concrete translated/expanded source occurrence instead of assuming every copy. |
+
+| 2026-12-08 | Actual translation preserves adjacent two-gap occurrence checked;62 green. | Define concrete flattened copy blocks; handle internal and cyclic-boundary occurrences separately. |
+
+| 2026-12-08 | Concrete flattened expansion definition checks;62 theorem declarations. | Use actual block/pair Infix witnesses for internal copy occurrence; wrap-boundary case remains pending. |
+
+| 2026-12-08 | Internal-copy adjacency constructed;63 green after append association correction. Both failed gates and orchestration lesson recorded. | Prove expanded source ordering from canonical bounds, then oddness/separation and cyclic seams. |
+
+| 2026-12-08 | Expansion strict order checked after explicit additive-order correction;64 green. | Prove source oddness propagates through even-period translations, then derive separation. |
+
+| 2026-12-08 | Concrete expansion filter-two eligibility checked first attempt;65 green. | Compose actual expanded strict order and oddness into separation, then discharge internal-copy survival premises. |
+
+| 2026-12-08 | Concrete expanded separation checked by order/parity composition;66 green. | Discharge actual copied-family source premises for internal old gaps; cyclic augmented-block case next. |

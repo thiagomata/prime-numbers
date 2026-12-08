@@ -1,6 +1,17 @@
 import Init
+import Mathlib.Data.List.Sort
 
 namespace PrimeNumbers
+
+def linearTwoGapStarts (acceptedValues : List Nat) : List Nat :=
+  match acceptedValues with
+  | [] => []
+  | [_] => []
+  | firstValue :: secondValue :: remainingValues =>
+    if secondValue = firstValue + 2 then
+      firstValue :: linearTwoGapStarts (secondValue :: remainingValues)
+    else
+      linearTwoGapStarts (secondValue :: remainingValues)
 
 theorem filtering_preserves_two_gap_with_surviving_endpoints
     (valuesBeforeGap valuesAfterGap : List Nat) (gapStart : Nat) (keep : Nat → Bool)
@@ -121,5 +132,172 @@ theorem strictly_increasing_values_surviving_filter_two_are_separated
     everyValueSurvivesFilterTwo laterValue laterValueOccurs
   simp only [Nat.dvd_iff_mod_eq_zero] at earlierValueIsNotDivisibleByTwo laterValueIsNotDivisibleByTwo
   omega
+
+theorem two_gap_occurs_after_divisibility_filter_iff_original_gap_and_neither_endpoint_is_divisible
+    (originalValues : List Nat) (gapStart nextFilter : Nat)
+    (valuesAreSeparated : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue + 2 ≤ laterValue)) :
+    (∃ valuesBeforeGap valuesAfterGap,
+      originalValues.filter (fun value => decide (¬ nextFilter ∣ value)) =
+        valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap) ↔
+    (∃ valuesBeforeGap valuesAfterGap, originalValues =
+      valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap) ∧
+        ¬ nextFilter ∣ gapStart ∧ ¬ nextFilter ∣ gapStart + 2 := by
+  simpa only [decide_eq_true_eq] using
+    (two_gap_occurs_after_filtering_iff_original_gap_and_endpoints_survive
+      originalValues gapStart (fun value => decide (¬ nextFilter ∣ value)) valuesAreSeparated)
+
+theorem linear_two_gap_starts_form_sublist_of_accepted_values
+    (acceptedValues : List Nat) :
+    (linearTwoGapStarts acceptedValues).Sublist acceptedValues := by
+  induction acceptedValues with
+  | nil => simp [linearTwoGapStarts]
+  | cons firstValue remainingValues tailStartsFormSublist =>
+    cases remainingValues with
+    | nil => simp [linearTwoGapStarts]
+    | cons secondValue remainingValues =>
+      change (if secondValue = firstValue + 2 then
+        firstValue :: linearTwoGapStarts (secondValue :: remainingValues)
+      else linearTwoGapStarts (secondValue :: remainingValues)).Sublist
+        (firstValue :: secondValue :: remainingValues)
+      split
+      · exact tailStartsFormSublist.cons₂ firstValue
+      · exact tailStartsFormSublist.cons firstValue
+
+theorem linear_two_gap_starts_are_preserved_when_prepending_a_value
+    (acceptedValues : List Nat) (prependedValue : Nat) :
+    (linearTwoGapStarts acceptedValues).Sublist
+      (linearTwoGapStarts (prependedValue :: acceptedValues)) := by
+  cases acceptedValues with
+  | nil => simp [linearTwoGapStarts]
+  | cons firstValue remainingValues =>
+    change (linearTwoGapStarts (firstValue :: remainingValues)).Sublist
+      (if firstValue = prependedValue + 2 then
+        prependedValue :: linearTwoGapStarts (firstValue :: remainingValues)
+      else linearTwoGapStarts (firstValue :: remainingValues))
+    split
+    · exact (List.Sublist.refl _).cons prependedValue
+    · exact List.Sublist.refl _
+
+theorem start_of_adjacent_two_gap_occurs_in_linear_two_gap_starts
+    (valuesBeforeGap valuesAfterGap : List Nat) (gapStart : Nat) :
+    gapStart ∈ linearTwoGapStarts
+      (valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap) := by
+  induction valuesBeforeGap with
+  | nil => simp [linearTwoGapStarts]
+  | cons firstValue valuesBeforeGap gapOccursAfterRemainingPrefix =>
+    exact (linear_two_gap_starts_are_preserved_when_prepending_a_value
+      (valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap) firstValue).subset
+        gapOccursAfterRemainingPrefix
+
+theorem linear_two_gap_start_has_adjacent_source_occurrence
+    (acceptedValues : List Nat) (gapStart : Nat) :
+    gapStart ∈ linearTwoGapStarts acceptedValues →
+      ∃ valuesBeforeGap valuesAfterGap,
+        acceptedValues = valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap := by
+  induction acceptedValues with
+  | nil =>
+    intro gapStartOccurs
+    simp [linearTwoGapStarts] at gapStartOccurs
+  | cons firstValue remainingValues tailMembershipGivesOccurrence =>
+    intro gapStartOccurs
+    cases remainingValues with
+    | nil => simp [linearTwoGapStarts] at gapStartOccurs
+    | cons secondValue remainingValues =>
+      have tailMembershipGivesSourceOccurrence
+          (gapStartOccursInTail : gapStart ∈ linearTwoGapStarts (secondValue :: remainingValues)) :
+          ∃ valuesBeforeGap valuesAfterGap,
+            firstValue :: secondValue :: remainingValues =
+              valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap := by
+        obtain ⟨valuesBeforeGap, valuesAfterGap, tailDecomposition⟩ :=
+          tailMembershipGivesOccurrence gapStartOccursInTail
+        refine ⟨firstValue :: valuesBeforeGap, valuesAfterGap, ?_⟩
+        simpa only [List.cons_append] using
+          congrArg (fun values : List Nat => firstValue :: values) tailDecomposition
+      change gapStart ∈ (if secondValue = firstValue + 2 then
+        firstValue :: linearTwoGapStarts (secondValue :: remainingValues)
+      else linearTwoGapStarts (secondValue :: remainingValues)) at gapStartOccurs
+      by_cases firstPairIsTwoGap : secondValue = firstValue + 2
+      · rw [if_pos firstPairIsTwoGap] at gapStartOccurs
+        rcases List.mem_cons.mp gapStartOccurs with gapStartIsFirstValue | gapStartOccursInTail
+        · refine ⟨[], remainingValues, ?_⟩
+          simp only [List.nil_append]
+          rw [gapStartIsFirstValue, firstPairIsTwoGap]
+        · exact tailMembershipGivesSourceOccurrence gapStartOccursInTail
+      · rw [if_neg firstPairIsTwoGap] at gapStartOccurs
+        exact tailMembershipGivesSourceOccurrence gapStartOccurs
+
+theorem linear_two_gap_start_membership_iff_adjacent_source_occurrence
+    (acceptedValues : List Nat) (gapStart : Nat) :
+    gapStart ∈ linearTwoGapStarts acceptedValues ↔
+      ∃ valuesBeforeGap valuesAfterGap,
+        acceptedValues = valuesBeforeGap ++ gapStart :: (gapStart + 2) :: valuesAfterGap := by
+  constructor
+  · exact linear_two_gap_start_has_adjacent_source_occurrence acceptedValues gapStart
+  · rintro ⟨valuesBeforeGap, valuesAfterGap, sourceDecomposition⟩
+    rw [sourceDecomposition]
+    exact start_of_adjacent_two_gap_occurs_in_linear_two_gap_starts
+      valuesBeforeGap valuesAfterGap gapStart
+
+theorem linear_two_gap_start_survives_divisibility_filter_iff
+    (originalValues : List Nat) (gapStart nextFilter : Nat)
+    (valuesAreSeparated : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue + 2 ≤ laterValue)) :
+    gapStart ∈ linearTwoGapStarts
+      (originalValues.filter (fun value => decide (¬ nextFilter ∣ value))) ↔
+    gapStart ∈ linearTwoGapStarts originalValues ∧
+      ¬ nextFilter ∣ gapStart ∧ ¬ nextFilter ∣ gapStart + 2 := by
+  rw [linear_two_gap_start_membership_iff_adjacent_source_occurrence,
+    two_gap_occurs_after_divisibility_filter_iff_original_gap_and_neither_endpoint_is_divisible
+      originalValues gapStart nextFilter valuesAreSeparated,
+    ← linear_two_gap_start_membership_iff_adjacent_source_occurrence]
+
+theorem linear_two_gap_starts_after_divisibility_filter_equal_retained_original_starts
+    (originalValues : List Nat) (nextFilter : Nat)
+    (valuesAreSeparated : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue + 2 ≤ laterValue)) :
+    linearTwoGapStarts (originalValues.filter (fun value => decide (¬ nextFilter ∣ value))) =
+      (linearTwoGapStarts originalValues).filter
+        (fun gapStart => decide (¬ nextFilter ∣ gapStart ∧ ¬ nextFilter ∣ gapStart + 2)) := by
+  have originalValuesStrictlyIncrease : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue < laterValue) :=
+    valuesAreSeparated.imp (by
+      intro earlierValue laterValue valuesAreAtLeastTwoApart
+      omega)
+  have originalStartsStrictlyIncrease : (linearTwoGapStarts originalValues).Pairwise
+      (fun earlierValue laterValue => earlierValue < laterValue) :=
+    List.Pairwise.sublist (linear_two_gap_starts_form_sublist_of_accepted_values originalValues)
+      originalValuesStrictlyIncrease
+  have filteredValuesStrictlyIncrease := List.Pairwise.filter
+    (fun value => decide (¬ nextFilter ∣ value)) originalValuesStrictlyIncrease
+  have filteredStartsStrictlyIncrease := List.Pairwise.sublist
+    (linear_two_gap_starts_form_sublist_of_accepted_values
+      (originalValues.filter (fun value => decide (¬ nextFilter ∣ value))))
+    filteredValuesStrictlyIncrease
+  have retainedOriginalStartsStrictlyIncrease := List.Pairwise.filter
+    (fun gapStart => decide (¬ nextFilter ∣ gapStart ∧ ¬ nextFilter ∣ gapStart + 2))
+    originalStartsStrictlyIncrease
+  apply List.Sorted.eq_of_mem_iff
+    (r := fun earlierValue laterValue : Nat => earlierValue < laterValue)
+    filteredStartsStrictlyIncrease retainedOriginalStartsStrictlyIncrease
+  intro gapStart
+  rw [linear_two_gap_start_survives_divisibility_filter_iff
+    originalValues gapStart nextFilter valuesAreSeparated]
+  simp only [List.mem_filter, decide_eq_true_eq]
+
+theorem translating_values_preserves_linear_two_gap_occurrence
+    (originalValues : List Nat) (gapStart translation : Nat)
+    (gapOccurs : gapStart ∈ linearTwoGapStarts originalValues) :
+    gapStart + translation ∈
+      linearTwoGapStarts (originalValues.map (fun value => value + translation)) := by
+  obtain ⟨valuesBeforeGap, valuesAfterGap, sourceDecomposition⟩ :=
+    linear_two_gap_start_has_adjacent_source_occurrence originalValues gapStart gapOccurs
+  rw [sourceDecomposition, List.map_append, List.map_cons, List.map_cons]
+  have translatedRightEndpoint : gapStart + 2 + translation = gapStart + translation + 2 :=
+    Nat.add_right_comm gapStart 2 translation
+  rw [translatedRightEndpoint]
+  exact start_of_adjacent_two_gap_occurs_in_linear_two_gap_starts
+    (valuesBeforeGap.map (fun value => value + translation))
+    (valuesAfterGap.map (fun value => value + translation)) (gapStart + translation)
 
 end PrimeNumbers

@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 51 theorem declarations, including supporting
+The project currently checks 66 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -62,3 +62,9 @@ The linear adjacency bridge is checked in [GapFilterAdjacency.lean](PrimeNumbers
 The exact conditional linear criterion is checked: filtered adjacency iff original adjacency and both Boolean endpoint survival facts.
 
 Strict ordering plus filter-two eligibility now implies the separation premise. Establishing these premises for expanded cyclic sieve populations remains pending.
+
+The actual linear population-list equality is checked: scanning a divisibility-filtered separated source equals filtering its original scanner starts by both endpoint survival conditions. Strict ordering supplies order and uniqueness, so this equality preserves multiplicity. Cyclic expansion/lifting remains separate.
+
+[CopyGapSurvival.lean](PrimeNumbers/CopyGapSurvival.lean) connects actual filtered-scanner membership to the complete-run index count for one fixed old two-gap family. Every source copy occurring and expanded-source separation remain explicit premises; the distinct-value image count is also checked using derived period positivity and injectivity. Actual expansion construction remains pending.
+
+Concrete internal-copy occurrence is checked: each internal source two-gap remains contiguous in every in-range translated block and flattened expansion. This does not cover the old cyclic last-to-first-plus-period gap.

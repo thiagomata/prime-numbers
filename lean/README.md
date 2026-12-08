@@ -5,7 +5,7 @@ articles. Seven property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, and **Actual Filter Adjacency**.
-There are 51 checked theorem declarations,
+There are 66 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
@@ -42,7 +42,7 @@ LEAN
 
 The committed `lean-toolchain` pins Lean **4.19.0**. Lake is bundled with Lean.
 Mathlib **4.19.0** is pinned with exact transitive revisions in the Lake manifest.
-Its sources and selected proof cache are installed; all 51 proofs and the
+Its sources and selected proof cache are installed; all 66 proofs and the
 selected Mathlib imports check. Development now follows
 the [Gap Dynamics dependency inventory](GapDynamicsCoverage.md).
 The existing axiom reports use only standard Lean axioms:
@@ -181,6 +181,17 @@ matching size; positivity and reconstruction require separate hypotheses.
 
 The actual-filter bridge also derives its separation premise from strict ordering
 and survival of filter two. Cyclic expansion and sieve realization remain pending.
+
+`linearTwoGapStarts` scans actual neighboring accepted values and records their
+starts when the next value is exactly two greater. It preserves order and repeated
+occurrences, returns empty on zero or one value, and omits a closing cyclic pair.
+Its exact membership and conditional filtered-population list correspondence
+are checked; cyclic realization remains pending.
+
+The conditional actual-copy bridge in [CopyGapSurvival.lean](PrimeNumbers/CopyGapSurvival.lean)
+counts retained candidate indices using actual filtered-scanner membership. It
+requires every candidate copy to occur in the source and source separation; it
+does not yet construct the cyclic expansion.
 
 ## Copy-index filter law
 
