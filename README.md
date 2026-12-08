@@ -483,24 +483,28 @@ verification is pending.
 
 ## Running the Formal Verification
 
-### Checking Lean proofs with Docker
+### Checking Lean proofs
 
-With Docker and Compose v2 running Linux containers, check all Lean proofs from
-the repository root:
+From the repository root, check all Lean proofs natively or with Docker:
 
 ```sh
-docker compose run --build --rm lean
+just verify-lean
+just verify-lean --docker
 ```
 
 To check one module and its imports:
 
 ```sh
-docker compose run --build --rm lean PrimeNumbers/CopyGapSurvival.lean
+just verify-lean PrimeNumbers/CopyGapSurvival.lean
+just verify-lean PrimeNumbers/CopyGapSurvival.lean --docker
 ```
 
-No host Lean installation is required. The first build downloads the pinned
-toolchain and dependencies; subsequent builds reuse Docker's cache. See the
-[Lean instructions](lean/README.md) for offline execution and checked scopes.
+Native mode requires Git and Lean/Lake on PATH through elan; the project pins
+the Lean version. Docker mode requires Docker with Compose v2 running Linux
+containers and needs no host Lean installation. Its first build downloads the
+pinned toolchain and dependencies; later builds reuse Docker's cache.
+Use `just verify-lean --help` for usage. See the [Lean instructions](lean/README.md)
+for direct commands, offline execution and checked scopes.
 
 ### Running Locally
 

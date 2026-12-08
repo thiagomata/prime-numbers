@@ -9,9 +9,32 @@ There are 67 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
-## Check with Docker
+## Check with Just
 
-With Docker and Compose v2 running Linux containers, run from the repository root:
+From the repository root, use native execution by default or add `--docker`:
+
+```sh
+just verify-lean
+just verify-lean --docker
+```
+
+To check one module and its imports:
+
+```sh
+just verify-lean PrimeNumbers/CopyGapSurvival.lean
+just verify-lean PrimeNumbers/CopyGapSurvival.lean --docker
+```
+
+Native mode requires Git and Lean/Lake on PATH through a normal elan
+installation; the committed toolchain file selects Lean 4.19.0. Docker mode
+requires Docker with Compose v2 running Linux containers and no host Lean.
+Both modes use the same module-selection logic and preserve failure status.
+The optional `lean/` prefix on a module path is accepted, and `--docker` can
+come before or after the path. Run `just verify-lean --help` for usage.
+
+## Direct Docker commands
+
+To run without Just, use Compose directly from the repository root:
 
 ```sh
 docker compose run --build --rm lean
