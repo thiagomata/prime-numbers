@@ -41,19 +41,29 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 ## Current State
 
-Resumed after commit4fe18edb/draft PR67 (51 declarations); current source has66
-checked theorems, direct/full1019-target build green. New scanner is an actual
-ordered occurrence list; membership, actual filtered-population list equality
-and conditional indexed/distinct copied-start counts are checked. Concrete
-expansion is defined; internal copied adjacency, strict ordering, filter-two
-eligibility and two-unit separation are proved from explicit canonical source
-premises. Source order requires values below M; oddness requires even M.
+Baseline is green on current HEAD (`just verify-lean` with isolated elan:
+`ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 74 checked
+`theorem` declarations (`grep -R "^theorem " lean/PrimeNumbers | wc -l`).
+`CopyGapSurvival.lean` includes the concrete internal-family discharge:
+`concrete_expansion_of_internal_two_gap_has_filter_minus_two_surviving_starts`.
 
-Next: combine constructed source facts with r−2 survival for an internal source
-gap. Cyclic final-to-first-plus-period pairs require a separate augmented-block
-and start-window proof; global family partition/CRT counts remain pending.
-No source-sieve Scala refinement or full article verification is claimed. New
-resumed work remains uncommitted; article bytes and unrelated ticket preserved.
+Cyclic boundary case is now discharged by small lemmas:
+`cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint` (endpoint arithmetic),
+`rangeDecompositionAroundTwoConsecutiveCopies` (range split),
+`twoConsecutiveCopyBlocksAreAdjacentInExpansion` (adjacent blocks infix in flatten),
+`cyclicBoundaryTwoGapCopyOccursInConcreteExpansion` (boundary occurrence),
+`everyCopiedBoundaryGapOccursInConcreteExpansion` (complete-run occurrence),
+`concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts`
+(premise-based count), and
+`concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts_from_source_boundary`
+(composed count from source boundary premise). The boundary case uses an
+augmented expansion with `nextFilter + 1` blocks.
+
+Remaining gap for §3.2 actual bridge: explicit start-window restriction for
+cyclic cases and a unified statement covering all old two-gap starts
+(internal + cyclic boundary) with clear source representation. Global family
+partition/CRT counts remain pending (§3.1/§3.3). No source-sieve Scala
+refinement or full article verification is claimed.
 
 ## Article Dependency Plan
 
@@ -116,6 +126,10 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 Expansion strict-order attempt1 left map lambda applications opaque to omega in the inner block. Explicit change to translated additions and Nat.add_lt_add_right fixed it; direct/full64 green. Retrying the opaque tactic needs changed frontend normalization; the direct order lemma is preferred.
 
+Cyclic boundary endpoint-arithmetic attempt1 (`cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint`) used `omega` directly on an equation containing `copyIndex * sourcePeriod`; omega failed because the multiplication is nonlinear in Nat. Fixed by naming `copiedPeriodOffset := copyIndex * sourcePeriod`, rewriting `(copyIndex + 1) * sourcePeriod` with `Nat.add_mul`/`Nat.one_mul`, then letting omega solve the linearized goal. Direct/full green. Do not give omega Nat variable products unless generalized to a linear variable first.
+
+Cyclic boundary adjacency-occurrence attempt1 (`cyclicBoundaryTwoGapCopyOccursInConcreteExpansion`) failed to close in one lemma. Issues: (1) `simp` looped when `originalValuesDecomposition` and `lastSourceValue` let were both in simp set; fixed pattern is `simp only [block]; rw [originalValuesDecomposition]; simp [lastCopiedValue, List.map_append]`. (2) Used `<+:+` infix notation but this environment expects `List.IsInfix` (parse error: unexpected token '+'). (3) After fixes, proof still left unsolved goals around flatten/range/IsInfix decomposition; reverted the broken theorem to restore green. Needs a clean readable decomposition strategy for adjacent mapped blocks in `expandAcceptedValuesByPeriod`.
+
 Concrete internal-copy attempt1 failed direct and prematurely launched full gates: native Infix equality associates (before++pair)++after. Adding append_assoc before cons_append/nil_append fixed both conversions. Direct attempt2 was inspected green before full63 passed. Never launch dependent build before inspecting direct completion; retry old normalization only if the underlying representation changes.
 
 Adjacency attempt1 used reserved binder prefix; renamed to valuesBeforeGap/valuesAfterGap. A subsequent command used repository root rather than lean/ and found no default toolchain; correct-directory invocation passed without proof changes. Neither issue required a mathematical change.
@@ -167,11 +181,17 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
-Prove concrete r-block internal-family distinct-survivor count by61/63/66.
-Then address cyclic boundary occurrences using an extra block and explicit
-start-window restriction before claiming all old cyclic gaps are covered.
-Keep canonical source assumptions visible. Run Lean commands from lean/ with
-isolated elan. No article content edits during proof development.
+Prove one small lemma showing the cyclic boundary 2-gap appears as an adjacent
+`linearTwoGapStarts` occurrence in
+`expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies` when
+`copyIndex` and `copyIndex + 1` are both in range. Use explicit source
+first/last values and the already-proved
+`cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint` for the endpoint
+equation; keep list-decomposition proof readable (small named helper lemmas if
+needed, one per cycle).
+
+Validation: `just verify-lean PrimeNumbers/CopyGapSurvival.lean` then
+`just verify-lean` (with isolated elan env) green after that single lemma.
 
 ## Learning Log
 
@@ -240,3 +260,5 @@ isolated elan. No article content edits during proof development.
 | 2026-12-08 | Concrete expansion filter-two eligibility checked first attempt;65 green. | Compose actual expanded strict order and oddness into separation, then discharge internal-copy survival premises. |
 
 | 2026-12-08 | Concrete expanded separation checked by order/parity composition;66 green. | Discharge actual copied-family source premises for internal old gaps; cyclic augmented-block case next. |
+| 2026-12-08 | Baseline reconfirmed on current HEAD with isolated elan (`ELAN_HOME=/private/tmp/prime-lean-elan`, `just verify-lean`) green; source now has 67 theorem declarations and the internal-family concrete discharge theorem already exists. | Ticket state refreshed; next micro-goal is one cyclic-boundary adjacency lemma in `CopyGapSurvival.lean`. |
+| 2026-12-08 | Cyclic boundary endpoint arithmetic is linear after generalizing `copyIndex * sourcePeriod`; raw omega failed on the Nat product. | Added `cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint` in `CopyGapSurvival.lean`; direct module check and full `just verify-lean` green (68 theorem declarations). Next step is the actual boundary adjacency occurrence lemma. |

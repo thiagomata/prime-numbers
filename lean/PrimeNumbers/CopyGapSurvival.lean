@@ -212,4 +212,185 @@ theorem concrete_expansion_of_internal_two_gap_has_filter_minus_two_surviving_st
       periodIsCoprimeToFilter filterIsGreaterThanTwo everyCopiedGapOccurs
   simpa only [Nat.zero_add, Nat.Ico_zero_eq_range] using survivingStartCount
 
+theorem cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint
+    (firstSourceValue lastSourceValue sourcePeriod copyIndex : Nat)
+    (boundaryGapCrossesPeriod : lastSourceValue + 2 = firstSourceValue + sourcePeriod) :
+    firstSourceValue + (copyIndex + 1) * sourcePeriod =
+      (lastSourceValue + copyIndex * sourcePeriod) + 2 := by
+  have copiedPeriodOffset := copyIndex * sourcePeriod
+  rw [Nat.add_mul, Nat.one_mul]
+  omega
+
+theorem rangeDecompositionAroundTwoConsecutiveCopies
+    (copyIndex numberOfCopies : Nat)
+    (nextCopyIsInRange : copyIndex + 1 < numberOfCopies) :
+    List.range numberOfCopies =
+      List.range copyIndex ++ [copyIndex, copyIndex + 1] ++
+        (List.range (numberOfCopies - (copyIndex + 2))).map (fun index => index + (copyIndex + 2)) := by
+  have copyIndexPlusTwoWithinRange : copyIndex + 2 ≤ numberOfCopies := by
+    omega
+  conv => lhs; rw [← Nat.add_sub_cancel' copyIndexPlusTwoWithinRange]
+  rw [List.range_add, List.range_add]
+  simp [List.range_succ, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+
+theorem twoConsecutiveCopyBlocksAreAdjacentInExpansion
+    (originalValues : List Nat) (oldPeriod numberOfCopies copyIndex : Nat)
+    (nextCopyIsInRange : copyIndex + 1 < numberOfCopies) :
+    List.IsInfix
+      (originalValues.map (fun value => value + copyIndex * oldPeriod) ++
+        originalValues.map (fun value => value + (copyIndex + 1) * oldPeriod))
+      (expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies) := by
+  let block := fun blockIndex : Nat =>
+    originalValues.map (fun value => value + blockIndex * oldPeriod)
+  have blocksDecomposition :
+      (List.range numberOfCopies).map block =
+        (List.range copyIndex).map block ++ [block copyIndex, block (copyIndex + 1)] ++
+          ((List.range (numberOfCopies - (copyIndex + 2))).map (fun index => index + (copyIndex + 2))).map block := by
+    rw [rangeDecompositionAroundTwoConsecutiveCopies copyIndex numberOfCopies nextCopyIsInRange]
+    simp [List.map_append, List.map_cons]
+  unfold expandAcceptedValuesByPeriod
+  rw [blocksDecomposition]
+  simp [List.flatten_append, List.flatten_cons]
+  refine ⟨((List.range copyIndex).map block).flatten,
+    (((List.range (numberOfCopies - (copyIndex + 2))).map (fun index => index + (copyIndex + 2))).map block).flatten, ?_⟩
+  simp [block, List.append_assoc]
+
+
+theorem cyclicBoundaryTwoGapCopyOccursInConcreteExpansion
+    (originalValues : List Nat) (oldPeriod numberOfCopies copyIndex : Nat)
+    (originalValuesNonempty : originalValues ≠ [])
+    (boundaryGapCrossesPeriod :
+      originalValues.getLast originalValuesNonempty + 2 =
+        originalValues.head originalValuesNonempty + oldPeriod)
+    (nextCopyIsInRange : copyIndex + 1 < numberOfCopies) :
+    originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod ∈
+      linearTwoGapStarts (expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies) := by
+  let firstSourceValue := originalValues.head originalValuesNonempty
+  let lastSourceValue := originalValues.getLast originalValuesNonempty
+  let lastCopiedValue := lastSourceValue + copyIndex * oldPeriod
+  let firstCopiedValueInNextCopy := firstSourceValue + (copyIndex + 1) * oldPeriod
+  have boundaryGapOccursAfterCopy :
+      firstCopiedValueInNextCopy = lastCopiedValue + 2 :=
+    cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint
+      firstSourceValue lastSourceValue oldPeriod copyIndex boundaryGapCrossesPeriod
+  have lastBlockDecomposition :
+      originalValues.map (fun value => value + copyIndex * oldPeriod) =
+        (originalValues.dropLast).map (fun value => value + copyIndex * oldPeriod) ++ [lastCopiedValue] := by
+    have originalValuesDecomposition :
+        originalValues = originalValues.dropLast ++ [lastSourceValue] :=
+      (List.dropLast_append_getLast originalValuesNonempty).symm
+    rw [originalValuesDecomposition]
+    simp [lastCopiedValue, List.map_append]
+  have firstBlockDecomposition :
+      originalValues.map (fun value => value + (copyIndex + 1) * oldPeriod) =
+        firstCopiedValueInNextCopy :: (originalValues.tail).map (fun value => value + (copyIndex + 1) * oldPeriod) := by
+    have originalValuesDecomposition :
+        originalValues = firstSourceValue :: originalValues.tail :=
+      (List.head_cons_tail originalValues originalValuesNonempty).symm
+    rw [originalValuesDecomposition]
+    simp [firstCopiedValueInNextCopy, List.map_cons]
+  have adjacentBlocksInExpansion :
+      List.IsInfix
+        (originalValues.map (fun value => value + copyIndex * oldPeriod) ++
+          originalValues.map (fun value => value + (copyIndex + 1) * oldPeriod))
+        (expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies) :=
+    twoConsecutiveCopyBlocksAreAdjacentInExpansion
+      originalValues oldPeriod numberOfCopies copyIndex nextCopyIsInRange
+  have boundaryPairInAdjacentBlocks :
+      List.IsInfix [lastCopiedValue, lastCopiedValue + 2]
+        (originalValues.map (fun value => value + copyIndex * oldPeriod) ++
+          originalValues.map (fun value => value + (copyIndex + 1) * oldPeriod)) := by
+    refine ⟨(originalValues.dropLast).map (fun value => value + copyIndex * oldPeriod),
+      (originalValues.tail).map (fun value => value + (copyIndex + 1) * oldPeriod), ?_⟩
+    rw [lastBlockDecomposition, firstBlockDecomposition, boundaryGapOccursAfterCopy]
+    simp [List.append_assoc]
+  obtain ⟨valuesBeforeBoundaryPair, valuesAfterBoundaryPair, expansionDecomposition⟩ :=
+    boundaryPairInAdjacentBlocks.trans adjacentBlocksInExpansion
+  have expansionHasBoundaryPair :
+      expandAcceptedValuesByPeriod originalValues oldPeriod numberOfCopies =
+        valuesBeforeBoundaryPair ++ lastCopiedValue :: (lastCopiedValue + 2) :: valuesAfterBoundaryPair := by
+    simpa [List.append_assoc] using expansionDecomposition.symm
+  rw [expansionHasBoundaryPair]
+  exact start_of_adjacent_two_gap_occurs_in_linear_two_gap_starts
+    valuesBeforeBoundaryPair valuesAfterBoundaryPair lastCopiedValue
+
+theorem everyCopiedBoundaryGapOccursInConcreteExpansion
+    (originalValues : List Nat) (oldPeriod nextFilter : Nat)
+    (originalValuesNonempty : originalValues ≠ [])
+    (boundaryGapCrossesPeriod :
+      originalValues.getLast originalValuesNonempty + 2 =
+        originalValues.head originalValuesNonempty + oldPeriod) :
+    ∀ copyIndex ∈ Finset.Ico 0 (0 + nextFilter),
+      originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod ∈
+        linearTwoGapStarts (expandAcceptedValuesByPeriod originalValues oldPeriod (nextFilter + 1)) := by
+  intro copyIndex copyIndexIsInRun
+  have copyIndexIsLessThanFilter : copyIndex < nextFilter := by
+    simpa only [Nat.zero_add] using (Finset.mem_Ico.mp copyIndexIsInRun).2
+  have nextCopyIsInRange : copyIndex + 1 < nextFilter + 1 :=
+    Nat.add_lt_add_right copyIndexIsLessThanFilter 1
+  exact cyclicBoundaryTwoGapCopyOccursInConcreteExpansion
+    originalValues oldPeriod (nextFilter + 1) copyIndex originalValuesNonempty
+    boundaryGapCrossesPeriod nextCopyIsInRange
+
+theorem concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts
+    (originalValues : List Nat) (oldPeriod nextFilter : Nat)
+    [NeZero nextFilter]
+    (originalValuesStrictlyIncrease : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue < laterValue))
+    (everyValueIsBelowPeriod : ∀ value ∈ originalValues, value < oldPeriod)
+    (everyOriginalValueSurvivesFilterTwo : ∀ value ∈ originalValues, ¬ 2 ∣ value)
+    (periodIsEven : 2 ∣ oldPeriod)
+    (periodIsCoprimeToFilter : oldPeriod.Coprime nextFilter)
+    (filterIsGreaterThanTwo : 2 < nextFilter)
+    (originalValuesNonempty : originalValues ≠ [])
+    (everyCopiedBoundaryGapOccurs : ∀ copyIndex ∈ Finset.Ico 0 (0 + nextFilter),
+      originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod ∈
+        linearTwoGapStarts (expandAcceptedValuesByPeriod originalValues oldPeriod (nextFilter + 1))) :
+    (((Finset.range nextFilter).filter (fun (copyIndex : Nat) =>
+      originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod ∈
+        linearTwoGapStarts
+          ((expandAcceptedValuesByPeriod originalValues oldPeriod (nextFilter + 1)).filter
+            (fun value => decide (¬ nextFilter ∣ value))))).image
+      (fun (copyIndex : Nat) => originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod)).card =
+      nextFilter - 2 := by
+  have expandedValuesAreSeparated :=
+    expanded_canonical_values_surviving_filter_two_are_separated
+      originalValues oldPeriod (nextFilter + 1) originalValuesStrictlyIncrease
+      everyValueIsBelowPeriod everyOriginalValueSurvivesFilterTwo periodIsEven
+  have survivingStartCount :=
+    distinct_surviving_copied_two_gap_starts_in_complete_run_number_filter_minus_two
+      (expandAcceptedValuesByPeriod originalValues oldPeriod (nextFilter + 1))
+      (originalValues.getLast originalValuesNonempty) oldPeriod nextFilter 0
+      expandedValuesAreSeparated periodIsCoprimeToFilter filterIsGreaterThanTwo
+      everyCopiedBoundaryGapOccurs
+  simpa only [Nat.zero_add, Nat.Ico_zero_eq_range] using survivingStartCount
+
+theorem concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts_from_source_boundary
+    (originalValues : List Nat) (oldPeriod nextFilter : Nat)
+    [NeZero nextFilter]
+    (originalValuesStrictlyIncrease : originalValues.Pairwise
+      (fun earlierValue laterValue => earlierValue < laterValue))
+    (everyValueIsBelowPeriod : ∀ value ∈ originalValues, value < oldPeriod)
+    (everyOriginalValueSurvivesFilterTwo : ∀ value ∈ originalValues, ¬ 2 ∣ value)
+    (periodIsEven : 2 ∣ oldPeriod)
+    (periodIsCoprimeToFilter : oldPeriod.Coprime nextFilter)
+    (filterIsGreaterThanTwo : 2 < nextFilter)
+    (originalValuesNonempty : originalValues ≠ [])
+    (boundaryGapCrossesPeriod :
+      originalValues.getLast originalValuesNonempty + 2 =
+        originalValues.head originalValuesNonempty + oldPeriod) :
+    (((Finset.range nextFilter).filter (fun (copyIndex : Nat) =>
+      originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod ∈
+        linearTwoGapStarts
+          ((expandAcceptedValuesByPeriod originalValues oldPeriod (nextFilter + 1)).filter
+            (fun value => decide (¬ nextFilter ∣ value))))).image
+      (fun (copyIndex : Nat) => originalValues.getLast originalValuesNonempty + copyIndex * oldPeriod)).card =
+      nextFilter - 2 := by
+  exact concrete_expansion_of_cyclic_boundary_two_gap_has_filter_minus_two_surviving_starts
+    originalValues oldPeriod nextFilter originalValuesStrictlyIncrease everyValueIsBelowPeriod
+    everyOriginalValueSurvivesFilterTwo periodIsEven periodIsCoprimeToFilter filterIsGreaterThanTwo
+    originalValuesNonempty
+    (everyCopiedBoundaryGapOccursInConcreteExpansion originalValues oldPeriod nextFilter
+      originalValuesNonempty boundaryGapCrossesPeriod)
+
 end PrimeNumbers
