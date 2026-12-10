@@ -52,7 +52,7 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 Prior agent recorded a green baseline on HEAD6450a985 (`just verify-lean` with isolated elan:
 `ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
-`theorem` declarations at that checkpoint. Current2026-12-10 source has108.
+`theorem` declarations at that checkpoint. Current2026-12-11 source has110.
 Resumed on2026-12-10: fresh native `just verify-lean` PASS79. Natural-range
 endpoint-coprimality definition and its ZMod unit-pair cardinality bridge now
 pass direct/full checks, as does binary multiplication of the natural count.
@@ -318,7 +318,8 @@ cardinality consequence, then the multi-batch iteration. §3.4 has started:
 `prime_filter_at_least_five_does_not_divide_cluster_offset_differences` is checked107
 (the arithmetic core of four distinct (2,4,2) endpoint classes). The four strike
 phases are now checked108 distinct (`cluster_endpoint_strike_phases_are_distinct`).
-Next: exactly four struck copies and `r - 4` intact.
+Exactly four struck copies (109) and `r - 4` surviving residue classes (110) are now checked.
+Next: the no-new-cluster argument (merged gaps cannot give 2 or 4; three consecutive accepted values are impossible with filter 3 installed), then `C_{rM} = (r - 4) C_M`, the product over stages, and the modulo-six base wheel.
 Before publishing this batch, run Docker regression and the final aggregate
 audit, commit/push and refresh draft PR67. Do not update articles until the
 planned sufficient proof batch is ready for synchronized Markdown/LaTeX/PDF.

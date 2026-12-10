@@ -110,4 +110,118 @@ theorem cluster_endpoint_strike_phases_are_distinct
   · rw [h8] at offsetDifferenceIsStruck
     exact noSmallDifferenceIsStruck.2.2.2 offsetDifferenceIsStruck
 
+theorem exactly_four_copy_index_residues_are_struck
+    (clusterStart oldPeriod nextFilter : Nat) [NeZero nextFilter]
+    (periodIsCoprimeToFilter : oldPeriod.Coprime nextFilter)
+    (filterIsPrime : nextFilter.Prime) (filterIsAtLeastFive : 5 ≤ nextFilter) :
+    ((Finset.univ : Finset (ZMod nextFilter)).filter (fun copyPhase =>
+      nextFilter ∣ clusterStart + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 2 + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 6 + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 8 + copyPhase.val * oldPeriod)).card = 4 := by
+  let strikePhase := fun endpoint : Nat =>
+    -(endpoint : ZMod nextFilter) * (oldPeriod : ZMod nextFilter)⁻¹
+  have struckPhasesAreExactlyClusterPhases :
+      (Finset.univ.filter fun copyPhase =>
+        nextFilter ∣ clusterStart + copyPhase.val * oldPeriod ∨
+          nextFilter ∣ clusterStart + 2 + copyPhase.val * oldPeriod ∨
+          nextFilter ∣ clusterStart + 6 + copyPhase.val * oldPeriod ∨
+          nextFilter ∣ clusterStart + 8 + copyPhase.val * oldPeriod) =
+      ({strikePhase clusterStart, strikePhase (clusterStart + 2),
+        strikePhase (clusterStart + 6), strikePhase (clusterStart + 8)} :
+        Finset (ZMod nextFilter)) := by
+    ext copyPhase
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_insert, Finset.mem_singleton]
+    dsimp only [strikePhase]
+    rw [copied_endpoint_is_struck_iff_copy_index_has_forbidden_phase
+        clusterStart oldPeriod nextFilter copyPhase.val periodIsCoprimeToFilter,
+      copied_endpoint_is_struck_iff_copy_index_has_forbidden_phase
+        (clusterStart + 2) oldPeriod nextFilter copyPhase.val periodIsCoprimeToFilter,
+      copied_endpoint_is_struck_iff_copy_index_has_forbidden_phase
+        (clusterStart + 6) oldPeriod nextFilter copyPhase.val periodIsCoprimeToFilter,
+      copied_endpoint_is_struck_iff_copy_index_has_forbidden_phase
+        (clusterStart + 8) oldPeriod nextFilter copyPhase.val periodIsCoprimeToFilter,
+      ZMod.natCast_zmod_val]
+  rw [struckPhasesAreExactlyClusterPhases]
+  have phaseZeroIsNotPhaseTwo :
+      strikePhase clusterStart ≠ strikePhase (clusterStart + 2) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 0 2
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseZeroIsNotPhaseSix :
+      strikePhase clusterStart ≠ strikePhase (clusterStart + 6) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 0 6
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseZeroIsNotPhaseEight :
+      strikePhase clusterStart ≠ strikePhase (clusterStart + 8) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 0 8
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseTwoIsNotPhaseSix :
+      strikePhase (clusterStart + 2) ≠ strikePhase (clusterStart + 6) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 2 6
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseTwoIsNotPhaseEight :
+      strikePhase (clusterStart + 2) ≠ strikePhase (clusterStart + 8) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 2 8
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseSixIsNotPhaseEight :
+      strikePhase (clusterStart + 6) ≠ strikePhase (clusterStart + 8) :=
+    cluster_endpoint_strike_phases_are_distinct clusterStart oldPeriod nextFilter 6 8
+      (by decide) (by decide) (by decide) periodIsCoprimeToFilter filterIsPrime
+      filterIsAtLeastFive
+  have phaseSixIsNotInSingleton :
+      strikePhase (clusterStart + 6) ∉
+        ({strikePhase (clusterStart + 8)} : Finset (ZMod nextFilter)) := by
+    simp only [Finset.mem_singleton]
+    exact phaseSixIsNotPhaseEight
+  have phaseTwoIsNotInTail :
+      strikePhase (clusterStart + 2) ∉
+        ({strikePhase (clusterStart + 6), strikePhase (clusterStart + 8)} :
+          Finset (ZMod nextFilter)) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    rintro (sameAsSix | sameAsEight)
+    · exact phaseTwoIsNotPhaseSix sameAsSix
+    · exact phaseTwoIsNotPhaseEight sameAsEight
+  have phaseZeroIsNotInTail :
+      strikePhase clusterStart ∉
+        ({strikePhase (clusterStart + 2), strikePhase (clusterStart + 6),
+          strikePhase (clusterStart + 8)} : Finset (ZMod nextFilter)) := by
+    simp only [Finset.mem_insert, Finset.mem_singleton]
+    rintro (sameAsTwo | sameAsSix | sameAsEight)
+    · exact phaseZeroIsNotPhaseTwo sameAsTwo
+    · exact phaseZeroIsNotPhaseSix sameAsSix
+    · exact phaseZeroIsNotPhaseEight sameAsEight
+  rw [Finset.card_insert_of_not_mem phaseZeroIsNotInTail,
+    Finset.card_insert_of_not_mem phaseTwoIsNotInTail,
+    Finset.card_insert_of_not_mem phaseSixIsNotInSingleton]
+  simp
+
+theorem surviving_copy_index_residue_count_is_filter_minus_four
+    (clusterStart oldPeriod nextFilter : Nat) [NeZero nextFilter]
+    (periodIsCoprimeToFilter : oldPeriod.Coprime nextFilter)
+    (filterIsPrime : nextFilter.Prime) (filterIsAtLeastFive : 5 ≤ nextFilter) :
+    ((Finset.univ : Finset (ZMod nextFilter)).filter (fun copyPhase =>
+      ¬ nextFilter ∣ clusterStart + copyPhase.val * oldPeriod ∧
+        ¬ nextFilter ∣ clusterStart + 2 + copyPhase.val * oldPeriod ∧
+        ¬ nextFilter ∣ clusterStart + 6 + copyPhase.val * oldPeriod ∧
+        ¬ nextFilter ∣ clusterStart + 8 + copyPhase.val * oldPeriod)).card =
+      nextFilter - 4 := by
+  have struckAndSurvivingCountsPartitionResidues :=
+    Finset.filter_card_add_filter_neg_card_eq_card
+      (s := (Finset.univ : Finset (ZMod nextFilter)))
+      (fun copyPhase => nextFilter ∣ clusterStart + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 2 + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 6 + copyPhase.val * oldPeriod ∨
+        nextFilter ∣ clusterStart + 8 + copyPhase.val * oldPeriod)
+  rw [exactly_four_copy_index_residues_are_struck clusterStart oldPeriod nextFilter
+      periodIsCoprimeToFilter filterIsPrime filterIsAtLeastFive,
+    Finset.card_univ, ZMod.card] at struckAndSurvivingCountsPartitionResidues
+  simp only [not_or] at struckAndSurvivingCountsPartitionResidues
+  omega
+
 end PrimeNumbers
