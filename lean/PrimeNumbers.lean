@@ -7,4 +7,5 @@ import PrimeNumbers.TwoGapCopyFilters
 import PrimeNumbers.GapFilterAdjacency
 import PrimeNumbers.CopyGapSurvival
 import PrimeNumbers.GlobalGapCount
+import PrimeNumbers.ClusterGapCount
 import PrimeNumbers.BatchedGapSurvival

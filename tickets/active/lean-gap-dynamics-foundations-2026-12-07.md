@@ -52,7 +52,7 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 Prior agent recorded a green baseline on HEAD6450a985 (`just verify-lean` with isolated elan:
 `ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
-`theorem` declarations at that checkpoint. Current2026-12-10 source has106.
+`theorem` declarations at that checkpoint. Current2026-12-10 source has108.
 Resumed on2026-12-10: fresh native `just verify-lean` PASS79. Natural-range
 endpoint-coprimality definition and its ZMod unit-pair cardinality bridge now
 pass direct/full checks, as does binary multiplication of the natural count.
@@ -312,8 +312,13 @@ modulo the old period. The global recurrence is now checked104:
 count identity, the ZMod unit-pair multiplicativity, and the odd-prime-batch product.
 The lifted-copy partition is now half-checked: decomposition into old start plus
 in-range copy index (105) and the subset half of the partition identity (106).
-Remaining for §3.3: the reverse inclusion (each lifted family lies in the combined starts)
-and its cardinality consequence, then the multi-batch iteration; then §§3.4+ dependencies.
+Remaining for §3.3: the surviving-copy partition equality (the full family is not
+contained in the combined starts; only the endpoint-surviving copies are) and its
+cardinality consequence, then the multi-batch iteration. §3.4 has started:
+`prime_filter_at_least_five_does_not_divide_cluster_offset_differences` is checked107
+(the arithmetic core of four distinct (2,4,2) endpoint classes). The four strike
+phases are now checked108 distinct (`cluster_endpoint_strike_phases_are_distinct`).
+Next: exactly four struck copies and `r - 4` intact.
 Before publishing this batch, run Docker regression and the final aggregate
 audit, commit/push and refresh draft PR67. Do not update articles until the
 planned sufficient proof batch is ready for synchronized Markdown/LaTeX/PDF.
