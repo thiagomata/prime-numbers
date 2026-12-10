@@ -52,7 +52,7 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 Prior agent recorded a green baseline on HEAD6450a985 (`just verify-lean` with isolated elan:
 `ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
-`theorem` declarations at that checkpoint. Current2026-12-10 source has104.
+`theorem` declarations at that checkpoint. Current2026-12-10 source has106.
 Resumed on2026-12-10: fresh native `just verify-lean` PASS79. Natural-range
 endpoint-coprimality definition and its ZMod unit-pair cardinality bridge now
 pass direct/full checks, as does binary multiplication of the natural count.
@@ -310,8 +310,10 @@ modulo the old period. The global recurrence is now checked104:
 `cyclic_two_gap_count_multiplies_by_prime_batch` proves
 `G(oldPeriod * batch) = G(oldPeriod) * prod (p - 2)` by composing the cyclic-start/coprime-endpoint
 count identity, the ZMod unit-pair multiplicativity, and the odd-prime-batch product.
-Remaining for §3.3: the multi-batch iteration and the article's explicit lifted-copy
-partition wording; then §§3.4+ dependencies.
+The lifted-copy partition is now half-checked: decomposition into old start plus
+in-range copy index (105) and the subset half of the partition identity (106).
+Remaining for §3.3: the reverse inclusion (each lifted family lies in the combined starts)
+and its cardinality consequence, then the multi-batch iteration; then §§3.4+ dependencies.
 Before publishing this batch, run Docker regression and the final aggregate
 audit, commit/push and refresh draft PR67. Do not update articles until the
 planned sufficient proof batch is ready for synchronized Markdown/LaTeX/PDF.

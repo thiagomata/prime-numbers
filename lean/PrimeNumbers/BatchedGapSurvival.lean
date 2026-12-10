@@ -294,4 +294,77 @@ theorem cyclic_two_gap_count_multiplies_by_prime_batch
           everyIncomingFilterIsPrime,
         Finset.filter_eq_self.mpr everyIncomingFilterIsGreaterThanTwo]
 
+theorem combined_period_two_gap_start_decomposes_into_old_start_and_copy_index
+    (oldPeriod batchPeriod combinedStart : Nat)
+    (oldPeriodIsAtLeastTwo : 2 ≤ oldPeriod) (oldPeriodIsEven : 2 ∣ oldPeriod)
+    (combinedStartIsInCombinedPeriod : combinedStart < oldPeriod * batchPeriod)
+    (combinedStartIsCoprime : combinedStart.Coprime (oldPeriod * batchPeriod))
+    (combinedRightEndpointIsCoprime :
+      (combinedStart + 2).Coprime (oldPeriod * batchPeriod)) :
+    combinedStart % oldPeriod ∈ cyclicTwoGapStartsCoprimeToPeriod oldPeriod ∧
+      combinedStart / oldPeriod < batchPeriod := by
+  let oldStart := combinedStart % oldPeriod
+  let copyIndex := combinedStart / oldPeriod
+  have oldPeriodIsPositive : 0 < oldPeriod := by omega
+  have combinedStartDecomposition : combinedStart = oldStart + copyIndex * oldPeriod := by
+    dsimp only [oldStart, copyIndex]
+    rw [Nat.mul_comm]
+    exact (Nat.mod_add_div combinedStart oldPeriod).symm
+  have oldStartIsBelowPeriod : oldStart < oldPeriod :=
+    Nat.mod_lt _ oldPeriodIsPositive
+  constructor
+  · apply (cyclic_two_gap_start_membership_iff_coprime_endpoints
+      oldPeriod oldStart oldPeriodIsAtLeastTwo oldPeriodIsEven).mpr
+    refine ⟨oldStartIsBelowPeriod, ?_, ?_⟩
+    · have combinedStartIsCoprimeToOldPeriod : combinedStart.Coprime oldPeriod :=
+        combinedStartIsCoprime.coprime_dvd_right (dvd_mul_right oldPeriod batchPeriod)
+      exact (Nat.coprime_add_mul_right_left oldStart oldPeriod copyIndex).mp (by
+        rw [← combinedStartDecomposition]
+        exact combinedStartIsCoprimeToOldPeriod)
+    · have combinedRightEndpointIsCoprimeToOldPeriod :
+          (combinedStart + 2).Coprime oldPeriod :=
+        combinedRightEndpointIsCoprime.coprime_dvd_right (dvd_mul_right oldPeriod batchPeriod)
+      have rightEndpointDecomposition : combinedStart + 2 =
+          (oldStart + 2) + copyIndex * oldPeriod := by
+        rw [combinedStartDecomposition]
+        exact Nat.add_right_comm oldStart (copyIndex * oldPeriod) 2
+      exact (Nat.coprime_add_mul_right_left (oldStart + 2) oldPeriod copyIndex).mp (by
+        rw [← rightEndpointDecomposition]
+        exact combinedRightEndpointIsCoprimeToOldPeriod)
+  · dsimp only [copyIndex]
+    rw [Nat.div_lt_iff_lt_mul oldPeriodIsPositive]
+    rwa [Nat.mul_comm] at combinedStartIsInCombinedPeriod
+
+theorem combined_period_two_gap_starts_are_lifted_old_starts
+    (oldPeriod batchPeriod : Nat)
+    (oldPeriodIsAtLeastTwo : 2 ≤ oldPeriod) (oldPeriodIsEven : 2 ∣ oldPeriod)
+    (batchPeriodIsPositive : 0 < batchPeriod) :
+    ∀ combinedStart ∈
+        (cyclicTwoGapStartsCoprimeToPeriod (oldPeriod * batchPeriod)).toFinset,
+      combinedStart ∈ (cyclicTwoGapStartsCoprimeToPeriod oldPeriod).toFinset.biUnion
+        (fun oldStart => (Finset.range batchPeriod).image
+          (fun copyIndex => oldStart + copyIndex * oldPeriod)) := by
+  intro combinedStart combinedStartIsInNewStarts
+  have combinedPeriodIsAtLeastTwo : 2 ≤ oldPeriod * batchPeriod := by
+    calc
+      2 = 2 * 1 := (Nat.mul_one 2).symm
+      _ ≤ oldPeriod * batchPeriod :=
+        Nat.mul_le_mul oldPeriodIsAtLeastTwo (Nat.succ_le_of_lt batchPeriodIsPositive)
+  have combinedPeriodIsEven : 2 ∣ oldPeriod * batchPeriod :=
+    dvd_mul_of_dvd_left oldPeriodIsEven batchPeriod
+  have combinedStartEndpointFacts :=
+    (cyclic_two_gap_start_membership_iff_coprime_endpoints
+      (oldPeriod * batchPeriod) combinedStart combinedPeriodIsAtLeastTwo
+      combinedPeriodIsEven).mp (List.mem_toFinset.mp combinedStartIsInNewStarts)
+  obtain ⟨oldStartIsInOldStarts, copyIndexIsInBatch⟩ :=
+    combined_period_two_gap_start_decomposes_into_old_start_and_copy_index
+      oldPeriod batchPeriod combinedStart oldPeriodIsAtLeastTwo oldPeriodIsEven
+      combinedStartEndpointFacts.1 combinedStartEndpointFacts.2.1
+      combinedStartEndpointFacts.2.2
+  refine Finset.mem_biUnion.mpr ⟨combinedStart % oldPeriod,
+    List.mem_toFinset.mpr oldStartIsInOldStarts, ?_⟩
+  refine Finset.mem_image.mpr ⟨combinedStart / oldPeriod,
+    Finset.mem_range.mpr copyIndexIsInBatch, ?_⟩
+  rw [Nat.mul_comm (combinedStart / oldPeriod) oldPeriod, Nat.mod_add_div]
+
 end PrimeNumbers
