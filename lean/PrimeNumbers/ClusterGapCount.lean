@@ -224,4 +224,36 @@ theorem surviving_copy_index_residue_count_is_filter_minus_four
   simp only [not_or] at struckAndSurvivingCountsPartitionResidues
   omega
 
+theorem three_divides_one_of_three_consecutive_offsets (start : Nat) :
+    3 ∣ start ∨ 3 ∣ start + 2 ∨ 3 ∣ start + 4 := by
+  have remainderIsBelowThree : start % 3 < 3 := Nat.mod_lt _ (by decide)
+  have remainderIsZeroOneOrTwo : start % 3 = 0 ∨ start % 3 = 1 ∨ start % 3 = 2 := by
+    omega
+  rcases remainderIsZeroOneOrTwo with remainderIsZero | remainderIsOne | remainderIsTwo
+  · exact Or.inl (Nat.dvd_of_mod_eq_zero remainderIsZero)
+  · exact Or.inr (Or.inl (Nat.dvd_of_mod_eq_zero (by
+      rw [Nat.add_mod, remainderIsOne])))
+  · exact Or.inr (Or.inr (Nat.dvd_of_mod_eq_zero (by
+      rw [Nat.add_mod, remainderIsTwo])))
+
+theorem not_three_consecutive_values_all_coprime_when_three_divides_period
+    (period start : Nat) (threeDividesPeriod : 3 ∣ period) :
+    ¬ (start.Coprime period ∧ (start + 2).Coprime period ∧
+        (start + 4).Coprime period) := by
+  rintro ⟨startIsCoprime, startPlusTwoIsCoprime, startPlusFourIsCoprime⟩
+  have oneOfThemIsDivisibleByThree := three_divides_one_of_three_consecutive_offsets start
+  rcases oneOfThemIsDivisibleByThree with dividesStart | dividesStartPlusTwo | dividesStartPlusFour
+  · have threeDividesGcd : 3 ∣ Nat.gcd start period :=
+      Nat.dvd_gcd dividesStart threeDividesPeriod
+    rw [startIsCoprime] at threeDividesGcd
+    exact absurd threeDividesGcd (by decide)
+  · have threeDividesGcd : 3 ∣ Nat.gcd (start + 2) period :=
+      Nat.dvd_gcd dividesStartPlusTwo threeDividesPeriod
+    rw [startPlusTwoIsCoprime] at threeDividesGcd
+    exact absurd threeDividesGcd (by decide)
+  · have threeDividesGcd : 3 ∣ Nat.gcd (start + 4) period :=
+      Nat.dvd_gcd dividesStartPlusFour threeDividesPeriod
+    rw [startPlusFourIsCoprime] at threeDividesGcd
+    exact absurd threeDividesGcd (by decide)
+
 end PrimeNumbers
