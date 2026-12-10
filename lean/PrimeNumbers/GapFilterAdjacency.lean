@@ -239,6 +239,46 @@ theorem linear_two_gap_start_membership_iff_adjacent_source_occurrence
     exact start_of_adjacent_two_gap_occurs_in_linear_two_gap_starts
       valuesBeforeGap valuesAfterGap gapStart
 
+theorem linear_two_gap_start_membership_iff_endpoints_in_separated_source
+    (acceptedValues : List Nat) (gapStart : Nat)
+    (valuesAreSeparated : acceptedValues.Pairwise
+      (fun earlierValue laterValue => earlierValue + 2 ≤ laterValue)) :
+    gapStart ∈ linearTwoGapStarts acceptedValues ↔
+      gapStart ∈ acceptedValues ∧ gapStart + 2 ∈ acceptedValues := by
+  constructor
+  · intro gapStartIsScanned
+    obtain ⟨valuesBeforeGap, valuesAfterGap, sourceDecomposition⟩ :=
+      linear_two_gap_start_has_adjacent_source_occurrence acceptedValues gapStart gapStartIsScanned
+    rw [sourceDecomposition]
+    simp
+  · rintro ⟨leftEndpointOccurs, rightEndpointOccurs⟩
+    obtain ⟨valuesBeforeLeft, valuesAfterLeft, sourceDecomposition, _⟩ :=
+      List.eq_append_cons_of_mem leftEndpointOccurs
+    have decomposedValuesAreSeparated := valuesAreSeparated
+    rw [sourceDecomposition] at decomposedValuesAreSeparated
+    have rightEndpointOccursAfterLeft : gapStart + 2 ∈ valuesAfterLeft := by
+      have rightEndpointInDecomposition := rightEndpointOccurs
+      rw [sourceDecomposition] at rightEndpointInDecomposition
+      rcases List.mem_append.mp rightEndpointInDecomposition with
+        rightEndpointOccursBeforeLeft | rightEndpointOccursAtOrAfterLeft
+      · have crossSeparation := (List.pairwise_append.mp decomposedValuesAreSeparated).2.2
+        have impossibleSeparation : gapStart + 2 + 2 ≤ gapStart :=
+          crossSeparation (gapStart + 2) rightEndpointOccursBeforeLeft gapStart (by simp)
+        omega
+      · rcases List.mem_cons.mp rightEndpointOccursAtOrAfterLeft with
+          rightEndpointEqualsLeft | rightEndpointOccursAfterLeft
+        · omega
+        · exact rightEndpointOccursAfterLeft
+    have endpointsOccurInOrder : [gapStart, gapStart + 2].Sublist acceptedValues := by
+      refine List.cons_sublist_iff.mpr
+        ⟨valuesBeforeLeft ++ [gapStart], valuesAfterLeft, ?_, by simp, ?_⟩
+      · simpa only [List.append_assoc, List.cons_append, List.nil_append]
+          using sourceDecomposition
+      · exact List.singleton_sublist.mpr rightEndpointOccursAfterLeft
+    exact (linear_two_gap_start_membership_iff_adjacent_source_occurrence acceptedValues gapStart).mpr
+      (two_gap_endpoints_in_separated_source_are_adjacent
+        acceptedValues gapStart valuesAreSeparated endpointsOccurInOrder)
+
 theorem linear_two_gap_start_survives_divisibility_filter_iff
     (originalValues : List Nat) (gapStart nextFilter : Nat)
     (valuesAreSeparated : originalValues.Pairwise

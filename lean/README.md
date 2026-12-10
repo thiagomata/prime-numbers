@@ -1,11 +1,12 @@
 # Lean property verification pilot
 
 This project checks individual mathematical properties underlying the advanced
-articles. Seven property groups have checked results: **Rotation Invariance**,
+articles. Eight property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
-**Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, and **Actual Filter Adjacency**.
-There are 79 checked theorem declarations,
+**Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, **Actual Filter Adjacency**,
+and **Global Residue Counts**.
+There are 104 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
@@ -128,6 +129,7 @@ installation; no project-specific `ELAN_HOME` is needed.
 
 | Property | Lean declaration | Exact scope |
 |---|---|---|
+| Global residue and cyclic counts | [`GlobalGapCount.lean`](PrimeNumbers/GlobalGapCount.lean) | Finite-factor CRT gives the exact odd-prime product. Actual cyclic scanner list length has this count for finite installed-prime sets containing two, including wrapping gaps and the empty odd-prime product. Scala refinement remains separate. |
 | Actual filter adjacency | [`GapFilterAdjacency.lean`](PrimeNumbers/GapFilterAdjacency.lean) | In a source ordered with separation at least two, an adjacent two-gap occurs after filtering exactly when it occurred before and both endpoints survive. |
 | Copy-index filter law, Gap Dynamics §3.2 | [`TwoGapCopyFilters.lean`](PrimeNumbers/TwoGapCopyFilters.lean) | Explicit distinct endpoint phases; two strikes and filter minus two survivors in every complete natural-index run; at most twice ceiling(length/filter) strikes in any finite run, including empty runs. Requires coprime period/filter and filter greater than two. |
 | [Rotation Invariance](../properties/sieve-sequence/rotation-preserves-cyclic-gap-counts.md) | [`PrimeNumbers.rotation_preserves_cyclic_gap_counts`](PrimeNumbers/RotationInvariance.lean) | Every integer gap list, every natural offset, and every integer gap value, including duplicates. |
@@ -335,6 +337,9 @@ Prefer clarity to brevity or execution speed.
 - When several equations can eliminate the same variable, broad `subst` may
   choose a different equation than intended. Rewrite the derived equality
   locally in `simpa` instead.
+- A bijection's surjection witness may retain a lambda application in its
+  equality. Use `dsimp only at witnessEquality` before rewriting a goal whose
+  corresponding expression has already been beta-reduced.
 - `import Init` does not provide the `by_contra` tactic used by some external
   proof libraries. The spacing proof uses core `Nat.le_of_not_gt` directly.
 

@@ -1,15 +1,24 @@
 # Lean Foundations for Gap Dynamics
 
 **Created:** 2026-12-07
-**Updated:** 2026-12-09
+**Updated:** 2026-12-10
 **Status:** In progress
 
 ## START HERE
 
-User resumed proof development after commit4fe18edb and draft PR67. Baseline51
-build is green. Current micro-goal: specialize the checked actual linear
-filtering criterion to divisibility, then connect it with copy-phase counts.
-Keep cyclic/expansion realization and CRT/global-count obligations explicit.
+User resumed sustained first-article proof development on 2026-12-10 after
+the other agent's commit6450a985 (79 declarations). Current source has100 checked
+theorem declarations. Canonical cyclic §3.1 count now checks through actual
+ordered survivors, unique scanner starts, CRT and strict stage specialization.
+Latest direct/full native gates and axiom audits pass. Changes are local,
+uncommitted; article editions are unchanged. User explicitly resumed work and
+the required Critic review is available again on2026-12-10. Fresh native93
+baseline passes. Installed-filter/coprimality equivalence now checks94. Next
+micro-goal: batched survival; endpoint count in every translated complete natural
+batch run and simultaneous odd-prime filter product now check99. Next place
+lifted starts in the combined period (checked100) and connect actual scanner survival.
+Keep article
+Markdown/LaTeX/PDF frozen until sufficient dependencies allow one synced batch.
 
 ## Goal
 
@@ -26,7 +35,7 @@ cluster count and square-safe certification. Then tackle weighted conservation,
 finite energy bounds and exact filter-seven localization, retaining analytic
 input hypotheses honestly. Evaluate pinned Mathlib v4.19.0 rather than rebuild
 CRT, ZMod, finite sets, primes or real arithmetic from scratch. No dependency
-change before a separate exact reviewed proposal and green34-proof baseline.
+change before a separate exact reviewed proposal and a fresh current baseline.
 One declaration per direct/full green cycle. Human clarity takes priority.
 
 ## Related Tickets
@@ -41,9 +50,52 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 
 ## Current State
 
-Baseline is green on current HEAD (`just verify-lean` with isolated elan:
+Prior agent recorded a green baseline on HEAD6450a985 (`just verify-lean` with isolated elan:
 `ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
-`theorem` declarations (`grep -R "^theorem " lean/PrimeNumbers | wc -l`).
+`theorem` declarations at that checkpoint. Current2026-12-10 source has104.
+Resumed on2026-12-10: fresh native `just verify-lean` PASS79. Natural-range
+endpoint-coprimality definition and its ZMod unit-pair cardinality bridge now
+pass direct/full checks, as does binary multiplication of the natural count.
+Both new theorems use standard axioms only. The existing pinned
+product-coprimality helper is now explicitly imported; direct/full81 and the
+known API check pass, with all81 axiom reports unchanged. Finite-factor
+induction now passes direct/full82 first attempt, including the modulus-one
+empty-list base. Prime-factor evaluation now passes direct/full83 as well:
+factor2 contributes1, any other prime contributes prime-minus-two. New proofs
+use only standard axioms. Distinct prime-Finset product now passes direct/full84
+on attempt2 after a definitional identity rewrite fix. Next: erase factor2's
+unit contribution (now checked85, including empty odd-prime products) and
+instantiate primes below the stage head (checked86, standard axioms). Next:
+scanner membership iff both endpoint memberships in a two-separated source
+(now checked87 first attempt, standard axioms). Next define actual ordered
+coprime survivors across two periods (definition direct/full87 now checked),
+then restrict scanned starts to the first (both definitions direct/full87 pass).
+Actual source separation from an even period now passes direct/full88 first
+attempt with standard axioms. Next prove the exact cyclic membership criterion
+under period≥2 and evenness, including the single-residue period2 boundary
+(now checked89, warning-free and standard axioms). Next prove scanned starts
+have no duplicates (now checked90 first attempt, standard axioms). Next convert
+the actual scanner list length to canonical residue cardinality using membership
+(now checked91 first attempt, standard axioms). Next compose the installed-prime
+formula, deriving evenness and period≥2 from actual membership of filter2
+(now checked92 first attempt, standard axioms). Actual kernel examples confirm
+period2 has start[1] and period30 has starts[11,17,29], including the wrap.
+Strict stage-cutoff specialization of actual cyclic count now passes direct/
+full93 first attempt with standard axioms. All14 new theorems were checked
+individually. Current batch is uncommitted and has not been Docker-revalidated.
+Installed-filter/coprimality equivalence direct/full94 and standard axiom audit
+pass first attempt after resumption, as does actual cyclic global positivity95.
+All new proof axiom reports use only standard axioms. BatchedGapSurvival module
+and root import now check96: actual affine residue map bijection from unit
+multiplication/translation, no NeZero premise needed until finite counts.
+Residue survivor count97 direct/full passes on attempt2 after normalizing a
+surjection-witness equality; standard axioms only. Natural translated run
+transport98 passes direct/full first attempt with explicit cast identities;
+standard axioms. Simultaneous odd-prime batch endpoint product99 now passes
+direct/full first attempt, including empty batch; standard axioms. Actual lifted
+start window now checks100 (propext only); actual scanner family and global
+population bridges remain.
+No article edits.
 `CopyGapSurvival.lean` includes the concrete internal-family discharge:
 `concrete_expansion_of_internal_two_gap_has_filter_minus_two_surviving_starts`.
 
@@ -78,9 +130,13 @@ both endpoints indivisible for any modulus greater than two),
 `odd_prime_two_gap_start_residue_count` (odd prime factor count),
 `two_two_gap_start_residue_count` (factor two contributes one class), and
 `two_gap_start_residue_count_multiplies` (two-factor CRT multiplicativity via
-the `ZMod.chineseRemainder` ring equivalence). Remaining: induction over the
-prime list/primorial, the empty odd-prime product, and the bridge from the
-actual accepted-values list to the coprime-residue count. No source-sieve Scala
+the `ZMod.chineseRemainder` ring equivalence). General factor-list and prime-set
+products, odd-prime-only presentation and strict arithmetic stage instantiation
+are now checked, with empty products handled. The actual canonical cyclic
+population bridge and installed-prime count are checked92. Remaining: direct
+explicit prime-filter/coprimality semantics and positivity corollaries. The
+cyclic stage specialization is checked93.
+No source-sieve Scala
 refinement or full article verification is claimed.
 
 ## Article Dependency Plan
@@ -142,6 +198,36 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+2026-12-10 batch residue-count attempt1 failed only because the surjection
+witness equality retained a lambda application while the rewrite target was
+beta-reduced. `dsimp only at copyIndexMapsToStart` fixed the same proof on
+attempt2; direct/full97 and standard axiom report pass. Normalize such witness
+equalities before rw; retrying the unnormalized form needs changed frontend behavior.
+
+2026-12-10 resume ticket patch failed atomically on an unmatched long Learning
+Log row; no files changed. Retried using the stable table header after reading
+the actual file, without changing the already verified source.
+
+2026-12-10 a completed tool session was polled again and returned unknown process
+id. No source changed; a fresh stage-theorem axiom report passed. Track consumed
+session IDs and do not poll completed processes.
+
+2026-12-10 inventory patch failed atomically on unmatched ticket text, then on
+out-of-order hunks (Failed Paths appeared after Next Action in the patch).
+No files changed. Read exact context and order hunks by their file position.
+Runtime proof gates remained green85 throughout; this was patch bookkeeping.
+
+2026-12-10 prime-Finset theorem attempt1 failed only because `rw` did not match
+`prod id` against `prod (fun prime => prime)`. An explicit definitionally equal
+`change` fixed the same theorem; attempt2 direct/full84 and axiom report pass.
+Keep the normalization when transporting Finset.toList products.
+
+2026-12-10 research probe: `List.prod_pos` and
+`Nat.coprime_list_prod_right_iff` are not available under current imports.
+The source bridge compiled first attempt; only a subsequent #check probe failed.
+Corrected known-only probe/axiom report passed. Use available `List.prod_ne_zero`
+and explicit product coprimality induction rather than silently adding imports.
+
 Expansion strict-order attempt1 left map lambda applications opaque to omega in the inner block. Explicit change to translated additions and Nat.add_lt_add_right fixed it; direct/full64 green. Retrying the opaque tactic needs changed frontend normalization; the direct order lemma is preferred.
 
 Cyclic boundary endpoint-arithmetic attempt1 (`cyclicBoundaryCopyRightEndpointMatchesShiftedLeftEndpoint`) used `omega` directly on an equation containing `copyIndex * sourcePeriod`; omega failed because the multiplication is nonlinear in Nat. Fixed by naming `copiedPeriodOffset := copyIndex * sourcePeriod`, rewriting `(copyIndex + 1) * sourcePeriod` with `Nat.add_mul`/`Nat.one_mul`, then letting omega solve the linearized goal. Direct/full green. Do not give omega Nat variable products unless generalized to a linear variable first.
@@ -190,6 +276,12 @@ the shorter application only if that API changes.
 
 ## Open Concerns
 
+2026-12-10 resumed: Critic review is available again and approved the ticket/
+baseline refresh; fresh native93 passes. The prior resource error is historical,
+not a mathematical failure or an active blocker. Continue the three-actor protocol.
+Latest batch remains local/uncommitted; native full93 passes, new batch Docker
+validation and PR refresh have not run yet. Publication files are untouched.
+
 Selected Mathlib imports check. The user-approved cleanup exception
 is narrow: repository source and publication artifacts remain protected.
 Coverage beyond the finite spine requires explicit external-input
@@ -200,12 +292,29 @@ the Scala implementation. No new publication citations were added.
 ## Next Action
 
 §3.1 partial results are checked (one-period count, odd prime count, factor
-two, two-factor CRT multiplicativity). Next small lemma: extend the product
-count from two factors to a list of pairwise coprime factors by induction,
-using `two_gap_start_residue_count_multiplies` as the step and the empty-list
-case as the base. Then instantiate on the primorial `∏ q in primesBelow p, q`
-and prove the empty odd-prime product case. Keep the actual accepted-values
-list bridge as a separate explicit obligation.
+two, two-factor CRT multiplicativity). Natural/ZMod count bridge now checks.
+Binary, factor-list, prime-set and odd-prime-only product formulas now check.
+Strict stage-cutoff specialization and scanner endpoint-membership equivalence
+are checked87, as is the actual two-period survivor-list definition. Next one
+definition for scanning and retaining first-period starts is checked too. Next
+theorem is complete93: actual cyclic count for primes below stageHead>2. Required
+Critic review is available again. Installed-filter equivalence94 and strict
+global positivity95 and batch endpoint/window prerequisites through100 check.
+The scanner-membership iff theorem is now checked101 after closing its final
+conjunction explicitly (the `simp only` step did not fire; explicit projections
+were used). Per-family batched survival is checked102: in one complete batch run
+exactly the product of prime-minus-two lifted copies of a fixed old cyclic
+two-gap survive as actual combined-period cyclic starts. Lifted copy families
+from distinct old starts are checked103 to be disjoint by residue equality
+modulo the old period. The global recurrence is now checked104:
+`cyclic_two_gap_count_multiplies_by_prime_batch` proves
+`G(oldPeriod * batch) = G(oldPeriod) * prod (p - 2)` by composing the cyclic-start/coprime-endpoint
+count identity, the ZMod unit-pair multiplicativity, and the odd-prime-batch product.
+Remaining for §3.3: the multi-batch iteration and the article's explicit lifted-copy
+partition wording; then §§3.4+ dependencies.
+Before publishing this batch, run Docker regression and the final aggregate
+audit, commit/push and refresh draft PR67. Do not update articles until the
+planned sufficient proof batch is ready for synchronized Markdown/LaTeX/PDF.
 
 Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean`
 (with isolated elan env) green after each single lemma.
@@ -214,6 +323,34 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-10 | Lifted canonical-start combined-period bound direct/full PASS100 first attempt, propext only. | Prove actual copied cyclic scanner membership iff batch endpoint survival, deriving every window/parity premise. |
+| 2026-12-10 | Simultaneous odd-prime batch endpoint survivor product direct/full PASS99 first attempt, standard axioms; empty batch retained. | Bound lifted starts in the new period, then connect actual cyclic scanner family survival and cardinalities. |
+| 2026-12-10 | Natural translated complete batch-run endpoint count direct/full PASS98 first attempt, standard axioms; explicit casts proved before transport. | Evaluate simultaneous odd-prime batch filters, then actual copied-gap population. |
+| 2026-12-10 | Copied residue survivor count direct/full PASS97 on attempt2; only failure was unnormalized lambda in surjection equality, fixed locally. Standard axioms. | Transport to complete natural copy runs with explicit cast/endpoint equivalence. |
+| 2026-12-10 | Affine copied-residue permutation direct/full PASS96 first attempt; propext/Quot.sound only. Root import added after direct module green. | Transport finite copied-survivor count under the actual bijection, then evaluate the prime-batch product. |
+| 2026-12-10 | Complete-period global positivity direct/full PASS95 first attempt, standard axioms; empty odd-prime product included. | Begin batched per-family count with affine residue permutation under coprimality. |
+| 2026-12-10 | Installed-filter/coprimality equivalence direct/full PASS94 first attempt, standard axioms. Unit-multiplication and additive-translation equivalence APIs available for upcoming batch proof. | Prove finite global positivity, then modular copy-index permutation for a composite batch modulus. |
+| 2026-12-10 | Resumed native93 baseline passes unchanged. Product-coprimality and per-prime nondivisibility library bodies inspected. | Prove exact installed-filter equivalence before batched survival. |
+| 2026-12-10 | User confirmed credits and requested continuation; Critic resume review passes and required reviewer is available again. Resume patch context corrected after atomic failure. | Refresh93 baseline, then formalize installed-filter/coprimality equivalence and continue batched survival. |
+| 2026-12-10 | User requests continued readable first-article proof dependencies, then one synchronized article batch. HEAD6450a985 has79 declarations and two-factor CRT. | Refresh stale handoff, establish fresh baseline, research finite-product count with endpoint coprimality. |
+| 2026-12-10 | Fresh79 baseline and natural-range count definition direct/full checks pass; composite moduli use coprimality at both endpoints. | Prove explicit ZMod bridge before reusing CRT and list induction. |
+| 2026-12-10 | Natural/ZMod cardinality bridge direct/full PASS80 first attempt, standard axioms only. Two queried product helper names are not imported; corrected known-only probe green. | Transport binary CRT to natural count, then use available product facts for induction. |
+| 2026-12-10 | Binary natural count multiplicativity direct/full PASS81 first attempt, standard axioms only. Re-read pinned product-coprimality library proof. | Reuse it via one explicit import before finite-list induction; do not duplicate the library lemma. |
+| 2026-12-10 | Pinned product-coprimality import direct/full81 passes; known API available and all81 axiom reports byte-identical. | Prove general nonzero pairwise-coprime factor-list count by induction, with empty product1. |
+| 2026-12-10 | General factor-list count direct/full PASS82 first attempt; period-one empty-product case kernel-checked. | Evaluate prime factors including2, then specialize to distinct prime products and actual gap populations. |
+| 2026-12-10 | Prime-factor formula direct/full PASS83 first attempt; standard axioms. Inspected and checked APIs for Finset.toList, pairwise coprimality of distinct primes, and product transport. | Specialize generic factor counting to a finite prime set; then remove the unit contribution of factor2. |
+| 2026-12-10 | Prime-set product direct/full PASS84 on attempt2; only failure was rw's id/lambda mismatch, fixed with explicit change. Standard axioms. | Express the odd-prime-only product, then stage primorial and actual cyclic population bridge. |
+| 2026-12-10 | Odd-prime-only article-form count direct/full PASS85 first attempt, standard axioms; factor2 and empty products explicit. Inventory patch corrected after two atomic context/order failures. | Instantiate strict stage cutoff, then prove actual cyclic gap correspondence. |
+| 2026-12-10 | Strict primes-below-stage formula direct/full PASS86 first attempt, standard axioms; all cutoffs and empty products covered. Completed-session poll corrected by fresh audit. | Prove scanner endpoint-membership equivalence, then actual cyclic population count with factor2 explicit. |
+| 2026-12-10 | Scanner membership iff both endpoints in a two-separated source direct/full PASS87 first attempt, standard axioms. | Construct actual ordered coprime survivors over two periods, scan and retain first-period starts to include the cyclic boundary. |
+| 2026-12-10 | Actual coprime accepted list in range(2*period) definition direct/full87 passes. | Define first-period cyclic scanner window, then prove even-period source separation and membership criterion. |
+| 2026-12-10 | Concrete first-period cyclic scanner definition direct/full87 passes, with second-period right endpoints retained. | Derive source separation from evenness, then prove exact cyclic membership/count under period≥2. |
+| 2026-12-10 | Actual survivor separation direct/full PASS88 first attempt, standard axioms; range ordering and odd eligibility derived. | Prove exact cyclic scanner membership iff canonical coprime endpoints, with explicit period≥2 bound. |
+| 2026-12-10 | Actual cyclic membership direct/full PASS89, standard axioms. Initial direct proof had an unused-bound warning; explicit three-step endpoint bound uses the public premise and checks cleanly. | Prove actual scanner Nodup before list-length/residue-cardinality correspondence. |
+| 2026-12-10 | Actual cyclic scanner Nodup direct/full PASS90 first attempt, standard axioms. | Convert list length to the canonical endpoint-residue count, preserving occurrence multiplicity. |
+| 2026-12-10 | Actual cyclic list length equals canonical residue count direct/full PASS91 first attempt, standard axioms. | Compose installed-prime count while deriving evenness/nonzero/lower-bound premises from actual factor2 membership. |
+| 2026-12-10 | Installed-prime actual cyclic count direct/full PASS92 first attempt, standard axioms. Kernel examples period2=[1], period30=[11,17,29] include wrapping starts. | Specialize actual count to strict stage cutoff, then continue remaining article dependencies. |
+| 2026-12-10 | Actual strict-stage cyclic count direct/full PASS93 first attempt, standard axioms. User requested summary; Critic reported usage limit after its93 approval. | Record verified local checkpoint; new proof edits await required reviewer availability. Articles remain unchanged. |
 | 2026-12-07 | User narrowed focus to first mathematical-only article. Read scope, copy-law math and current Scala proofs; bootstrap and dependency roadmap reviewed. | Capture baseline and evaluate pinned library before proof edits. |
 | 2026-12-07 | Baseline34 green; frozen25 publication hashes and existing axiom sets captured. Mathlib tag matches Lean4.19; Lake update can checkout/delete. | Critic/Monitor PASS for additive exact-SHA clones and standard lock; no update. |
 | 2026-12-07 | All9 exact clones/config/lock verified; old34 build and axiom reports unchanged. Standard cache installer deletes generated files; leantar defaults to deleting corrupt archives. | Cache command preempted, narrow exception asked asynchronously; coverage map added independently. |

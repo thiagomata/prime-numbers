@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 79 theorem declarations, including supporting
+The project currently checks 104 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -35,9 +35,9 @@ substitute for checked Lean declarations.
 
 | Article location | Required dependency | Current Lean evidence and remaining work |
 |---|---|---|
-| §3.1 | Exact global 2-gap count | Partial: [GlobalGapCount.lean](PrimeNumbers/GlobalGapCount.lean) checks the one-period endpoint count `period - 2` for every modulus greater than two, the odd-prime residue count, the factor-two count, and two-factor CRT multiplicativity of the unit-pair count. Pending: induction over the prime list/primorial, empty-product case, and the bridge from the actual accepted-values list to the coprime-residue count. |
+| §3.1 | Exact global 2-gap count | Canonical cyclic stage formula checked: [GlobalGapCount.lean](PrimeNumbers/GlobalGapCount.lean) proves actual cyclic scanner list length equals the odd-prime product for primes strictly below a stage head greater than two, preserving multiplicities, wrapping gaps and empty products. Installed-prime filter acceptance equivalence and strict complete-period positivity are checked too. Scala refinement remains separate. |
 | §3.2 | Exact copy-index law | Checked for natural copy indices: explicit distinct phases, exact struck/survivor counts in every translated complete run, and the finite-run ceiling bound. |
-| §3.3 | Batched survival | Pending: CRT count, injective lifts and proof that filtering creates no new 2-gaps. |
+| §3.3 | Batched survival | [BatchedGapSurvival.lean](PrimeNumbers/BatchedGapSurvival.lean) checks the exact simultaneous odd-prime endpoint-survivor product in every complete natural batch run (empty batch included), the lifted-start bound and family injectivity, per-family complete-batch survival as actual cyclic starts, and the combined-period recurrence `G_after = G * prod(r - 2)`. Pending: iteration over multiple batches and the explicit lifted-copy partition wording. |
 | §3.4 | `(2,4,2)` cluster count | Pending: four distinct endpoint classes, base wheel, merge exclusions, recurrence and product. |
 | §3.5 | Rotation invariance | [Checked list-count invariant](PrimeNumbers/RotationInvariance.lean). Actual Scala refinement remains outside this mathematical statement. |
 | §3.6 | Absence stability | [Checked abstract transition model](PrimeNumbers/AbsenceStability.lean). Actual prime-filter transitions must still be shown to realize `CopyOrMergeChain`. |
