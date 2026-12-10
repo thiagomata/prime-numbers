@@ -1,4 +1,13 @@
 services:
+  lean:
+    profiles: [lean]
+    image: prime-numbers-lean:4.19.0
+    build:
+      context: ./lean
+    working_dir: /work
+    volumes:
+      - ./lean/PrimeNumbers:/work/PrimeNumbers:ro
+      - ./lean/PrimeNumbers.lean:/work/PrimeNumbers.lean:ro
   stainless:
     mem_limit: 4g
     build:
