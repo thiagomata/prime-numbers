@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 112 theorem declarations, including supporting
+The project currently checks 127 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -38,7 +38,7 @@ substitute for checked Lean declarations.
 | §3.1 | Exact global 2-gap count | Canonical cyclic stage formula checked: [GlobalGapCount.lean](PrimeNumbers/GlobalGapCount.lean) proves actual cyclic scanner list length equals the odd-prime product for primes strictly below a stage head greater than two, preserving multiplicities, wrapping gaps and empty products. Installed-prime filter acceptance equivalence and strict complete-period positivity are checked too. Scala refinement remains separate. |
 | §3.2 | Exact copy-index law | Checked for natural copy indices: explicit distinct phases, exact struck/survivor counts in every translated complete run, and the finite-run ceiling bound. |
 | §3.3 | Batched survival | [BatchedGapSurvival.lean](PrimeNumbers/BatchedGapSurvival.lean) checks the exact simultaneous odd-prime endpoint-survivor product in every complete natural batch run (empty batch included), the lifted-start bound and family injectivity, per-family complete-batch survival as actual cyclic starts, and the combined-period recurrence `G_after = G * prod(r - 2)`. Pending: iteration over multiple batches and the explicit lifted-copy partition wording. |
-| §3.4 | `(2,4,2)` cluster count | Partial: [ClusterGapCount.lean](PrimeNumbers/ClusterGapCount.lean) checks the arithmetic core of four distinct endpoint classes, the distinct strike phases, exactly four struck copies, and the `r - 4` surviving residue count. Pending: no new 2/4 gaps under merging, the `C_{rM} = (r - 4) C_M` recurrence, product and the modulo-six base wheel. |
+| §3.4 | `(2,4,2)` cluster count | [ClusterGapCount.lean](PrimeNumbers/ClusterGapCount.lean) checks the actual canonical cyclic recurrence `C(M*r) = C(M)*(r-4)`, its finite installed-prime product for sets containing two and three, and the strict primes-below-stage specialization for heads greater than three. It derives the full surviving-family union, distinct starts, cross-family disjointness, and duplicate-free occurrence counts. The exact modulus-six start list is `[5]`; adjacency follows from four coprime endpoints and rejection of all five intermediate offsets. Global positivity and conditional strict growth for incoming primes above five are checked. The accepted-position proportion law remains pending. |
 | §3.5 | Rotation invariance | [Checked list-count invariant](PrimeNumbers/RotationInvariance.lean). Actual Scala refinement remains outside this mathematical statement. |
 | §3.6 | Absence stability | [Checked abstract transition model](PrimeNumbers/AbsenceStability.lean). Actual prime-filter transitions must still be shown to realize `CopyOrMergeChain`. |
 | §4.1 | Safe-window primality | Pending: small prime divisor of a composite, installed-prime coverage, and bounds for both endpoints. |

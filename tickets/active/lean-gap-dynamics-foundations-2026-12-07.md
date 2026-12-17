@@ -1,24 +1,23 @@
 # Lean Foundations for Gap Dynamics
 
 **Created:** 2026-12-07
-**Updated:** 2026-12-10
+**Updated:** 2026-12-17
 **Status:** In progress
 
 ## START HERE
 
-User resumed sustained first-article proof development on 2026-12-10 after
-the other agent's commit6450a985 (79 declarations). Current source has100 checked
-theorem declarations. Canonical cyclic §3.1 count now checks through actual
-ordered survivors, unique scanner starts, CRT and strict stage specialization.
-Latest direct/full native gates and axiom audits pass. Changes are local,
-uncommitted; article editions are unchanged. User explicitly resumed work and
-the required Critic review is available again on2026-12-10. Fresh native93
-baseline passes. Installed-filter/coprimality equivalence now checks94. Next
-micro-goal: batched survival; endpoint count in every translated complete natural
-batch run and simultaneous odd-prime filter product now check99. Next place
-lifted starts in the combined period (checked100) and connect actual scanner survival.
-Keep article
-Markdown/LaTeX/PDF frozen until sufficient dependencies allow one synced batch.
+Current 2026-12-17 (America/Sao_Paulo) checkpoint: 127 checked declarations,
+including 15 new cluster theorems after committed baseline a5b04c20/112.
+The actual consecutive cyclic cluster model, base six, endpoint criterion,
+surviving copied-family counts, full disjoint population partition, recurrence,
+finite prime product, strict stage specialization, positivity and conditional
+growth all pass selected/full Docker checks and standard-only axiom audits.
+These five-file changes are local and uncommitted; aggregate audit and reviewed
+commit/push/PR67 refresh are next. Native temporary binaries are absent, so this
+batch uses the existing public Docker runner. Accepted-position proportions,
+remaining batching refinements, safe-window/local/weighted/energy work and
+Scala realization remain separate. Keep Markdown/LaTeX/PDF unchanged until
+sufficient dependencies allow one synchronized publication batch.
 
 ## Goal
 
@@ -49,6 +48,32 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Resumption baseline: clean committed a5b04c20, 112 declarations. Current local
+work has127 checked declarations; selected/full Docker and new axiom audits pass.
+The new cluster recurrence/product and finite global positivity/growth are
+complete within the actual canonical cyclic model. Aggregate127 audit and
+reviewed five-file commit/push/PR checkpoint are next; publications are untouched.
+Aggregate127 axiom audit now passes (standard axioms only), along with exact
+unique source/catalog inventory, all checked local documentation links,
+proof-hole/custom-axiom/new-operator scans, whitespace, and byte-preservation
+checks for article, Scala and runner sources. Critic and Monitor approve saving
+the exact five-file checkpoint; cached-content audit precedes the commit.
+
+Historical progression and validation evidence:
+The earlier native checks below are historical evidence; the fresh Docker
+baseline passes (1023 build targets, exit0). Native binaries remain unavailable.
+The concrete cyclic cluster-start definition passes selected/full Docker checks:
+actual accepted values in the nine-value window equal the four consecutive
+cluster endpoints. The exact period-six list `[5]` passes kernel decide and uses
+only propext. Intermediate-offset rejection now passes attempt2 after adding its
+explicit existing TwoGapIsolation import (axioms propext/Quot.sound). Actual
+cluster membership iff four endpoint coprimality conditions now passes attempt3,
+using standard axioms. Next reuse the existing lift bound for copied-cluster
+membership in the combined period. Its explicit BatchedGapSurvival import passes
+selected/full Docker checks; the aggregate audit of all115 declarations reports
+only propext, Classical.choice and Quot.sound (or fewer axioms).
+No current proof is in a failed compilation state.
 
 Prior agent recorded a green baseline on HEAD6450a985 (`just verify-lean` with isolated elan:
 `ELAN_HOME=/private/tmp/prime-lean-elan`). Current source has 79 checked
@@ -185,6 +210,15 @@ survival estimates. No proof of the article's open estimates is promised.
 
 ## What is Learned
 
+The actual cluster model enumerates the full nine-value span at each canonical
+start; a two-period accepted list would truncate the period-six cluster starting
+at five. Four endpoint coprimality conditions imply adjacency only after the
+five intermediate exclusions are derived using the installed factors two/three.
+Exact full population coverage, distinct lifted families and list Nodup are all
+needed before summing family counts into the global recurrence. This closure,
+finite prime product and positivity/growth are now checked, with proportion and
+local-window assertions deliberately separate.
+
 The user now prioritizes completing one article's dependency set over accumulating
 independent property groups. Existing34 results are reusable but not full article
 coverage. Gap Dynamics is the first math-only article in the discussed series.
@@ -197,6 +231,25 @@ Durable frontend/binder lessons and exact checked scopes are in lean/README.md
 and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
+
+2026-12-17 installed-prime product attempt1 failed only when simplifying the
+nonmembership of two in insert-three-large: the remaining disjunction was
+False-or-membership, whereas or_false had been supplied. Explicit mem_insert
+case analysis fixed attempt2. Use actual membership branches; retry automatic
+simplification only with its exact false_or normal form understood.
+
+2026-12-17 cluster-membership attempt1 left positive Boolean decision branches;
+attempt2 normalized decisions but positive Coprime conditions remained. Positive
+Coprime hypotheses are reducible gcd equalities, so simp indexes their gcd side
+rather than the whole condition. Explicit `if_pos` rewrites for each of the four
+endpoint facts fixed attempt3. Keep negative-filter simplification and use direct
+branch proofs; retry broad simp only if its predicate normal form is changed.
+
+2026-12-17 intermediate-offset helper attempt1 could not resolve the eligibility
+definition or remainder-five theorem: the root's sibling import does not make
+TwoGapIsolation visible inside ClusterGapCount. Adding that explicit acyclic
+module import fixed attempt2. Reuse requires importing the defining module;
+do not duplicate the remainder theorem to avoid an import.
 
 2026-12-10 batch residue-count attempt1 failed only because the surjection
 witness equality retained a lambda application while the rewrite target was
@@ -291,6 +344,14 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Current micro-goal (2026-12-17): finish the aggregate127 axiom/catalog/link/source/
+preservation audits, commit/push the exact reviewed five-file checkpoint and
+refresh draft PR67. Then continue safe-window primality certification (§4.1),
+retaining remaining batching/proportion work as explicit coverage gaps.
+
+Historical progression:
+Historical progression follows.
+
 §3.1 partial results are checked (one-period count, odd prime count, factor
 two, two-factor CRT multiplicativity). Natural/ZMod count bridge now checks.
 Binary, factor-list, prime-set and odd-prime-only product formulas now check.
@@ -331,6 +392,25 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-17 | Aggregate127 standard-only axioms and source/catalog/link/whitespace/preservation audits pass; Critic and Monitor approve exact five-file checkpoint. | Audit staged content, commit and normal-push, then update existing draft PR67 with reviewed progress/remaining work. |
+| 2026-12-17 | Conditional actual cluster growth passes selected/full Docker127 first attempt and standard axioms. Critic audited the actual source diff: no semantic/readability blocker. | Aggregate all127 audits and save the reviewed checkpoint before safe-window certification; keep articles frozen. |
+| 2026-12-17 | Actual complete-period cluster positivity passes selected/full Docker126 first attempt and standard axioms, including the base wheel. | Prove finite stagewise strict growth for incoming primes above five; retain explicit old-positive premise outside installed-prime representations. |
+| 2026-12-17 | Strict primes-below-stage actual cluster product passes selected/full Docker125 first attempt and standard axioms; only3<head required, no head primality. | Prove explicit complete-period positivity, then growth and the next certification dependencies. |
+| 2026-12-17 | Installed-prime actual cluster product passes selected/full Docker124 and standard axiom audit after explicit insert-membership proof. | Specialize strict article cutoff and prove complete-cycle positivity, keeping local abundance separate. |
+| 2026-12-17 | Actual finite prime-batch product passes selected/full Docker123 first attempt and standard axiom audit. Monitor resource error followed a valid gate; normal retry after user continuation restored review. | Derive installed-prime factorization and exact article product, then strict stage specialization. |
+| 2026-12-17 | Actual global cyclic cluster recurrence passes selected/full Docker122 first attempt and standard axioms; full population, family sizes, disjointness and multiplicity all derived. | Iterate from exact base6 over finite incoming prime sets, then specialize to installed primes/stage cutoffs. |
+| 2026-12-17 | Actual cyclic cluster Nodup passes selected/full Docker121 and standard axioms. Finset.card_biUnion/sum_const_nat exact imported APIs confirmed. | Prove global recurrence from full union, actual distinct-family sizes, canonical-family disjointness and occurrence-preserving counts. |
+| 2026-12-17 | Full combined-period cluster family union equality passes selected/full Docker120 first attempt and standard axiom audit, including all four endpoint projections. | Prove duplicate freedom, use existing disjoint-lift theorem, and sum the checked per-family counts. |
+| 2026-12-17 | Distinct actual per-family cluster-start count passes selected/full Docker119 first attempt and standard axiom audit; period positivity derived from occurrence. | Prove every new cluster projects to an old cluster by quotient/remainder decomposition, then sum disjoint surviving families. |
+| 2026-12-17 | Actual old cluster family has exactly filter-minus-four surviving copy indices; selected/full Docker118 first-attempt green and standard axioms. | Prove distinct actual start count by affine-map injectivity, then global population partition. |
+| 2026-12-17 | Four-endpoint natural complete-run survivor count passes selected/full Docker117 first attempt and standard axiom audit. | Compose with actual copied-cluster occurrence; preserve index-count versus distinct-start distinction. |
+| 2026-12-17 | Copied actual cyclic cluster occurrence iff four batch endpoint conditions passes selected/full Docker116 first attempt and standard axiom audit. | Transport the existing four-strike residue count to natural copy runs before actual-family composition. |
+| 2026-12-17 | Existing BatchedGapSurvival import passes selected1017/full1023; aggregate115 axiom reports contain only standard axioms. | Reuse the lift-window bound and explicit product-coprimality projections for actual copied-cluster occurrence. |
+| 2026-12-17 | Actual cyclic cluster membership iff four endpoints passes selected/full Docker115 and standard axiom audit after explicit positive if_pos closure. | Reuse lift-window bound, retain old endpoint coprimality under copying, then count actual surviving families. |
+| 2026-12-17 | Intermediate-offset rejection passes selected1016/full1023 Docker and standard axiom audit114 after explicit module import. | Prove exact-window cluster membership iff four endpoint conditions under6-divisibility. |
+| 2026-12-17 | Exact period-six cluster list `[5]` passes selected/full Docker and axiom audit [propext];113 declarations checked. | Reuse the existing eligible-two-gap remainder-five theorem to rule out intermediate survivors; recurrence remains pending. |
+| 2026-12-17 | Concrete cyclic cluster definition passes selected1014/full1023 Docker gates; theorem count112 unchanged. | Prove exact base6 enumeration. Two metadata patches failed atomically: out-of-order hunks and incomplete table-row context; retry only with complete matching lines in file order. |
+| 2026-12-17 | Actual HEAD includes later agent work through112; stale100/local-uncommitted summary was superseded. Temporary native binaries are absent. | Preserve committed work; establish fresh baseline using the reviewed Docker runner before the cluster model. |
 | 2026-12-10 | Lifted canonical-start combined-period bound direct/full PASS100 first attempt, propext only. | Prove actual copied cyclic scanner membership iff batch endpoint survival, deriving every window/parity premise. |
 | 2026-12-10 | Simultaneous odd-prime batch endpoint survivor product direct/full PASS99 first attempt, standard axioms; empty batch retained. | Bound lifted starts in the new period, then connect actual cyclic scanner family survival and cardinalities. |
 | 2026-12-10 | Natural translated complete batch-run endpoint count direct/full PASS98 first attempt, standard axioms; explicit casts proved before transport. | Evaluate simultaneous odd-prime batch filters, then actual copied-gap population. |

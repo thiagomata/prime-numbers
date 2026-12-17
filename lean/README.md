@@ -1,12 +1,12 @@
 # Lean property verification pilot
 
 This project checks individual mathematical properties underlying the advanced
-articles. Eight property groups have checked results: **Rotation Invariance**,
+articles. Nine property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, **Actual Filter Adjacency**,
-and **Global Residue Counts**.
-There are 112 checked theorem declarations,
+**Global Residue Counts**, and **Cyclic Cluster Counts**.
+There are 127 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
@@ -129,6 +129,7 @@ installation; no project-specific `ELAN_HOME` is needed.
 
 | Property | Lean declaration | Exact scope |
 |---|---|---|
+| Cyclic cluster counts | [`ClusterGapCount.lean`](PrimeNumbers/ClusterGapCount.lean) | Actual consecutive `(2,4,2)` clusters, including wrapping occurrences: exact base-six list, four endpoint strikes, distinct surviving families, full population partition, recurrence, finite installed-prime product, strict stage cutoff, global positivity and conditional strict growth. Accepted-position proportion and local-window abundance remain separate. |
 | Global residue and cyclic counts | [`GlobalGapCount.lean`](PrimeNumbers/GlobalGapCount.lean) | Finite-factor CRT gives the exact odd-prime product. Actual cyclic scanner list length has this count for finite installed-prime sets containing two, including wrapping gaps and the empty odd-prime product. Scala refinement remains separate. |
 | Actual filter adjacency | [`GapFilterAdjacency.lean`](PrimeNumbers/GapFilterAdjacency.lean) | In a source ordered with separation at least two, an adjacent two-gap occurs after filtering exactly when it occurred before and both endpoints survive. |
 | Copy-index filter law, Gap Dynamics §3.2 | [`TwoGapCopyFilters.lean`](PrimeNumbers/TwoGapCopyFilters.lean) | Explicit distinct endpoint phases; two strikes and filter minus two survivors in every complete natural-index run; at most twice ceiling(length/filter) strikes in any finite run, including empty runs. Requires coprime period/filter and filter greater than two. |
@@ -137,6 +138,11 @@ installation; no project-specific `ELAN_HOME` is needed.
 | [2-Gap Isolation](../properties/sieve-sequence/two-gap-isolation-after-filter-three.md) | [`TwoGapIsolation.lean`](PrimeNumbers/TwoGapIsolation.lean) | Eligible pairs cannot overlap, shared endpoints identify the same start, starts are residue 5 modulo 6 and at least 6 apart, and distinct destroyed pairs are bounded by removed values. |
 | [Raw Close-Pair Attrition](../properties/sieve-sequence/filtering-attrition-bound-raw-close-pairs.md) | [`ClosePairAttrition.lean`](PrimeNumbers/ClosePairAttrition.lean) | Actual ordered subsequences and list filters lose at most two qualifying adjacent pairs per removed start when the strict distance threshold does not decrease; includes sharpness. |
 | [Close-Pair Matching Attrition](../properties/sieve-sequence/filtering-attrition-bound-close-pair-matching.md) | [`ClosePairMatchingAttrition.lean`](PrimeNumbers/ClosePairMatchingAttrition.lean) | True maximum disjoint qualifying path matchings lose at most one pair per removed start under actual ordered subsequences/filters and nondecreasing thresholds; includes sharpness. |
+
+Positive `Nat.Coprime` facts can simplify as gcd equalities rather than match
+an opaque coprimality condition. When filtering an explicit list, normalize
+Boolean tests with `decide_eq_true_eq`, then use `if_pos` with the named endpoint
+proofs to choose surviving branches explicitly.
 
 ### Rotation
 
