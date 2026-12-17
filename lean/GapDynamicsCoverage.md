@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 127 theorem declarations, including supporting
+The project currently checks 130 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -41,7 +41,7 @@ substitute for checked Lean declarations.
 | §3.4 | `(2,4,2)` cluster count | [ClusterGapCount.lean](PrimeNumbers/ClusterGapCount.lean) checks the actual canonical cyclic recurrence `C(M*r) = C(M)*(r-4)`, its finite installed-prime product for sets containing two and three, and the strict primes-below-stage specialization for heads greater than three. It derives the full surviving-family union, distinct starts, cross-family disjointness, and duplicate-free occurrence counts. The exact modulus-six start list is `[5]`; adjacency follows from four coprime endpoints and rejection of all five intermediate offsets. Global positivity and conditional strict growth for incoming primes above five are checked. The accepted-position proportion law remains pending. |
 | §3.5 | Rotation invariance | [Checked list-count invariant](PrimeNumbers/RotationInvariance.lean). Actual Scala refinement remains outside this mathematical statement. |
 | §3.6 | Absence stability | [Checked abstract transition model](PrimeNumbers/AbsenceStability.lean). Actual prime-filter transitions must still be shown to realize `CopyOrMergeChain`. |
-| §4.1 | Safe-window primality | Pending: small prime divisor of a composite, installed-prime coverage, and bounds for both endpoints. |
+| §4.1 | Safe-window primality | [SafeWindowPrimality.lean](PrimeNumbers/SafeWindowPrimality.lean) checks the small-prime-divisor bound, installed-coverage primality certificate, and the article's two-endpoint criterion: prime cutoff Q, Q <= x, x+2 < Q*Q, and endpoint-product coprimality to the product of primes strictly below Q imply both endpoints prime. The right-endpoint bound is strict. Survivor existence and Scala refinement remain separate. |
 | §4.2 | Isolation and destruction count | [Checked arithmetic eligibility and finite counting](PrimeNumbers/TwoGapIsolation.lean). Identification with actual sieve populations, windows and transitions remains pending. |
 | §4.3 | Exact accepted local strikes | Pending: next-prime bounds, multiplier bijection, prime-count cardinality and endpoint/window conventions. |
 | §4.4 | Local survivor threshold | Pending: conditional finite accounting and its population correspondence; no unconditional abundance claim. |

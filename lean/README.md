@@ -1,12 +1,12 @@
 # Lean property verification pilot
 
 This project checks individual mathematical properties underlying the advanced
-articles. Nine property groups have checked results: **Rotation Invariance**,
+articles. Ten property groups have checked results: **Rotation Invariance**,
 **Absence Stability** in an explicit transition model, **2-Gap Isolation**
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, **Actual Filter Adjacency**,
-**Global Residue Counts**, and **Cyclic Cluster Counts**.
-There are 127 checked theorem declarations,
+**Global Residue Counts**, **Cyclic Cluster Counts**, and **Safe-Window Primality**.
+There are 130 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
@@ -129,6 +129,7 @@ installation; no project-specific `ELAN_HOME` is needed.
 
 | Property | Lean declaration | Exact scope |
 |---|---|---|
+| Safe-window primality | [`SafeWindowPrimality.lean`](PrimeNumbers/SafeWindowPrimality.lean) | Small-prime-divisor square bound, coverage-based primality certificate, and both endpoints of a supplied pair with strict right-endpoint bound below the prime cutoff squared. Does not establish survivor existence. |
 | Cyclic cluster counts | [`ClusterGapCount.lean`](PrimeNumbers/ClusterGapCount.lean) | Actual consecutive `(2,4,2)` clusters, including wrapping occurrences: exact base-six list, four endpoint strikes, distinct surviving families, full population partition, recurrence, finite installed-prime product, strict stage cutoff, global positivity and conditional strict growth. Accepted-position proportion and local-window abundance remain separate. |
 | Global residue and cyclic counts | [`GlobalGapCount.lean`](PrimeNumbers/GlobalGapCount.lean) | Finite-factor CRT gives the exact odd-prime product. Actual cyclic scanner list length has this count for finite installed-prime sets containing two, including wrapping gaps and the empty odd-prime product. Scala refinement remains separate. |
 | Actual filter adjacency | [`GapFilterAdjacency.lean`](PrimeNumbers/GapFilterAdjacency.lean) | In a source ordered with separation at least two, an adjacent two-gap occurs after filtering exactly when it occurred before and both endpoints survive. |

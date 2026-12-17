@@ -6,14 +6,20 @@
 
 ## START HERE
 
+Latest checkpoint:130 declarations. Three safe-window theorems after pushed
+a6ed0d25 now pass direct/full Docker and standard axiom audits. This six-file
+batch is being saved; supplied-pair certification is checked, survivor existence
+is not. Next mathematics: actual isolation/population and local strike accounting.
+
 Current 2026-12-17 (America/Sao_Paulo) checkpoint: 127 checked declarations,
 including 15 new cluster theorems after committed baseline a5b04c20/112.
 The actual consecutive cyclic cluster model, base six, endpoint criterion,
 surviving copied-family counts, full disjoint population partition, recurrence,
 finite prime product, strict stage specialization, positivity and conditional
 growth all pass selected/full Docker checks and standard-only axiom audits.
-These five-file changes are local and uncommitted; aggregate audit and reviewed
-commit/push/PR67 refresh are next. Native temporary binaries are absent, so this
+The five-file checkpoint is committed and pushed as a6ed0d25; PR67's reviewed
+127-declaration body is confirmed, with draft status/base unchanged. Next prove
+the square-safe small-prime-divisor dependency. Native temporary binaries are absent, so this
 batch uses the existing public Docker runner. Accepted-position proportions,
 remaining batching refinements, safe-window/local/weighted/energy work and
 Scala realization remain separate. Keep Markdown/LaTeX/PDF unchanged until
@@ -48,6 +54,10 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Current source130: SafeWindowPrimality checks the strict square divisor bound,
+coverage certificate and exact two-endpoint article criterion. All new proofs
+pass selected/full Docker and standard axioms; final checkpoint audits follow.
 
 Resumption baseline: clean committed a5b04c20, 112 declarations. Current local
 work has127 checked declarations; selected/full Docker and new axiom audits pass.
@@ -344,6 +354,13 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Current execution target: save the verified130 safe-window checkpoint and refresh
+PR67, then continue actual isolation/population correspondence and local strikes.
+The exact two-endpoint certification130 passes selected/full Docker and standard
+axiom audit. Article editions remain unchanged.
+The127 checkpoint audit/commit/push/PR tasks below are completed; continued
+work starts from their green state.
+
 Current micro-goal (2026-12-17): finish the aggregate127 axiom/catalog/link/source/
 preservation audits, commit/push the exact reviewed five-file checkpoint and
 refresh draft PR67. Then continue safe-window primality certification (§4.1),
@@ -392,6 +409,10 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-17 | Exact safe-window pair certificate passes selected1014/full1024 Docker130 first attempt; all3 safe proofs use only standard axioms. | Save reviewed six-file checkpoint; next actual isolation/local strike dependencies. |
+| 2026-12-17 | Covered-prime safe-square certificate passes selected/full Docker129 first attempt and standard axioms. | Certify both endpoints using actual primes-below-cutoff product and strict right-endpoint bound. |
+| 2026-12-17 | Small-prime-divisor below strict square bound passes selected1014/full1024 Docker128 first attempt and standard axioms. | Combine actual installed-prime coverage and product coprimality for primality certification. |
+| 2026-12-17 | Saved a6ed0d25 and exact reviewed PR127 body confirmed after app restart; connector write403 required approved gh fallback, readback succeeded. | Start square-safe divisor dependency using minFac prime/divisor/square bound; publications remain frozen. |
 | 2026-12-17 | Aggregate127 standard-only axioms and source/catalog/link/whitespace/preservation audits pass; Critic and Monitor approve exact five-file checkpoint. | Audit staged content, commit and normal-push, then update existing draft PR67 with reviewed progress/remaining work. |
 | 2026-12-17 | Conditional actual cluster growth passes selected/full Docker127 first attempt and standard axioms. Critic audited the actual source diff: no semantic/readability blocker. | Aggregate all127 audits and save the reviewed checkpoint before safe-window certification; keep articles frozen. |
 | 2026-12-17 | Actual complete-period cluster positivity passes selected/full Docker126 first attempt and standard axioms, including the base wheel. | Prove finite stagewise strict growth for incoming primes above five; retain explicit old-positive premise outside installed-prime representations. |
