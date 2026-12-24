@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 156 theorem declarations, including supporting
+The project currently checks 157 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -47,7 +47,7 @@ substitute for checked Lean declarations.
 | §4.4 | Local survivor threshold | [LocalWindowDeletion.lean](PrimeNumbers/LocalWindowDeletion.lean) checks the finite deletion accounting for an arbitrary half-open window with both endpoints inside, and [LocalWindowSurvival.lean](PrimeNumbers/LocalWindowSurvival.lean) combines it with the exact §4.3 strike count to prove the conditional threshold `G_local > A(r,Q) => G_surviving > 0` over pre- and post-filter accepted values in `[Q, Q^2)`, under Bertrand's explicit external bound. The local-abundance antecedent remains open; no unconditional abundance claim. |
 | §§5.1–5.2 | Weighted conservation and terminal criterion | [WeightedDeletionConservation.lean](PrimeNumbers/WeightedDeletionConservation.lean) checks the algebraic one-step weighted deletion identity, the finite-chain telescoping conservation sum, and the terminal-weight-one boundary form in a commutative ring. Pending: positive-weight/rational instantiation, weighted Cauchy–Schwarz and terminal nonnegativity. |
 | §6 and Appendix C | Capacity exhaustion | Pending: finite envelope algebra, width/slack implications, fixed/moving-cut reductions and incomplete-block inequalities. PNT/Mertens scale inputs must be explicitly separated from finite proofs. |
-| §7 | Exact filter-seven localization | Pending: ordered eligible residues, cumulative discrepancy range and decomposition of arbitrary integer intervals. Residue enumeration alone is insufficient. |
+| §7 | Exact filter-seven localization | [FilterSevenLocalization.lean](PrimeNumbers/FilterSevenLocalization.lean) checks the explicit 21 admissible pre-filter-7 start residues mod 210. Pending: weighted sequence/cumulative-sum range and decomposition of arbitrary integer intervals. |
 | §8 | Discrepancy and collision-energy estimates | Estimates remain open. Formalize the stated conditional reductions without assuming their conclusions. |
 | §9 | Copy-block energy bridge | Pending: histogram partition identity, residue permutation, exact energy/collision expansions, complete-block inequality and at most two disjoint partial fragments. |
 | §§10–11 | Classified routes and almost-prime program | Pending: finite reductions and obstructions where stated. Preserve external analytic hypotheses and distinguish the proposed program from proved results. |

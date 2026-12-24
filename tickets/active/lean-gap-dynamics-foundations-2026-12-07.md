@@ -6,6 +6,12 @@
 
 ## START HERE
 
+Current micro-goal (2026-12-24): start §7 exact filter-seven localization with
+a finite concrete certificate in `lean/PrimeNumbers/FilterSevenLocalization.lean`.
+First declaration: the 21 admissible pre-filter-7 two-gap start residues mod210
+(classes 11,17,29 mod30) equal the article's explicit ordered list, by `decide`.
+One declaration per green Docker cycle; keep articles frozen.
+
 §5.1 algebraic weighted deletion conservation is checked at156: one-step
 identity, finite-chain telescoping sum, and terminal-weight-one boundary form in
 `CommRing` (`WeightedDeletionConservation.lean`). Next micro-goal: a cache-safe
