@@ -6,13 +6,11 @@
 
 ## START HERE
 
-Current micro-goal (2026-12-24): start §5.1 weighted deletion conservation as
-an algebraic finite identity in a new module
-`lean/PrimeNumbers/WeightedDeletionConservation.lean`. Prove the telescoping
-conservation identity over an abstract `CommRing` (cache-safe Mathlib ring
-imports), one declaration per green Docker cycle. Do not claim rational/real
-instantiation for actual sieve weights until a compatible model is checked.
-Keep article/PDF frozen.
+§5.1 algebraic weighted deletion conservation is checked at155: one-step
+identity and finite-chain telescoping sum in a `CommRing` (`WeightedDeletionConservation.lean`).
+Next micro-goal: add the empty-chain/boundary corollary or the §5.2 algebraic
+nonnegativity/terminal criterion form, still cache-safe (no Rat/Real oleans in
+pinned image). Keep one declaration per green Docker cycle; keep articles frozen.
 
 §3.4 accepted-position cluster proportion is checked at153 public
 declarations in `lean/PrimeNumbers/ClusterProportion.lean`: prime and
