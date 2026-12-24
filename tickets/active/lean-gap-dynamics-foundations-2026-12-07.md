@@ -6,11 +6,12 @@
 
 ## START HERE
 
-§5.1 algebraic weighted deletion conservation is checked at155: one-step
-identity and finite-chain telescoping sum in a `CommRing` (`WeightedDeletionConservation.lean`).
-Next micro-goal: add the empty-chain/boundary corollary or the §5.2 algebraic
-nonnegativity/terminal criterion form, still cache-safe (no Rat/Real oleans in
-pinned image). Keep one declaration per green Docker cycle; keep articles frozen.
+§5.1 algebraic weighted deletion conservation is checked at156: one-step
+identity, finite-chain telescoping sum, and terminal-weight-one boundary form in
+`CommRing` (`WeightedDeletionConservation.lean`). Next micro-goal: a cache-safe
+§5.2 algebraic terminal-criterion reduction (only if representable without
+Rat/Real cache), otherwise continue with §6/§7 finite reductions. Keep one
+declaration per green Docker cycle; keep articles frozen.
 
 §3.4 accepted-position cluster proportion is checked at153 public
 declarations in `lean/PrimeNumbers/ClusterProportion.lean`: prime and
