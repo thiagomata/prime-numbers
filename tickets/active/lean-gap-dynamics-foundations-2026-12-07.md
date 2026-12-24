@@ -6,10 +6,32 @@
 
 ## START HERE
 
-Latest checkpoint:130 declarations. Three safe-window theorems after pushed
-a6ed0d25 now pass direct/full Docker and standard axiom audits. This six-file
-batch is being saved; supplied-pair certification is checked, survivor existence
-is not. Next mathematics: actual isolation/population and local strike accounting.
+Current micro-goal (2026-12-24): save the human-readability-audited
+137-declaration checkpoint and refresh draft PR67's body from130 to137. Both
+readability improvements in CyclicGapIsolation.lean are applied and green
+(named first-period restriction/survival equivalence; HMod normalization comment),
+validated one change at a time by selected/full Docker checks and the standard
+axiom audit. Next mathematics after saving: actual finite-window deletion/
+counting and incoming-prime strikes.
+
+Latest local source137: actual periodic filtering survival equivalence and
+disappearance capacity pass selected/full Docker and standard axioms. The
+article's Section4.4 explicitly includes both endpoints inside the eligible
+window, so the suspected local boundary omission is not present there. No
+mathematical defect established in this audited step. Next formalize actual
+finite-window deletion/counting with that condition, then incoming-prime strikes.
+
+Current local source135: actual canonical cyclic isolation, modular endpoint
+uniqueness and endpoint-hit removal capacity pass direct/full Docker and standard
+axioms. Next identify hit selection with actual periodic filtering disappearance,
+then local/window counting. The Markdown argument guides this formalization;
+the recent parser/arithmetic-head issues were translation issues, not math defects.
+
+Latest checkpoint:130 declarations, saved and pushed as56241747; PR67's exact
+130 body, draft status and base are confirmed. Supplied-pair certification is
+checked; survivor existence is not. Current micro-goal: promote coprime acceptance
+to filter-two/three eligibility, then connect it to actual cyclic-gap isolation
+and destruction counting. Fresh Docker130 baseline passes before source edits.
 
 Current 2026-12-17 (America/Sao_Paulo) checkpoint: 127 checked declarations,
 including 15 new cluster theorems after committed baseline a5b04c20/112.
@@ -54,6 +76,19 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Human-readability audit complete on all seven CyclicGapIsolation theorems:
+named the first-period restriction/survival conjunction step in the periodic
+removal equivalence, and documented the HMod.hMod omega prerequisite in
+modular endpoint uniqueness. Selected-module and full Docker checks pass
+(1025 targets), the seven axiom reports remain standard-only, and declaration
+count is137. The exact six-file checkpoint is ready to commit/push and refresh
+PR67's body from130 to137.
+
+Resumed from clean56241747/130. The safe-window checkpoint and PR update are
+complete. No public coprime-to-filter-two/three eligibility bridge exists;
+ClusterGapCount contains the reusable argument only as a local helper. Next add
+one public bridge in CyclicGapIsolation after the fresh baseline.
 
 Current source130: SafeWindowPrimality checks the strict square divisor bound,
 coverage certificate and exact two-endpoint article criterion. All new proofs
@@ -242,6 +277,12 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+Isolation134 attempt1 failed on a multiline simp-at location clause; keep the
+location binders on the tactic's line. Attempt2 left explicit Nat.mod atoms
+opaque to omega. Changing only the local equality to typed HMod.hMod aligned
+the existing remainder hypotheses and fixed attempt3. Use supported HMod heads;
+do not retry opaque Nat.mod arithmetic without frontend normalization.
+
 2026-12-17 installed-prime product attempt1 failed only when simplifying the
 nonmembership of two in insert-three-large: the remaining disjunction was
 False-or-membership, whereas or_false had been supplied. Explicit mem_insert
@@ -354,6 +395,33 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Save the reviewed137 checkpoint (six files: new CyclicGapIsolation module,
+import, OBJECTS.md, README.md, GapDynamicsCoverage.md, ticket), push normally,
+and refresh PR67's body from130 to137 with the §4.2 actual periodic-removal
+scope. Then resume actual finite-window deletion/counting with both endpoints
+inside the eligible window, and incoming-prime strikes.
+
+Current target: actual finite-window deletion/counting preserving Section4.4's
+two-endpoints-inside condition, then exact accepted local prime strikes. Actual
+periodic-filter disappearance137 is checked, but does not by itself identify a
+new-prime operation on the old cyclic period. Use an expanded old population
+where a complete-period application needs one; do not change acceptance to
+coprimality with the new period before the filter has been applied.
+
+Current micro-goal136: actual scanner after removal periodic modulo the chosen
+period iff old cyclic membership and both endpoint residues retained. This does
+not identify next-prime filtering with removal periodic modulo the old period;
+that application requires a common expanded period. Audit article assumptions
+against this boundary before claiming a missing formal bridge is math-only work.
+
+Latest target: identify endpoint-hit selection with actual periodic-filter gap
+disappearance. Actual canonical residue-removal capacity135 passes direct/full
+Docker and standard axioms, including wraparound; local/window accounting pending.
+
+Current isolation target: actual cyclic two-gaps sharing a literal natural endpoint
+have equal starts, using checked endpoint eligibility132 and existing arithmetic
+uniqueness. Direct/full Docker132 and standard axiom audit pass; work local.
+
 Current execution target: save the verified130 safe-window checkpoint and refresh
 PR67, then continue actual isolation/population correspondence and local strikes.
 The exact two-endpoint certification130 passes selected/full Docker and standard
@@ -409,6 +477,16 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-24 | Human-first readability pass on CyclicGapIsolation: naming the conjunction-reordering intermediate fact and documenting the HMod.hMod frontend requirement changed no proof content; selected/full Docker and all seven standard-only axiom reports stayed green. | Save the six-file137 checkpoint, push normally, update PR67 body to137; keep naming explicit intermediate facts for subsequent proofs. |
+| 2026-12-17 | Actual periodic disappearance bound passes selected/full Docker137 first attempt and standard axioms. Article4.4 lines831 onward explicitly retain both endpoints inside the window, resolving the suspected boundary omission for that statement. | Build the finite-window population correspondence; keep incoming-prime/common-period assumptions explicit rather than claim every formal gap is mathematical. |
+| 2026-12-17 | Actual periodic-removal scanner iff passes selected/full Docker136 first attempt and standard axioms. | Convert disappeared old starts to endpoint-hit selection, then apply the checked injection bound; keep incoming-prime expansion separate. |
+| 2026-12-17 | User correctly challenged treating all formalization difficulty as translation. Periodic removal and an incoming prime filter have different periods. | Prove the exact periodic scanner bridge, then explicitly reconcile common-period and window hypotheses with the article. |
+| 2026-12-17 | Actual canonical cyclic endpoint-hit capacity passes selected/full Docker135 first attempt and standard axioms. User asked about Markdown sufficiency: no flaw found in this argument; unformalized correspondence is distinct from missing mathematics. | Continue actual periodic removal/disappearance bridge, then local strike/window accounting. |
+| 2026-12-17 | Modular actual cyclic isolation passes selected/full Docker134 and standard axioms after supported HMod normalization. | Inject endpoint-hit starts into removed residues without a two-period overcount proxy. |
+| 2026-12-17 | Actual cyclic-gap literal endpoint uniqueness passes selected/full Docker133 first attempt and standard axioms. | Prove modular endpoint uniqueness using remainder-five starts and explicit offset cases. |
+| 2026-12-17 | Actual cyclic gap endpoint eligibility passes selected/full Docker132 first attempt and standard axioms. | Prove shared natural-endpoint uniqueness; keep modular endpoint identification separate. |
+| 2026-12-17 | Public coprime-to-filter-two/three bridge passes selected/full Docker131 first attempt with propext/Quot.sound. Missing historical Scala search path resolved via rg --files; existing local helper was the only Lean match. | Derive eligibility for actual cyclic gap endpoints, then isolate shared endpoints and count destroyed gaps. |
+| 2026-12-17 | User resumed first-article completion; saved130 checkpoint confirmed. Existing isolation arithmetic needs actual-population eligibility transport. | Fresh Docker baseline, then one reusable coprime acceptance bridge before population/count proofs. |
 | 2026-12-17 | Exact safe-window pair certificate passes selected1014/full1024 Docker130 first attempt; all3 safe proofs use only standard axioms. | Save reviewed six-file checkpoint; next actual isolation/local strike dependencies. |
 | 2026-12-17 | Covered-prime safe-square certificate passes selected/full Docker129 first attempt and standard axioms. | Certify both endpoints using actual primes-below-cutoff product and strict right-endpoint bound. |
 | 2026-12-17 | Small-prime-divisor below strict square bound passes selected1014/full1024 Docker128 first attempt and standard axioms. | Combine actual installed-prime coverage and product coprimality for primality certification. |
