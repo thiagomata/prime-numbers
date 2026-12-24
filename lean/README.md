@@ -6,7 +6,7 @@ articles. Ten property groups have checked results: **Rotation Invariance**,
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, **Actual Filter Adjacency**,
 **Global Residue Counts**, **Cyclic Cluster Counts**, and **Safe-Window Primality**.
-There are 150 checked theorem declarations,
+There are 153 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 
@@ -133,6 +133,7 @@ installation; no project-specific `ELAN_HOME` is needed.
 | Local window deletion capacity | [`LocalWindowDeletion.lean`](PrimeNumbers/LocalWindowDeletion.lean) | Actual two-gap starts with both endpoints inside a half-open window commute with divisibility filtering, and old window starts are at most surviving window starts plus accepted struck values in that window. Specializes to the square-safe window [Q, Q^2); no local abundance is claimed. |
 | Exact accepted local filter strikes | [`LocalFilterStrikes.lean`](PrimeNumbers/LocalFilterStrikes.lean) | Accepted multiples of an incoming prime r >= 5 in [Q, Q^2) are exactly r times a prime multiplier in [r, floor((Q^2 - 1)/r)], counted by a checked bijection. Bertrand's bound Q < 2*r is an explicit external hypothesis. |
 | Conditional local two-gap survival | [`LocalWindowSurvival.lean`](PrimeNumbers/LocalWindowSurvival.lean) | More pre-filter two-gaps with both endpoints in [Q, Q^2) than the exact strike count A(r,Q) force at least one surviving two-gap in that window. The local-abundance antecedent remains open. |
+| Accepted-position cluster proportion | [`ClusterProportion.lean`](PrimeNumbers/ClusterProportion.lean) | Accepted-position counts multiply across coprime periods, so installing an incoming prime r >= 5 scales the (2,4,2) cluster proportion among accepted positions by (r - 4)/(r - 1), in cross-multiplied natural form. |
 | Cyclic cluster counts | [`ClusterGapCount.lean`](PrimeNumbers/ClusterGapCount.lean) | Actual consecutive `(2,4,2)` clusters, including wrapping occurrences: exact base-six list, four endpoint strikes, distinct surviving families, full population partition, recurrence, finite installed-prime product, strict stage cutoff, global positivity and conditional strict growth. Accepted-position proportion and local-window abundance remain separate. |
 | Global residue and cyclic counts | [`GlobalGapCount.lean`](PrimeNumbers/GlobalGapCount.lean) | Finite-factor CRT gives the exact odd-prime product. Actual cyclic scanner list length has this count for finite installed-prime sets containing two, including wrapping gaps and the empty odd-prime product. Scala refinement remains separate. |
 | Actual filter adjacency | [`GapFilterAdjacency.lean`](PrimeNumbers/GapFilterAdjacency.lean) | In a source ordered with separation at least two, an adjacent two-gap occurs after filtering exactly when it occurred before and both endpoints survive. |

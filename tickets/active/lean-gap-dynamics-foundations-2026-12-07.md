@@ -6,6 +6,14 @@
 
 ## START HERE
 
+§3.4 accepted-position cluster proportion is checked at153 public
+declarations in `lean/PrimeNumbers/ClusterProportion.lean`: prime and
+coprime-period accepted-position counts plus the cross-multiplied scaling law
+`C(M*r)*A(M)*(r-1) = C(M)*A(M*r)*(r-4)`. Selected/full Docker and standard-only
+axiom audits pass; docs and PR67 need the153 refresh. §3.3 exact lifted-copy
+partition and §§4.3–4.4 conditional local survival are also checked. Keep
+committing and pushing each green checkpoint; publication editions remain frozen.
+
 Exact §3.3 lifted-copy partition is checked at150 public declarations in
 `BatchedGapSurvival.lean`: combined-period two-gap starts equal the biUnion of
 endpoint-surviving lifted copies of old-period starts. Selected/full Docker and
@@ -116,6 +124,12 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Current local source153: `ClusterProportion.lean` defines acceptedPositionCount
+and proves the prime count, coprime multiplicativity via ZMod.chineseRemainder,
+and the §3.4 cross-multiplied proportion scaling law. Selected/full Docker
+checks pass (1029 targets), standard-only axioms. Docs updated; commit/push and
+PR67 refresh to153 next.
 
 Current local source150: `combined_period_two_gap_starts_equal_surviving_lifted_old_starts`
 in BatchedGapSurvival.lean closes the exact lifted-copy partition over
@@ -346,6 +360,14 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+§3.4 proportion153 attempt1/2 were mechanical: acceptedPositionCount needs
+`[NeZero period]` at statement elaboration; ZMod unit transport requires
+`castValIsUnit` via `ZMod.natCast_zmod_val`, injectivity via congrArg of the
+natural cast instead of nonexistent `ZMod.ext`, surjective equality via
+`ZMod.val_cast_of_lt`, and three repeated `by_contra` positivity blocks were
+replaced by a constructive private `coprime_to_prime_is_positive` helper.
+Attempt3 green.
+
 §3.3 partition150 attempt1 failed only on `simpa only [combinedStartDecomposition]`
 reaching simp's maximum recursion depth; `rw [← combinedStartDecomposition]`
 followed by `exact actualCombinedStart` checked cleanly. No mathematical defect.
@@ -490,6 +512,13 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Save the reviewed153 checkpoint (ClusterProportion module, root import,
+OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md, ticket), push normally,
+refresh PR67 to153, then continue with incoming-prime/common-period
+reconciliation and §§5-9 finite reductions. Keep external analytic inputs and
+open estimates explicit; keep article/PDF editions frozen until a sufficient
+synchronized batch.
+
 Save the reviewed150 checkpoint (BatchedGapSurvival partition, OBJECTS.md,
 README.md, GapDynamicsCoverage.md, ticket), push normally, refresh PR67 to150,
 then continue remaining first-article dependencies: accepted-position cluster
@@ -600,6 +629,7 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-24 | §3.4 accepted-position proportion153 green: CRT unit transport gives coprime-period multiplicativity, and cross-multiplied natural arithmetic avoids needing the uncached Rat/Totient modules. Constructive positivity helper replaced repeated by_contra blocks. | Save and push153 checkpoint, refresh PR67, continue remaining finite reductions. |
 | 2026-12-24 | §3.3 exact lifted-copy partition150 closes the second half of the split dependency; avoid `simp` with an equation whose left side is a variable (recursion depth), prefer explicit `rw [← equation]`. | Save and push150 checkpoint, refresh PR67, continue with accepted-position cluster proportion or remaining article dependencies. |
 | 2026-12-24 | §4.4 conditional threshold149 green: pre-filter coprime values below cutoff are separated by at least two, local struck list length equals acceptedStrikeValues.card, and deletion capacity plus exact strike count yield `G_local > A(r,Q) => G_surviving > 0` with local abundance explicitly open. Selected/full Docker and standard-only axioms pass. | Save and push checkpoint, refresh PR67 to149, then continue remaining article dependencies with one lemma per green cycle. |
 | 2026-12-24 | §4.3 exact accepted strikes145 green with Bertrand as explicit external premise; Bertrand.olean and PrimeCounting.olean are absent from the pinned Mathlib cache, so the strike count is a Finset cardinality of prime multipliers in [r, K]. Constructive SafeWindowPrimality certificate replaced by_contra on primality. Bijection needed three mechanical fixes. | Save145 checkpoint, refresh PR67, then STOP AND ASK before §4.4 threshold rather than retrying past the three-failure limit. |

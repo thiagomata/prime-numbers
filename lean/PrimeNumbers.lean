@@ -14,3 +14,4 @@ import PrimeNumbers.CyclicGapIsolation
 import PrimeNumbers.LocalWindowDeletion
 import PrimeNumbers.LocalFilterStrikes
 import PrimeNumbers.LocalWindowSurvival
+import PrimeNumbers.ClusterProportion
