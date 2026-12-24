@@ -27,4 +27,21 @@ theorem filter_seven_centered_weights_eq_explicit_list :
       [-2, -2, -2, -2, 5, -2, -2, 5, 5, -2, -2, 5, 5, -2, -2, 5, -2, -2, -2, -2, -2] := by
   decide
 
+/-- Article Section 7: the full centered-weight period cancels to zero. -/
+theorem filter_seven_complete_period_cancels :
+    ([-2, -2, -2, -2, 5, -2, -2, 5, 5, -2, -2, 5, 5, -2, -2, 5, -2, -2, -2, -2, -2] : List Int).sum = 0 := by
+  decide
+
+/-- Cumulative sums of the centered-weight period, starting from zero. -/
+def filterSevenCumulativeSums : List Int :=
+  List.scanl (fun accumulated weight => accumulated + weight) 0
+    [-2, -2, -2, -2, 5, -2, -2, 5, 5, -2, -2, 5, 5, -2, -2, 5, -2, -2, -2, -2, -2]
+
+/-- Article Section 7: cumulative sums stay between -8 and 10, so every cyclic
+complete-period subsum has absolute value at most 18. -/
+theorem filter_seven_cumulative_sums_stay_between_boundaries :
+    ∀ cumulativeValue ∈ filterSevenCumulativeSums,
+      -8 ≤ cumulativeValue ∧ cumulativeValue ≤ 10 := by
+  decide
+
 end PrimeNumbers

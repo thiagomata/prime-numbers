@@ -6,11 +6,15 @@
 
 ## START HERE
 
-Current micro-goal (2026-12-24): start §7 exact filter-seven localization with
-a finite concrete certificate in `lean/PrimeNumbers/FilterSevenLocalization.lean`.
-First declaration: the 21 admissible pre-filter-7 two-gap start residues mod210
-(classes 11,17,29 mod30) equal the article's explicit ordered list, by `decide`.
-One declaration per green Docker cycle; keep articles frozen.
+§7 localization is green at160 public declarations
+(`FilterSevenLocalization.lean`): 21 admissible residues, explicit centered-weight
+list, complete-period cancellation, and cumulative-sum range [-8, 10]. The
+cumulative-sum lemma's 4 failed attempts had ONE root cause: `partial` is a
+reserved Lean keyword. Renaming it to `accumulated` and restoring the closed
+`∀ cumulativeValue ∈ ...` statement made plain `decide` pass; no `unfold` or
+`+revert` is needed. User requested adding a repo rule forbidding protected
+names. Next micro-goal: arbitrary integer interval decomposition for §7.
+Keep one declaration per green Docker cycle; keep articles frozen.
 
 §5.1 algebraic weighted deletion conservation is checked at156: one-step
 identity, finite-chain telescoping sum, and terminal-weight-one boundary form in
@@ -514,6 +518,21 @@ Finite strike bound attempt1 omitted filter_subset_filter's explicit predicate
 argument. Attempt2 supplied copyIsStruck before runIsCovered; direct/full green.
 Check section-variable arguments in actual signatures before future use; retry
 the shorter application only if that API changes.
+§7 cumulative-sum boundary lemma failed 4 attempts (stop-and-ask; ONE root
+cause): `partial` is a reserved Lean keyword (`partial def`) and appeared both
+as the `List.scanl` lambda binder and as the theorem binder. (1) `∀ partial ∈
+filterSevenCumulativeSums, ...` gave `unexpected token '∈'; expected 'lemma'` —
+collateral damage after the parser derailed at `partial`. (2) Renaming only the
+theorem binder still left `partial` in the lambda, so the same parse error
+persisted. (3) Renaming both theorem binders to `cumulativeValue` but rewriting
+the theorem with explicit parameters created a self-inflicted free-variable
+`decide` error. (4) `decide +revert` then reported `Reduction got stuck at
+List.decidableBAll ... filterSevenCumulativeSums` because the malformed `def`
+had failed to parse. Fixed at160 by renaming the lambda binder `partial` ->
+`accumulated` and restoring the closed `∀ cumulativeValue ∈
+filterSevenCumulativeSums, ... := by decide`; no `unfold` or `+revert` required.
+Lesson: always inspect the FIRST error column, not just the last; a bogus
+`unexpected token` often points to an earlier reserved word.
 
 ## Open Concerns
 
@@ -783,3 +802,5 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 | 2026-12-08 | Small-lemma decomposition closed the cyclic boundary case: range split, adjacent blocks, boundary pair, complete-run occurrence, and count discharge all checked; committed as `d479fe5e`. | Docs updated to 74 declarations; §3.2 boundary family complete. |
 | 2026-12-09 | Unified occurrence lemma `cyclic_two_gap_copy_occurs_in_concrete_expansion` checked first attempt by case split on the disjunctive source premise; the boundary branch is `cyclicBoundaryTwoGapCopyOccursInConcreteExpansion` with the range hypothesis. | Direct module check and full `just verify-lean` green (75 theorem declarations). Next: §3.1 global count, starting with the accepted-endpoint characterization. |
 | 2026-12-09 | New module `GlobalGapCount.lean`: one-period endpoint count `period - 2` checked by transporting the ZMod complete-run count to `Finset.range`; odd-prime unit-pair count checked via a `card_bij` between ZMod phases and filtered range residues; factor two closed by kernel `decide`; two-factor CRT multiplicativity checked with `ZMod.chineseRemainder`, `Prod.isUnit_iff` and `Finset.card_bij`. | Direct module check and full `just verify-lean` green (79 theorem declarations). Next: list-induction product count and primorial instantiation; document that `norm_num` is not imported and core `map_ofNat` is the substitute. |
+| 2026-12-24 | §7 residue list, centered-weight list, and complete-period cancellation checked (158 declarations, green full Docker, commits `04d7fe7e`, `40d73a82`). Cumulative-sum boundary lemma then failed 4 attempts (reserved `partial` keyword; `decide` with free variables; `decide +revert` stuck on opaque def). | STOPPED per stop-and-ask rule; need user decision before touching `FilterSevenLocalization.lean` again. Candidate fix recorded in Failed Paths. |
+| 2026-12-24 | User asked for explanation; single root cause identified as reserved `partial` keyword, all other errors collateral. Renamed lambda binder to `accumulated`, restored closed `∀ cumulativeValue ∈ ... := by decide`; full Docker green at160, standard axioms only. | Committing green §7 checkpoint; adding repo rule forbidding protected/reserved names next. |
