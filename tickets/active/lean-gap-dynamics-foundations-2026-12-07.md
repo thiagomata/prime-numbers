@@ -6,6 +6,17 @@
 
 ## START HERE
 
+Actual finite-window deletion/counting for §4.4 is checked at139 public
+declarations in `lean/PrimeNumbers/LocalWindowDeletion.lean`: window-restricted
+divisibility filtering plus the deletion capacity
+`oldWindowGaps.length <= newWindowGaps.length + struckWindowValues.length`
+via the checked isolation counting theorem, for both endpoints inside an
+arbitrary half-open window (specializes to `[Q, Q^2)`). Selected/full Docker
+and standard-only axiom audits pass; docs and PR67 need the139 refresh.
+Next mathematics: §4.3 exact accepted local prime strikes (Bertrand external
+input, prime-multiplier characterization, `A(r,Q)`), then the §4.4 conditional
+threshold. Publication editions remain frozen.
+
 Saved and pushed the human-readability-audited137-declaration checkpoint as
 424384d5; draft PR67's body was refreshed from130 to137. Both readability
 improvements in CyclicGapIsolation.lean are green (named first-period
@@ -76,6 +87,15 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Current local source139: new `LocalWindowDeletion.lean` defines actual two-gap
+starts with both endpoints inside `[windowLowerBound, windowUpperBound)` and
+accepted struck values in that window. Two public theorems are checked:
+window/divisibility-filter commutation and local deletion capacity, plus one
+private length-partition helper. Selected-module and full Docker checks pass
+(1026 targets), both axiom reports use only propext/Classical.choice/Quot.sound.
+OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md and the root import are
+updated; commit/push and PR67 body refresh to139 are next.
 
 Human-readability audit complete on all seven CyclicGapIsolation theorems:
 named the first-period restriction/survival conjunction step in the periodic
@@ -394,6 +414,13 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Save the reviewed139 checkpoint (new LocalWindowDeletion module, root import,
+OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md, ticket), push normally,
+refresh PR67 body from137 to139, then prove §4.3 exact accepted local strikes:
+Bertrand next-prime bound, prime-multiplier characterization of accepted
+multiples of r in `[Q, Q^2)`, and `A(r,Q) = pi(K) - pi(r-1)`. Keep the Bertrand
+dependency explicit as an external input and do not assume local abundance.
+
 Save the reviewed137 checkpoint (six files: new CyclicGapIsolation module,
 import, OBJECTS.md, README.md, GapDynamicsCoverage.md, ticket), push normally,
 and refresh PR67's body from130 to137 with the §4.2 actual periodic-removal
@@ -476,6 +503,7 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-24 | Local window deletion capacity139 checked via checked adjacency/partition lemmas; private length-partition helper needed Nat.add_assoc/comm/left_comm in simp, and `List.Pairwise.nodup` requires an `IsIrrefl` instance (use strict `<` pairwise directly, not `!=`). Selected/full Docker and standard-only axioms pass. | Save139 checkpoint and refresh PR67; next prove §4.3 accepted local strikes with Bertrand explicit. |
 | 2026-12-24 | Human-first readability pass on CyclicGapIsolation: naming the conjunction-reordering intermediate fact and documenting the HMod.hMod frontend requirement changed no proof content; selected/full Docker and all seven standard-only axiom reports stayed green. | Save the six-file137 checkpoint, push normally, update PR67 body to137; keep naming explicit intermediate facts for subsequent proofs. |
 | 2026-12-17 | Actual periodic disappearance bound passes selected/full Docker137 first attempt and standard axioms. Article4.4 lines831 onward explicitly retain both endpoints inside the window, resolving the suspected boundary omission for that statement. | Build the finite-window population correspondence; keep incoming-prime/common-period assumptions explicit rather than claim every formal gap is mathematical. |
 | 2026-12-17 | Actual periodic-removal scanner iff passes selected/full Docker136 first attempt and standard axioms. | Convert disappeared old starts to endpoint-hit selection, then apply the checked injection bound; keep incoming-prime expansion separate. |

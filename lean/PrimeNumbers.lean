@@ -11,3 +11,4 @@ import PrimeNumbers.ClusterGapCount
 import PrimeNumbers.BatchedGapSurvival
 import PrimeNumbers.SafeWindowPrimality
 import PrimeNumbers.CyclicGapIsolation
+import PrimeNumbers.LocalWindowDeletion
