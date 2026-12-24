@@ -47,4 +47,20 @@ theorem weighted_deletion_telescopes
       exact sub_add_sub_cancel
         (weight 0 * population 0) (weight m * population m) (weight (m + 1) * population (m + 1))
 
+/--
+Boundary-normalized conservation law (article Section 5.1): when the terminal
+weight is one, the weighted excess sum is initial weighted population minus the
+realized final population.
+-/
+theorem weighted_deletion_telescopes_with_terminal_weight_one
+    {α : Type*} [CommRing α]
+    (m : Nat) (aValue weight population : Nat → α)
+    (weightStep : ∀ i, aValue i * weight (i + 1) = weight i)
+    (terminalWeightIsOne : weight m = 1) :
+    (Finset.range m).sum
+      (fun i => weight (i + 1) * (aValue i * population i - population (i + 1))) =
+      weight 0 * population 0 - population m := by
+  rw [weighted_deletion_telescopes m aValue weight population weightStep, terminalWeightIsOne]
+  simp
+
 end PrimeNumbers
