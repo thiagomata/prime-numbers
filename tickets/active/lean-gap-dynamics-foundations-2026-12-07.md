@@ -6,6 +6,14 @@
 
 ## START HERE
 
+Current micro-goal (2026-12-24): start §5.1 weighted deletion conservation as
+an algebraic finite identity in a new module
+`lean/PrimeNumbers/WeightedDeletionConservation.lean`. Prove the telescoping
+conservation identity over an abstract `CommRing` (cache-safe Mathlib ring
+imports), one declaration per green Docker cycle. Do not claim rational/real
+instantiation for actual sieve weights until a compatible model is checked.
+Keep article/PDF frozen.
+
 §3.4 accepted-position cluster proportion is checked at153 public
 declarations in `lean/PrimeNumbers/ClusterProportion.lean`: prime and
 coprime-period accepted-position counts plus the cross-multiplied scaling law

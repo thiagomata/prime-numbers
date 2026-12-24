@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 153 theorem declarations, including supporting
+The project currently checks 154 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -45,7 +45,7 @@ substitute for checked Lean declarations.
 | §4.2 | Isolation and destruction count | [Arithmetic isolation](PrimeNumbers/TwoGapIsolation.lean) and [actual canonical cyclic isolation](PrimeNumbers/CyclicGapIsolation.lean) are checked, including modular endpoint sharing and wrapping gaps. Actual periodic-filter disappearance is equivalent to endpoint removal, and disappeared old starts number at most the supplied removed-residue list length. Incoming-prime application to an expanded old population and local-window accounting remain pending. Section 4.4 explicitly requires both endpoints inside the window; this condition must be preserved. |
 | §4.3 | Exact accepted local strikes | [LocalFilterStrikes.lean](PrimeNumbers/LocalFilterStrikes.lean) checks the multiplier bounds under the explicit external Bertrand bound Q < 2*r, the exact prime-multiplier characterization of accepted multiples of r in [Q, Q^2), and the bijection counting them by prime multipliers in [r, floor((Q^2 - 1)/r)] (A(r,Q) = pi(K) - pi(r - 1)). Bertrand's postulate itself is not proved here, and the prime-counting function is expressed as a finite Finset cardinality because that Mathlib module is not in the pinned proof cache. |
 | §4.4 | Local survivor threshold | [LocalWindowDeletion.lean](PrimeNumbers/LocalWindowDeletion.lean) checks the finite deletion accounting for an arbitrary half-open window with both endpoints inside, and [LocalWindowSurvival.lean](PrimeNumbers/LocalWindowSurvival.lean) combines it with the exact §4.3 strike count to prove the conditional threshold `G_local > A(r,Q) => G_surviving > 0` over pre- and post-filter accepted values in `[Q, Q^2)`, under Bertrand's explicit external bound. The local-abundance antecedent remains open; no unconditional abundance claim. |
-| §§5.1–5.2 | Weighted conservation and terminal criterion | Pending: finite recurrence, telescoping, empty-chain case, positive weights, weighted Cauchy–Schwarz and terminal nonnegativity. |
+| §§5.1–5.2 | Weighted conservation and terminal criterion | [WeightedDeletionConservation.lean](PrimeNumbers/WeightedDeletionConservation.lean) checks the algebraic one-step weighted deletion identity in a commutative ring. Pending: finite-chain telescoping sum, empty-chain case, positive weights, weighted Cauchy–Schwarz and terminal nonnegativity. |
 | §6 and Appendix C | Capacity exhaustion | Pending: finite envelope algebra, width/slack implications, fixed/moving-cut reductions and incomplete-block inequalities. PNT/Mertens scale inputs must be explicitly separated from finite proofs. |
 | §7 | Exact filter-seven localization | Pending: ordered eligible residues, cumulative discrepancy range and decomposition of arbitrary integer intervals. Residue enumeration alone is insufficient. |
 | §8 | Discrepancy and collision-energy estimates | Estimates remain open. Formalize the stated conditional reductions without assuming their conclusions. |

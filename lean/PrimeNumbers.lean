@@ -15,3 +15,4 @@ import PrimeNumbers.LocalWindowDeletion
 import PrimeNumbers.LocalFilterStrikes
 import PrimeNumbers.LocalWindowSurvival
 import PrimeNumbers.ClusterProportion
+import PrimeNumbers.WeightedDeletionConservation
