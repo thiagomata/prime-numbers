@@ -6,6 +6,16 @@
 
 ## START HERE
 
+§7 finite natural-interval localization is green at169 public declarations
+(`FilterSevenIntervalBound.lean`): period 210, complete-period cancellation,
+cumulative-sum range [-8, 10], residue reduction, and the sharp [-18, 18]
+interval bound. Full Docker green; axiom audit of all 169 reports only
+propext, Classical.choice, Quot.sound or fewer. Next micro-goal: signed integer
+intervals (article's "arbitrary finite integer interval I"), using period-210
+translation to reduce to the natural-interval theorem, then §7 alpha_1 energy
+coefficient if cache allows (Rat/Field oleans absent). One declaration per
+green Docker cycle; keep articles frozen.
+
 §7 localization is green at160 public declarations
 (`FilterSevenLocalization.lean`): 21 admissible residues, explicit centered-weight
 list, complete-period cancellation, and cumulative-sum range [-8, 10]. The
@@ -533,6 +543,18 @@ had failed to parse. Fixed at160 by renaming the lambda binder `partial` ->
 filterSevenCumulativeSums, ... := by decide`; no `unfold` or `+revert` required.
 Lesson: always inspect the FIRST error column, not just the last; a bogus
 `unexpected token` often points to an earlier reserved word.
+§7 complete-period Finset sum: `decide` hit `maximum recursion depth`; `native_decide`
+passed but introduced the nonstandard axiom `Lean.ofReduceBool` (axiom audit
+rejected it). Fixed with `set_option maxRecDepth 100000 in decide`, which keeps
+only standard axioms. Do NOT use `native_decide` in this project.
+§7 cumulative boundary reduction: `rw [decomposition]` rewrote `boundary` on both
+sides, including inside `boundary % 210`; fixed with `conv_lhs => rw [decomposition]`.
+§7 cumulative shift induction: unqualified `rw [Finset.sum_range_succ, ...]` peeled
+two successors from the left-hand sum via unification (`boundary + 210` as
+`(boundary + 209) + 1`); fixed by naming `lhsStep`/`rhsStep` with explicit bounds.
+§7 interval difference: `omega` treated `∑ x ∈ Finset.range start, f x` and
+`(Finset.range start).sum f` as distinct atoms; fixed by rewriting with
+`Finset.sum_range_add` and `add_sub_cancel_left` instead of `omega`.
 
 ## Open Concerns
 
@@ -804,3 +826,4 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 | 2026-12-09 | New module `GlobalGapCount.lean`: one-period endpoint count `period - 2` checked by transporting the ZMod complete-run count to `Finset.range`; odd-prime unit-pair count checked via a `card_bij` between ZMod phases and filtered range residues; factor two closed by kernel `decide`; two-factor CRT multiplicativity checked with `ZMod.chineseRemainder`, `Prod.isUnit_iff` and `Finset.card_bij`. | Direct module check and full `just verify-lean` green (79 theorem declarations). Next: list-induction product count and primorial instantiation; document that `norm_num` is not imported and core `map_ofNat` is the substitute. |
 | 2026-12-24 | §7 residue list, centered-weight list, and complete-period cancellation checked (158 declarations, green full Docker, commits `04d7fe7e`, `40d73a82`). Cumulative-sum boundary lemma then failed 4 attempts (reserved `partial` keyword; `decide` with free variables; `decide +revert` stuck on opaque def). | STOPPED per stop-and-ask rule; need user decision before touching `FilterSevenLocalization.lean` again. Candidate fix recorded in Failed Paths. |
 | 2026-12-24 | User asked for explanation; single root cause identified as reserved `partial` keyword, all other errors collateral. Renamed lambda binder to `accumulated`, restored closed `∀ cumulativeValue ∈ ... := by decide`; full Docker green at160, standard axioms only. | Committing green §7 checkpoint; adding repo rule forbidding protected/reserved names next. |
+| 2026-12-24/25 | Added `no-protected-names` rule to AGENTS.md and LEARNINGS.md §9.5 (commits `7a1cb42f`, `a50df910`). Then checked §7 finite natural-interval localization in `FilterSevenIntervalBound.lean`: period 210, complete-period cancellation, boundary range [-8,10], residue reduction, and [-18,18] interval bound; full Docker green at169, axiom audit standard only. | Next: signed integer intervals via period-210 translation; record `native_decide` axiom pitfall and omega notation-atom pitfall (done in Failed Paths). |

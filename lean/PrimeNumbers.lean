@@ -17,3 +17,4 @@ import PrimeNumbers.LocalWindowSurvival
 import PrimeNumbers.ClusterProportion
 import PrimeNumbers.WeightedDeletionConservation
 import PrimeNumbers.FilterSevenLocalization
+import PrimeNumbers.FilterSevenIntervalBound
