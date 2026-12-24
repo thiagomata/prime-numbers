@@ -6,7 +6,7 @@ articles. Ten property groups have checked results: **Rotation Invariance**,
 with its finite counting consequence, **Raw Close-Pair Attrition**,
 **Close-Pair Matching Attrition**, the **Copy-Filter Foundations**, **Actual Filter Adjacency**,
 **Global Residue Counts**, **Cyclic Cluster Counts**, and **Safe-Window Primality**.
-There are 157 checked theorem declarations,
+There are 158 checked theorem declarations,
 including supporting lemmas. This does not verify whole articles or the Scala
 implementation.
 

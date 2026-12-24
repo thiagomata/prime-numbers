@@ -17,4 +17,14 @@ theorem filter_seven_admissible_residues_eq_explicit_list :
         209} : Finset Nat) := by
   decide
 
+/--
+Article Section 7: centered weights (scaled by 7) at admissible residues in
+increasing order are 5 at harmful classes 0,5 mod 7 and -2 at harmless classes.
+-/
+theorem filter_seven_centered_weights_eq_explicit_list :
+    (([11, 17, 29, 41, 47, 59, 71, 77, 89, 101, 107, 119, 131, 137, 149, 161, 167, 179, 191, 197,
+        209] : List Nat).map (fun value => if value % 7 = 0 ∨ value % 7 = 5 then (5 : Int) else -2)) =
+      [-2, -2, -2, -2, 5, -2, -2, 5, 5, -2, -2, 5, 5, -2, -2, 5, -2, -2, -2, -2, -2] := by
+  decide
+
 end PrimeNumbers
