@@ -10,11 +10,32 @@
 (`FilterSevenIntervalBound.lean`): period 210, complete-period cancellation,
 cumulative-sum range [-8, 10], residue reduction, and the sharp [-18, 18]
 interval bound. Full Docker green; axiom audit of all 169 reports only
-propext, Classical.choice, Quot.sound or fewer. Next micro-goal: signed integer
-intervals (article's "arbitrary finite integer interval I"), using period-210
-translation to reduce to the natural-interval theorem, then §7 alpha_1 energy
-coefficient if cache allows (Rat/Field oleans absent). One declaration per
-green Docker cycle; keep articles frozen.
+propext, Classical.choice, Quot.sound or fewer. Next micro-goal (2026-12-25): signed integer intervals (article's "arbitrary
+finite integer interval I"). Add `filterSevenIntWeight : Int -> Int` and prove
+the pointwise bridge `filter_seven_int_weight_matches_nat_weight` for
+`start : Int`, `offset : Nat`, reducing Int residue tests to the Nat weight at
+`(start % 210).toNat + offset` via `Int.ediv_add_emod`, `Int.ofNat_emod` and
+`Int.add_mul_emod_self_left`. Then prove the [-18, 18] bound for every
+`(start : Int, length : Nat)` interval by applying the natural theorem. After
+that: §7 alpha_1 energy inequality in cross-multiplied natural form (no Rat).
+One declaration per green Docker cycle; keep articles frozen.
+Readability checkpoint (2026-12-25): user flagged compressed one-line `rw`
+chains and anonymous `ih` in recent Lean proofs. Re-read
+`lean/README.md` "Readability comes first" and
+`tickets/done/lean-readability-first-2026-12-07.md`: name every intermediate
+fact with an explicit type, one mathematical step per line, descriptive
+binders, no inline `show ... by decide` inside rewrite lists, short tactics
+only for obvious local arithmetic. Apply to all new and recently added proofs.
+
+Worker plan (signed intervals step 1): define `filterSevenIntWeight (value : Int)`
+with Int residue tests and prove `filter_seven_int_weight_matches_nat_weight`
+for `start : Int`, `offset : Nat`, so Int intervals inherit the Nat interval
+bound by residue translation.
+Critic review: PASS — `Int.ediv_add_emod`, `Int.toNat_of_nonneg`,
+`Int.ofNat_emod`, `Int.add_mul_emod_self_left` verified present via probe;
+preconditions (nonnegative residue, block factorisations 210 = 30*7 = 7*30)
+accounted for; no prior failed Int translation; no protected names.
+Monitor verdict (pre-execution): PASS.
 
 §7 localization is green at160 public declarations
 (`FilterSevenLocalization.lean`): 21 admissible residues, explicit centered-weight
@@ -121,6 +142,16 @@ batch uses the existing public Docker runner. Accepted-position proportions,
 remaining batching refinements, safe-window/local/weighted/energy work and
 Scala realization remain separate. Keep Markdown/LaTeX/PDF unchanged until
 sufficient dependencies allow one synchronized publication batch.
+
+Current 2026-12-25 checkpoint: 171 checked declarations. Section 7 signed
+intervals are checked in FilterSevenIntervalBound.lean
+(filter_seven_int_weight_matches_nat_weight,
+filter_seven_int_interval_weight_stays_between_minus_eighteen_and_eighteen);
+all thirteen module theorems were rewritten to the human-first readability
+standard (named typed facts, one rewrite per line, descriptive binders). Full
+Docker build green; axiom audit of all 171 shows only the standard three
+axioms. Remaining Section 7 item: the alpha_1 = 49 P_m / 30 energy estimate in
+cross-multiplied natural form.
 
 ## Goal
 
@@ -555,6 +586,22 @@ two successors from the left-hand sum via unification (`boundary + 210` as
 §7 interval difference: `omega` treated `∑ x ∈ Finset.range start, f x` and
 `(Finset.range start).sum f` as distinct atoms; fixed by rewriting with
 `Finset.sum_range_add` and `add_sub_cancel_left` instead of `omega`.
+§7 axiom audit at 171: running it as `lake env lean <mounted file>` failed
+silently (exit 1, log containing only search-path noise) because in the pinned
+image the freshly built oleans are not on the search path for file-mode runs
+("unknown module prefix 'PrimeNumbers'"). A sed backreference escaping mistake
+also generated literal `#print axioms PrimeNumbers.\1` lines in the script.
+Fixed by piping the whole script (import plus one `#print axioms` line per
+theorem) through `lake env lean --stdin` after `lake build` inside the same
+container; the audit then ran green over all 171 declarations.
+§7 signed-interval bridge attempt (compressed one-line proofs) failed 3 times
+and broke the human-first standard: `Nat.cast_add` does not rewrite
+`Int.ofNat` casts (use `Int.ofNat_add`); `Int.natCast_inj` does not match
+literal numerals such as `(11 : Int)` (use `omega` or `change` to
+`Int.ofNat` + `Int.ofNat.injEq`); `rw` on an iff inside an `if` condition
+fails the Decidable motive (use `simp only`). Rewrote the theorem with
+named typed facts, one step per line, and explicit cast-equivalence facts;
+green. Do not compress rewrites into tactic chains.
 
 ## Open Concerns
 
@@ -827,3 +874,5 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 | 2026-12-24 | §7 residue list, centered-weight list, and complete-period cancellation checked (158 declarations, green full Docker, commits `04d7fe7e`, `40d73a82`). Cumulative-sum boundary lemma then failed 4 attempts (reserved `partial` keyword; `decide` with free variables; `decide +revert` stuck on opaque def). | STOPPED per stop-and-ask rule; need user decision before touching `FilterSevenLocalization.lean` again. Candidate fix recorded in Failed Paths. |
 | 2026-12-24 | User asked for explanation; single root cause identified as reserved `partial` keyword, all other errors collateral. Renamed lambda binder to `accumulated`, restored closed `∀ cumulativeValue ∈ ... := by decide`; full Docker green at160, standard axioms only. | Committing green §7 checkpoint; adding repo rule forbidding protected/reserved names next. |
 | 2026-12-24/25 | Added `no-protected-names` rule to AGENTS.md and LEARNINGS.md §9.5 (commits `7a1cb42f`, `a50df910`). Then checked §7 finite natural-interval localization in `FilterSevenIntervalBound.lean`: period 210, complete-period cancellation, boundary range [-8,10], residue reduction, and [-18,18] interval bound; full Docker green at169, axiom audit standard only. | Next: signed integer intervals via period-210 translation; record `native_decide` axiom pitfall and omega notation-atom pitfall (done in Failed Paths). |
+| 2026-12-25 | User flagged compressed one-line proofs in recent module; reviewed durable human-first guideline (`lean/README.md`, readability ticket). Rewrote `filter_seven_int_weight_matches_nat_weight` with named typed intermediate facts, one rewrite per line, explicit cast-equivalence facts and descriptive binders; green at170 (selected module). | Add signed integer interval bound next; then clean compressed chains in the earlier part of `FilterSevenIntervalBound.lean` in separate green cycles. |
+| 2026-12-25 | Diagnosed the silent axiom-audit failure (file-mode `lake env lean` lacks fresh oleans in the pinned image; plus a sed backreference bug) and re-ran it via the `--stdin` pattern: all 171 declarations depend only on propext, Classical.choice, Quot.sound. Finished the human-first cleanup of all compressed proofs in FilterSevenIntervalBound.lean (period lemma, both inductions, residue dependence, interval difference, interval bound) — each green; full Docker build and docs (OBJECTS.md, lean/README.md, GapDynamicsCoverage.md) updated to 171. | Commit/push the 171 checkpoint and refresh PR #67 body; then Section 7 alpha_1 = 49 P_m / 30 in cross-multiplied natural form. |
