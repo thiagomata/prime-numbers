@@ -6,13 +6,13 @@
 
 ## START HERE
 
-Current micro-goal (2026-12-24): save the human-readability-audited
-137-declaration checkpoint and refresh draft PR67's body from130 to137. Both
-readability improvements in CyclicGapIsolation.lean are applied and green
-(named first-period restriction/survival equivalence; HMod normalization comment),
-validated one change at a time by selected/full Docker checks and the standard
-axiom audit. Next mathematics after saving: actual finite-window deletion/
-counting and incoming-prime strikes.
+Saved and pushed the human-readability-audited137-declaration checkpoint as
+424384d5; draft PR67's body was refreshed from130 to137. Both readability
+improvements in CyclicGapIsolation.lean are green (named first-period
+restriction/survival equivalence; HMod normalization comment), validated one
+change at a time by selected/full Docker checks and the standard axiom audit.
+Next mathematics: actual finite-window deletion/counting with both endpoints
+inside the eligible window, then incoming-prime strikes.
 
 Latest local source137: actual periodic filtering survival equivalence and
 disappearance capacity pass selected/full Docker and standard axioms. The
@@ -82,8 +82,7 @@ named the first-period restriction/survival conjunction step in the periodic
 removal equivalence, and documented the HMod.hMod omega prerequisite in
 modular endpoint uniqueness. Selected-module and full Docker checks pass
 (1025 targets), the seven axiom reports remain standard-only, and declaration
-count is137. The exact six-file checkpoint is ready to commit/push and refresh
-PR67's body from130 to137.
+count is137. Saved and pushed as424384d5 with PR67 refreshed to137.
 
 Resumed from clean56241747/130. The safe-window checkpoint and PR update are
 complete. No public coprime-to-filter-two/three eligibility bridge exists;
