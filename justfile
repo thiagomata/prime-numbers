@@ -36,6 +36,11 @@ verify-ch *args:
     just_log verify-ch "{{justfile_directory()}}" "args={{args}}"
     exec "{{justfile_directory()}}/scripts/verify-ch.sh" {{args}}
 
+# Check all Lean proofs or one module; add --docker to use the container.
+verify-lean $source="" $mode="":
+    #!/usr/bin/env bash
+    exec bash "{{justfile_directory()}}/scripts/verify-lean.sh" "$source" "$mode"
+
 verify-stop:
     #!/usr/bin/env bash
     source "{{justfile_directory()}}/scripts/just-log.sh"

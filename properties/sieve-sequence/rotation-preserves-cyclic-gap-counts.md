@@ -1,6 +1,7 @@
 # Rotation Preserves Cyclic Gap Counts
 
-**Status:** Mathematically proved. Stainless verification is not claimed here.
+**Status:** Mathematically proved and Lean-verified for the list-rotation model.
+Stainless verification of the multiplicity theorem is not claimed here.
 
 ## Meaning
 
@@ -40,6 +41,20 @@ In particular, rotation preserves the global cyclic 2-gap count exactly.
 Rotation is a bijection on the index set `{0,1,...,T-1}`. It permutes the
 existing entries without changing any entry's value. Counting entries equal to
 `d` before and after the permutation therefore gives the same result.
+
+## Lean Verification
+
+[`PrimeNumbers.rotation_preserves_cyclic_gap_counts`](../../lean/PrimeNumbers/RotationInvariance.lean)
+checks the exact multiplicity identity for every integer gap list, natural
+rotation offset, and integer gap value. It uses Lean's left list rotation and
+also covers empty lists. The proof counts both segments of the rotation and
+uses their recombination, rather than relying on membership alone.
+
+The pinned Lean 4.19.0 project builds with `lake build` from `lean/`; see the
+[build instructions and property map](../../lean/README.md). Its axiom report
+contains only Lean's standard `propext`, with no `sorryAx` or custom axiom.
+This verifies the mathematical rotation model, not a refinement of the Scala
+implementation or any local-window placement claim.
 
 ## What Rotation Can Change
 

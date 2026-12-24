@@ -483,6 +483,29 @@ verification is pending.
 
 ## Running the Formal Verification
 
+### Checking Lean proofs
+
+From the repository root, check all Lean proofs natively or with Docker:
+
+```sh
+just verify-lean
+just verify-lean --docker
+```
+
+To check one module and its imports:
+
+```sh
+just verify-lean PrimeNumbers/CopyGapSurvival.lean
+just verify-lean PrimeNumbers/CopyGapSurvival.lean --docker
+```
+
+Native mode requires Git and Lean/Lake on PATH through elan; the project pins
+the Lean version. Docker mode requires Docker with Compose v2 running Linux
+containers and needs no host Lean installation. Its first build downloads the
+pinned toolchain and dependencies; later builds reuse Docker's cache.
+Use `just verify-lean --help` for usage. See the [Lean instructions](lean/README.md)
+for direct commands, offline execution and checked scopes.
+
 ### Running Locally
 
 - Scala 3.4.0

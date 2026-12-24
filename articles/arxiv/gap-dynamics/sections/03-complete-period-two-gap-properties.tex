@@ -358,7 +358,7 @@ imply that an absolute coordinate window such as $[Q,Q^2)$ contains the
 same number of 2-gaps, because that window is not defined only by
 cyclic indices.
 
-\subsubsection*{Scala Verification Foundation And Pending Multiplicity Theorem}
+\subsubsection*{Scala Foundation And Lean Multiplicity Verification}
 \label{sec:scala-verification-foundation-rotation}
 
 The maintained list implementation defines rotation as \texttt{back ++
@@ -397,8 +397,20 @@ def assertRotateSameSize(
 These foundations are verified in
 \href{https://github.com/thiagomata/prime-numbers/blob/master/src/main/scala/v1/chapter3/list/properties/RotationProperties.scala}{\texttt{RotationProperties::assertRotateContainsForward}, \texttt{assertRotateContainsBackward}, and \texttt{assertRotateSameSize}}.
 They establish the rotation operation and its same-elements/size
-behavior, but membership alone does not count duplicate entries. The
-exact multiplicity theorem above is \par}
+behavior, but membership alone does not count duplicate entries. \par}
+
+{\raggedright
+The exact multiplicity identity is also checked in Lean 4.19.0 by
+\href{https://github.com/thiagomata/prime-numbers/blob/codex/lean-math-articles-pilot/lean/PrimeNumbers/RotationInvariance.lean}{\texttt{PrimeNumbers.rotation\_preserves\_cyclic\_gap\_counts}}.
+The theorem covers every integer gap list, every natural rotation offset,
+and every integer gap value, including duplicate entries; it also extends
+the nonempty-cycle statement to empty lists. Lean's \texttt{List.rotateLeft}
+moves the initial segment to the end, matching the rotation used above.
+The proof counts both segments and recombines the original list. Its only
+axiom dependency is Lean's standard propositional extensionality axiom,
+\texttt{propext}; it contains no proof holes or custom mathematical axioms.
+This checks the mathematical list-rotation model, not a refinement of the
+Scala implementation or a claim about absolute-window placement. \par}
 
 \subsection{Absence Of 2-Gaps Is Stable}
 \label{sec:absence-of-two-gaps-is-stable}

@@ -511,6 +511,16 @@ These are blocked by opencode.json. If state is wrong, stop and ask for help.
 These are core types with complex invariants. Changes to them cascade into
 unpredictable verification failures.
 
+### 9.5 Reserved/protected names derail the parser
+
+`partial` is a Lean keyword (`partial def`). Using it as a lambda or theorem
+binder produced `unexpected token '∈'; expected 'lemma'`, pointing at `∈`
+rather than at the earlier reserved word. Renaming the lambda binder
+`partial` -> `accumulated` and using a closed `∀ cumulativeValue ∈ ...` goal
+made plain `decide` pass immediately. Always check the FIRST error column and
+avoid reserved words entirely; see `<rule id="no-protected-names"/>` in
+`AGENTS.md` for the naming policy.
+
 ## 10. SMT Limits
 
 ### 10.1 Deep number theory is beyond SMT
