@@ -360,6 +360,13 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+PR67 body refresh twice piped `gh pr view --json body --jq` through a
+transformation into `gh pr edit --body-file -`; `--jq` emits a raw string
+(not JSON quotes), so parsing failed and `gh pr edit` wrote an empty body.
+Restored via a full body file with `gh pr edit --body-file <path>`. Never pipe
+a transforming command into `gh pr edit --body-file -`; write the full body to
+a file first.
+
 §3.4 proportion153 attempt1/2 were mechanical: acceptedPositionCount needs
 `[NeZero period]` at statement elaboration; ZMod unit transport requires
 `castValIsUnit` via `ZMod.natCast_zmod_val`, injectivity via congrArg of the
