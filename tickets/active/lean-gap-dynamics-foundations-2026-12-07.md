@@ -6,6 +6,15 @@
 
 ## START HERE
 
+Section4.4 conditional local survival threshold is checked at149 public
+declarations in `lean/PrimeNumbers/LocalWindowSurvival.lean`: coprime-to-
+installed-primes eligibility and pre-filter separation, the exact local strike
+list/Finset count bridge, and `G_local > A(r,Q) => G_surviving > 0` for
+pre-/post-filter accepted values in `[Q, Q^2)` with Bertrand explicit. Selected/
+full Docker and standard-only axiom audits pass; commit/push and PR67 refresh
+to149 are next. The local-abundance antecedent remains open. Keep publishing
+editions frozen and keep committing/pushing green checkpoints as they land.
+
 Section4.3 exact accepted local strikes is checked at145 public declarations
 in `lean/PrimeNumbers/LocalFilterStrikes.lean`: multiplier bounds under the
 explicit external Bertrand hypothesis Q < 2*r, prime-at-least-cutoff
@@ -99,6 +108,14 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Current local source149: `LocalWindowSurvival.lean` defines
+`preFilterAcceptedValuesBelow`, proves installed-primes survival of filters2/3
+and pairwise separation by2, bridges local struck list length to
+`acceptedStrikeValues.card`, and derives the §4.4 conditional threshold from
+checked deletion capacity and §4.3 strike count. Selected/full Docker checks
+pass (1028 targets) with standard-only axioms and no warnings. Docs updated;
+commit/push and PR67 refresh to149 are next.
 
 Current local source145: `LocalFilterStrikes.lean` adds six public theorems
 and two Finset definitions (`acceptedStrikeValues`,
@@ -316,6 +333,12 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+§4.4 threshold149: struck-count bridge needed two mechanical fixes (nested
+List.Nodup.filter application over three filters resolved by a named coprime
+Nodup hypothesis; the third window filter had been omitted from the Nodup
+chain), and `change ... at ident` required the identifier on the same line.
+No mathematical defect.
+
 §4.3 bijection145 attempt1 failed because Finset definitions were not unfolded
 before `rw [Finset.mem_filter, ...]`; attempt2 failed because the target still
 held `value / incomingPrime` rather than the multiplier, requiring an explicit
@@ -450,6 +473,14 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Save the reviewed149 checkpoint (LocalWindowSurvival module, root import,
+OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md, ticket), push normally,
+refresh PR67 body from145 to149, then continue with remaining first-article
+dependencies: incoming-prime/common-period reconciliation, multi-batch/two-gap
+partition refinements and accepted-position cluster proportion law. Keep
+external analytic inputs and open estimates explicit; no article/PDF updates
+until a sufficient synchronized batch.
+
 Save the reviewed145 checkpoint (LocalFilterStrikes module, root import,
 OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md, ticket), push
 normally, and refresh PR67 body from139 to145. Then STOP AND ASK before
@@ -545,6 +576,7 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| 2026-12-24 | §4.4 conditional threshold149 green: pre-filter coprime values below cutoff are separated by at least two, local struck list length equals acceptedStrikeValues.card, and deletion capacity plus exact strike count yield `G_local > A(r,Q) => G_surviving > 0` with local abundance explicitly open. Selected/full Docker and standard-only axioms pass. | Save and push checkpoint, refresh PR67 to149, then continue remaining article dependencies with one lemma per green cycle. |
 | 2026-12-24 | §4.3 exact accepted strikes145 green with Bertrand as explicit external premise; Bertrand.olean and PrimeCounting.olean are absent from the pinned Mathlib cache, so the strike count is a Finset cardinality of prime multipliers in [r, K]. Constructive SafeWindowPrimality certificate replaced by_contra on primality. Bijection needed three mechanical fixes. | Save145 checkpoint, refresh PR67, then STOP AND ASK before §4.4 threshold rather than retrying past the three-failure limit. |
 | 2026-12-24 | Local window deletion capacity139 checked via checked adjacency/partition lemmas; private length-partition helper needed Nat.add_assoc/comm/left_comm in simp, and `List.Pairwise.nodup` requires an `IsIrrefl` instance (use strict `<` pairwise directly, not `!=`). Selected/full Docker and standard-only axioms pass. | Save139 checkpoint and refresh PR67; next prove §4.3 accepted local strikes with Bertrand explicit. |
 | 2026-12-24 | Human-first readability pass on CyclicGapIsolation: naming the conjunction-reordering intermediate fact and documenting the HMod.hMod frontend requirement changed no proof content; selected/full Docker and all seven standard-only axiom reports stayed green. | Save the six-file137 checkpoint, push normally, update PR67 body to137; keep naming explicit intermediate facts for subsequent proofs. |
