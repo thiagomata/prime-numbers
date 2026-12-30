@@ -313,6 +313,34 @@ Only re-run `just verify` after making a code change.
     - **One direction**: properties call INTO the data model, never the reverse.
       The spec/data model never calls INTO property objects.
   </rule>
+  <rule id="no-protected-names" priority="high">
+    NEVER use a language reserved/protected keyword or built-in protected
+    identifier as a binder, variable, parameter, field, method, class, object,
+    definition, theorem, namespace, or file name (Lean, Scala, Python, shell).
+    Examples of forbidden names: Lean `partial`, `match`, `end`, `open`, `fun`,
+    `by`, `where`, `class`, `protected`, `private`, `section`, `theorem`;
+    Scala/Python `object`, `type`, `new`, `class`, `val`, `var`, `return`,
+    `yield`, `match`, `lazy`.
+
+    **What to do instead:**
+    1. Search existing declarations in scope before naming (search-primacy).
+    2. Pick the next best **descriptive synonym for the role**, never a keyword
+       with a backtick, quote, or capitalization disguise. Examples:
+       `partial` -> `accumulated` / `accumulatedWeight`;
+       `match` -> `matchedValue` / `caseResult`;
+       `type` -> `valueType`; `class` -> `itemClass`;
+       `object` -> `domainObject`; `new` -> `fresh`;
+       `end` -> `boundary` / `terminal`; `open` -> `isOpen`;
+       `return` -> `result`; `val` -> `value`.
+    3. If that synonym already exists in scope, qualify it by role
+       (`accumulatedWeight`, `prefixPartialSum`) or add a short numeric suffix
+       (`candidate2`), keeping the name human-readable.
+    4. When a parser reports an unexpected token (e.g.
+       `unexpected token '∈'; expected 'lemma'`), inspect the **first** error
+       line/column: a reserved word earlier in a binder or lambda often derails
+       the parser and makes a later harmless token look invalid. Do not treat
+       the last reported token as the root cause.
+  </rule>
 </rules>
 
 <antipatterns>

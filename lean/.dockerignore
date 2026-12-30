@@ -1,0 +1,15 @@
+*
+!Dockerfile
+!lean-toolchain
+!lakefile.toml
+!lake-manifest.json
+!PrimeNumbers.lean
+!PrimeNumbers/
+!PrimeNumbers/**
+!docker/
+!docker/bootstrap-dependencies.py
+!docker/check.sh
+**/.lake
+**/*.olean
+**/*.ilean
+**/__pycache__

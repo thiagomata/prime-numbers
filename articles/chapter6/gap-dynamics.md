@@ -2,7 +2,8 @@
 
 **Proof status:** The sequence foundation is Stainless-verified in the
 companion Sieve Sequence article; the theorems introduced here are proved
-mathematically in this article.
+mathematically in this article. The rotation multiplicity identity in §3.5
+is also Lean-verified.
 **Author:** Thiago Henrique Ramos da Mata
 Independent Researcher
 **Email:** [thiago.henrique.mata@gmail.com](mailto:thiago.henrique.mata@gmail.com)  
@@ -131,6 +132,8 @@ The following status convention is used:
 
 - **Verified foundation:** supported by maintained Stainless source through
   the companion article.
+- **Lean-verified property:** the rotation multiplicity identity of §3.5,
+  checked for the list-rotation model.
 - **Open:** the required estimate is stated but not proved.
 
 Every other result proved in this article is proved mathematically in the
@@ -483,7 +486,7 @@ crosses the end-to-start boundary of a linear rendering. It cannot imply that
 an absolute coordinate window such as $[Q,Q^2)$ contains the same number of
 2-gaps, because that window is not defined only by cyclic indices.
 
-#### Scala Verification Foundation And Pending Multiplicity Theorem
+#### Scala Foundation And Lean Multiplicity Verification
 
 The maintained list implementation defines rotation as `back ++ front`. Its
 verified properties preserve membership in both directions and preserve list
@@ -521,6 +524,18 @@ These foundations are verified in [
 `assertRotateContainsBackward`, and `assertRotateSameSize`](https://github.com/thiagomata/prime-numbers/blob/master/src/main/scala/v1/chapter3/list/properties/RotationProperties.scala).
 They establish the rotation operation and its same-elements/size behavior, but
 membership alone does not count duplicate entries.
+
+The exact multiplicity identity is also checked in Lean 4.19.0 by
+[`PrimeNumbers.rotation_preserves_cyclic_gap_counts`](https://github.com/thiagomata/prime-numbers/blob/codex/lean-math-articles-pilot/lean/PrimeNumbers/RotationInvariance.lean).
+The theorem covers every integer gap list, every natural rotation offset,
+and every integer gap value, including duplicate entries; it also extends
+the nonempty-cycle statement to empty lists. Lean's `List.rotateLeft` moves
+the initial segment to the end, matching the rotation used above. The proof
+counts both segments and recombines the original list. Its only axiom
+dependency is Lean's standard propositional extensionality axiom, `propext`;
+it contains no proof holes or custom mathematical axioms. This checks the
+mathematical list-rotation model, not a refinement of the Scala implementation
+or a claim about absolute-window placement.
 
 ### 3.6 Absence Of 2-Gaps Is Stable
 
@@ -1759,12 +1774,14 @@ family of future heads.
 
 The table separates the verified construction foundation from the new
 mathematical results and the open frontier. The rotation operation's
-underlying membership and size behavior is Stainless-verified, but its exact
-gap-multiplicity theorem belongs to the mathematical layer.
+underlying membership and size behavior is Stainless-verified; its exact
+gap-multiplicity identity is mathematically proved and also Lean-verified
+for the list-rotation model.
 
 | Claim group | Status | Article location |
 |---|---|---|
 | Sieve construction and transition mechanics | Stainless-verified foundation | Companion Sieve Sequence article |
+| Rotation multiplicity identity | Mathematically proved and Lean-verified (list model) | [§3.5](#35-rotation-preserves-cyclic-gap-counts) |
 | Complete-period, local, weighted, capacity-exhaustion, filter-seven, and copy-block results | Mathematically proved | [§§3--7](#3-complete-period-2-gap-properties), [§9](#9-copy-block-harmful-excess-and-residue-energy), and Appendix C |
 | Accepted-boundary discrepancy and residue-collision energy | Exact reductions proved; required estimates open | [§8](#8-open-estimates-and-their-proven-reductions) |
 
