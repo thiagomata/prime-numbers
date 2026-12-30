@@ -18,3 +18,4 @@ import PrimeNumbers.ClusterProportion
 import PrimeNumbers.WeightedDeletionConservation
 import PrimeNumbers.FilterSevenLocalization
 import PrimeNumbers.FilterSevenIntervalBound
+import PrimeNumbers.FilterSevenEnergy

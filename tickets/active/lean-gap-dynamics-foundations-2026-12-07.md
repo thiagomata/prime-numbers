@@ -6,6 +6,20 @@
 
 ## START HERE
 
+Current local checkpoint174: three new FilterSevenEnergy declarations pass
+selected/full Docker and standard-only axioms. The signed square bound, natural
+numerator-scale energy inequality and conditional CommRing coefficient identity
+are checked. Aggregate audit/save/PR update are next. Actual chain relations
+and rational-scale transport remain pending; CI ticket and articles untouched.
+
+Resumption baseline: committed90e50ba1 contains171 checked declarations, including
+the signed integer interval theorem. The unrelated untracked CI validation
+ticket is preserved. Fresh Docker171 baseline passes (1032 targets). Next prove the signed
+interval sum's natural absolute value squared is at most324, then derive the
+cross-multiplied natural energy bound. Coefficient identities relating alpha_1,
+P_m and the scaled observable remain separate obligations. Keep articles frozen.
+
+Historical Section7 progression:
 §7 finite natural-interval localization is green at169 public declarations
 (`FilterSevenIntervalBound.lean`): period 210, complete-period cancellation,
 cumulative-sum range [-8, 10], residue reduction, and the sharp [-18, 18]
@@ -182,6 +196,18 @@ One declaration per direct/full green cycle. Human clarity takes priority.
 - [Sieve proof](sieve-sequence-proof.md): maintained sequence implementation.
 
 ## Current State
+
+Final174 checkpoint audits pass: full1033 Docker, all174 axiom reports standard
+only, exact unique source/catalog inventory, local documentation links,
+whitespace and new-source proof-hole/operator scans. Articles, Scala, runner and
+dependency pins are unchanged; unrelated CI ticket is excluded. Both reviewers
+approve the six-file checkpoint and precise174 PR body after staged-content audit.
+
+Latest local source174: Energy module's three readable theorems pass selected607/
+full1033 Docker and axiom audit (standard3,standard3,propext). No new proof
+failures. Preserve unrelated CI ticket. Before any new lemma, complete the
+reviewed aggregate audit and save this six-file checkpoint. Then derive actual
+chain-weight relations and nonnegative rational/denominator transport.
 
 Current local source153: `ClusterProportion.lean` defines acceptedPositionCount
 and proves the prime count, coprime multiplicativity via ZMod.chineseRemainder,
@@ -418,6 +444,12 @@ and lean/GapDynamicsCoverage.md; all ten new declarations are in OBJECTS.md.
 
 ## Failed Paths
 
+Energy coefficient research: Nat.cast_mul was unknown under the interval-only
+import closure. The pinned Mathlib.Data.Nat.Cast.Basic lemma body was inspected;
+reuse it through an explicit import rather than reproving numeral algebra.
+This was a symbol probe, not a source-proof attempt. Retry after the import
+gate passes and confirm the exact API before adding the coefficient theorem.
+
 PR67 body refresh twice piped `gh pr view --json body --jq` through a
 transformation into `gh pr edit --body-file -`; `--jq` emits a raw string
 (not JSON quotes), so parsing failed and `gh pr edit` wrote an empty body.
@@ -620,6 +652,35 @@ the Scala implementation. No new publication citations were added.
 
 ## Next Action
 
+Latest action: aggregate174/catalog/source/link/whitespace/preservation audit,
+then exact six-file commit/push and reviewed draftPR67 refresh. Next mathematics
+is actual chain-weight coefficient relations and nonnegative rational-scale
+transport; the full article alpha_1 energy assertion is not yet closed.
+
+Cast import is green: selected607/full1033 pass; both existing energy axiom
+reports remain standard-only and Nat.cast_mul is available. Add the exact
+reviewed conditional coefficient identity174, then audit before metadata.
+
+Immediate prerequisite for174: import pinned Mathlib.Data.Nat.Cast.Basic alone,
+check selected/full173 and unchanged energy axiom reports, then add the reviewed
+CommRing coefficient identity as a separate declaration.
+
+Latest operative target174: cleared coefficient identity in CommRing, from
+3*layerWeight=7*populationScale and10*energyCoefficient=7*layerWeight derive
+30*energyCoefficient=49*populationScale. Natural energy inequality173 passes
+selected/full Docker and standard axioms; actual rational P_m transport pending.
+
+Latest operative target: scale checked signed interval-square bound172 into
+the denominator-cleared energy inequality. Direct591/full1033 Docker and
+standard-only axiom audit pass. The Nat scale represents a nonnegative numerator;
+it must not silently replace rational P_m. Coefficient/denominator transport
+remains explicit pending work. Existing CI ticket remains untouched.
+
+Current action: establish fresh Docker171 baseline, inspect pinned natAbs APIs,
+then prove one signed interval-square bound in FilterSevenEnergy. After green,
+scale the bound to the denominator-cleared Section7 energy estimate. Do not
+stage or alter the unrelated CI ticket.
+
 Save the reviewed153 checkpoint (ClusterProportion module, root import,
 OBJECTS.md, lean/README.md, lean/GapDynamicsCoverage.md, ticket), push normally,
 refresh PR67 to153, then continue with incoming-prime/common-period
@@ -737,6 +798,11 @@ Validation: `just verify-lean PrimeNumbers/<Module>.lean` then `just verify-lean
 
 | Date | Learning | Action |
 |---|---|---|
+| Resumption at90e50ba1 | Aggregate174 axiom reports and all scoped passive/preservation audits pass; concrete PR174 body reviewed with rational/chain transport still pending. | Audit exact staged six files, commit/push normally and verify existing draft PR readback; preserve CI ticket. |
+| Resumption at90e50ba1 | Conditional coefficient identity174 passes direct/full Docker first attempt; axiom audit propext only. Critic audited all3 Energy proofs: explicit typed facts/readability and scope pass. | Audit/save exact six-file checkpoint, then actual-chain and rational-scale transport. |
+| Resumption at90e50ba1 | Cleared natural numerator-scale energy bound173 passes selected/full Docker first attempt and standard axioms; Critic actual-code readability audit passes. | Derive coefficient algebra, preserving rational-scale/denominator boundary rather than claiming the full article estimate. |
+| Resumption at90e50ba1 | Signed squared-magnitude theorem172 passes direct/full Docker first attempt and standard axioms. | Multiply the natural bound by numerator scale and five, retaining the article coefficient transport boundary. |
+| Resumption at90e50ba1 | Actual171 checkpoint supersedes earlier137 context and stale169 ticket instructions; signed interval bound is complete. | Preserve intervening work and unrelated CI ticket; verify baseline and continue Section7 energy arithmetic. |
 | 2026-12-24 | §3.4 accepted-position proportion153 green: CRT unit transport gives coprime-period multiplicativity, and cross-multiplied natural arithmetic avoids needing the uncached Rat/Totient modules. Constructive positivity helper replaced repeated by_contra blocks. | Save and push153 checkpoint, refresh PR67, continue remaining finite reductions. |
 | 2026-12-24 | §3.3 exact lifted-copy partition150 closes the second half of the split dependency; avoid `simp` with an equation whose left side is a variable (recursion depth), prefer explicit `rw [← equation]`. | Save and push150 checkpoint, refresh PR67, continue with accepted-position cluster proportion or remaining article dependencies. |
 | 2026-12-24 | §4.4 conditional threshold149 green: pre-filter coprime values below cutoff are separated by at least two, local struck list length equals acceptedStrikeValues.card, and deletion capacity plus exact strike count yield `G_local > A(r,Q) => G_surviving > 0` with local abundance explicitly open. Selected/full Docker and standard-only axioms pass. | Save and push checkpoint, refresh PR67 to149, then continue remaining article dependencies with one lemma per green cycle. |

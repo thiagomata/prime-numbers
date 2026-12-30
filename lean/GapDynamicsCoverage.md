@@ -4,7 +4,7 @@ Target: [Structural Properties and Signed Boundaries of 2-Gaps in Sieve
 Sequences](../articles/chapter6/gap-dynamics.md). Proof development now prioritizes
 this article. Publication editions are deferred to one later synchronized update.
 
-The project currently checks 171 theorem declarations, including supporting
+The project currently checks 174 theorem declarations, including supporting
 lemmas. That count does not establish completion of this article. Mathlib 4.19.0
 is pinned; its selected import baseline checks successfully.
 
@@ -30,6 +30,14 @@ a natural filter greater than two cannot divide both endpoints at distance two.
 Phase formulas alone will not complete
 this section. Existing Scala proofs supply mathematical guidance; they do not
 substitute for checked Lean declarations.
+
+The Section7 energy module additionally checks squared signed-interval magnitude
+at most324 and the natural numerator-scale inequality
+`5 * (scale * magnitude^2) <= (30 * 54) * scale`.
+The conditional cleared coefficient identity `3w=7P, 10alpha=7w` implies
+`30alpha=49P` is checked in any commutative ring. This is not yet transport to
+the article's generally rational `P_m`: actual chain-weight relations and
+nonnegative rational-scale/positive-denominator interpretation remain pending.
 
 ## Article obligations
 
